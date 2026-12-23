@@ -2,6 +2,7 @@
 // page ends with, and the words that hold them together.
 import Link from "next/link";
 import configJson from "@/lib/site-config.json";
+import type { SiteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
 import HeaderClient from "./HeaderClient";
 
@@ -31,15 +32,25 @@ function FontLinks() {
   );
 }
 
-export function SiteHeader() {
+export type SiteHeaderProps = {
+  /** The site's config: the nav the header renders comes from it. */
+  config: SiteConfig;
+  /** Overrides the pathname usePathname reads, for a render standing in for
+   *  another route (FrozenCopy and NativeToolHome pass it). */
+  currentPath?: string;
+};
+
+export function SiteHeader({ config: site, currentPath }: SiteHeaderProps) {
   return (
     <>
       <FontLinks />
       <a className="ps-skip" href="#tool">{t.skipToTool}</a>
       <HeaderClient
-        brandName={config.brandName}
-        brandLogo={config.brandLogo}
-        links={config.nav ?? []}
+        config={site}
+        currentPath={currentPath}
+        brandName={site.brandName}
+        brandLogo={site.brandLogo}
+        links={site.nav}
       />
     </>
   );
