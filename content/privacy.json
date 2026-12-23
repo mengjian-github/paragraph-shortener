@@ -40,6 +40,11 @@
       "id": "cookies",
       "title": "Cookies",
       "body": "The site uses only the cookies needed for sign-in sessions and the Stripe checkout. It sets no advertising or analytics tracking cookies. The [cookie policy](/cookies/) lists them in full."
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
     }
   ],
   "schema": {

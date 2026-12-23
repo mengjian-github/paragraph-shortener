@@ -39,6 +39,7 @@
       "table": {
         "caption": "Plan limits",
         "columns": [
+          "",
           "Free",
           "Pro",
           "Studio"
@@ -48,7 +49,8 @@
             "cells": [
               "Documents per run",
               "1",
-              "10"
+              "10",
+              "30"
             ],
             "status": "working",
             "recordKey": "documents-per-run",
@@ -58,7 +60,8 @@
             "cells": [
               "Saved phrase rules",
               "—",
-              "200"
+              "200",
+              "1,000"
             ],
             "status": "working",
             "recordKey": "custom-phrases",
@@ -68,6 +71,7 @@
             "cells": [
               "Queue priority",
               "Standard",
+              "Priority",
               "Priority"
             ],
             "status": "working",
@@ -78,7 +82,8 @@
             "cells": [
               "Export history",
               "—",
-              "—"
+              "7 days",
+              "90 days"
             ],
             "status": "working",
             "recordKey": "export-history",

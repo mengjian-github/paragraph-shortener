@@ -32,6 +32,7 @@ const cspManifestCache = new WeakMap();
 // header leaves out allows everything already; with default-src only, the
 // directive is spelled out from it. Must stay a superset of what
 // shared/measurement-csp.ts reads on the live page.
+import { handleApi } from "./backend/api.mjs";
 const MEASUREMENT_SCRIPT_HOSTS = [
   "https://www.googletagmanager.com", "https://*.googletagmanager.com",
   "https://www.google-analytics.com", "https://*.google-analytics.com",
@@ -202,6 +203,21 @@ export default {
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
+    const apiUrl = new URL(request.url);
+    if (apiUrl.pathname === "/api" || apiUrl.pathname.startsWith("/api/")) {
+      const apiRes = await handleApi(request, env, apiUrl);
+      const h = new Headers(apiRes.headers);
+      const preview = env.SHIPSITE_ENVIRONMENT === "preview";
+      h.set("Content-Security-Policy", `base-uri 'self'; object-src 'none'; frame-src 'self'; frame-ancestors ${preview ? "https://shipsite.ai https://www.shipsite.ai" : "'none'"}; form-action 'self' https://accounts.google.com https://connect.stripe.com`);
+      h.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
+      h.set("X-Content-Type-Options", "nosniff");
+      if (!preview) h.set("X-Frame-Options", "DENY");
+      if (preview) h.set("X-Robots-Tag", "noindex, nofollow");
+      h.set("Referrer-Policy", referrerPolicyFor(request.url));
+      h.set("Permissions-Policy", "camera=(), microphone=(self), geolocation=()");
+      if (!h.has("Cache-Control")) h.set("Cache-Control", "no-store");
+      return new Response(apiRes.body, { status: apiRes.status, statusText: apiRes.statusText, headers: h });
+    }
     const response = await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);

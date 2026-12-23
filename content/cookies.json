@@ -1,42 +1,62 @@
 {
-  "title": "Cookie Policy – Paragraph Shortener",
-  "description": "Paragraph Shortener sets only the cookies needed for sign-in and Stripe checkout. No advertising or analytics tracking cookies.",
+  "key": "cookies",
+  "route": "/cookies/",
+  "title": "Cookie Policy — Paragraph Shortener",
+  "description": "Cookie Policy for Paragraph Shortener: data practices, commitments, and how to reach the operator.",
   "h1": "Cookie Policy",
-  "heroText": "This site keeps cookies to a minimum. Here is every kind it sets, and none of them track you across other websites.",
-  "ctas": [],
+  "eyebrow": "Paragraph Shortener",
+  "heroText": "This page states the cookie policy for Paragraph Shortener. Practices change only after this page is updated.",
+  "lastCheckedAt": "2026-12-23",
   "sections": [
     {
-      "id": "essential",
-      "title": "Essential cookies only",
-      "body": "Two purposes, both necessary for the site to work: a session cookie that keeps you signed in if you have a paid plan, and cookies set by Stripe during checkout to process your payment securely.",
-      "items": [
-        {
-          "title": "Session",
-          "body": "Set when you sign in with Google; lets the site recognise your plan on your next visit."
-        },
-        {
-          "title": "Stripe",
-          "body": "Set by Stripe's checkout while a payment is processed; Stripe controls these cookies."
-        }
-      ]
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated here before they are set, and you will be asked for consent at that point.",
+      "items": []
     },
     {
-      "id": "no-tracking",
-      "title": "What is not set",
-      "body": "No advertising cookies, no analytics or profiling cookies, no cross-site trackers. Nothing records the text you paste into the editor. You can clear cookies in your browser settings at any time; clearing the session cookie simply signs you out."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks remain the property of their respective owners. The tools on this site are built and run by the site's own operator."
+    },
+    {
+      "id": "control",
+      "title": "Your controls",
+      "body": "You can clear or block cookies in your browser's settings at any time. Blocking cookies never prevents the shortener itself from running, because text shortening on this site runs in your browser and stores nothing."
+    },
+    {
+      "id": "changes",
+      "title": "Changes",
+      "body": "Any change to this policy appears on this page with a new revision date. The revision date above is when this policy was last reviewed."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does this site use analytics cookies?",
+      "answer": "No. The site records no analytics or advertising cookies. Traffic totals may be counted in aggregate by the server, but nothing is stored in your browser for it."
+    },
+    {
+      "question": "Do you track me across other websites?",
+      "answer": "No. Nothing on this site follows you to other sites, and no advertising or cross-site tracking cookies are set."
+    },
+    {
+      "question": "What happens if I block all cookies?",
+      "answer": "The shortener still works. Shortening runs in your browser, so no sign-in or payment cookie is needed to shorten a paragraph."
+    },
+    {
+      "question": "When does this policy change?",
+      "answer": "Only when the site's cookie practices change. The date at the top of the page is the date of the last change."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Cookie Policy",
-    "author": {
-      "@type": "Organization",
-      "name": "Paragraph Shortener"
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "Paragraph Shortener"
-    }
+    "@type": "WebPage",
+    "name": "Cookie Policy",
+    "dateModified": "2026-12-23",
+    "url": "https://paragraphshortener.com/cookies/"
+  },
+  "seo": {
+    "title": "Cookie Policy — Paragraph Shortener",
+    "description": "Cookie Policy for Paragraph Shortener: data practices, commitments, and how to reach the operator."
   }
 }

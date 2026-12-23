@@ -4,21 +4,77 @@
 // from here: a tool's labels, buttons, placeholders, progress and result
 // states, error messages and their fixes, aria-labels, the header's and the
 // footer's own words. A component never writes a sentence inline.
-//
-// How a page uses it: the page (a server component) knows its language
-// (the resolved locale's code, or siteConfig.language) and passes
-// `uiStringsFor(language)` to its "use client" tool as a prop; the tool
-// renders `t.someKey`. This module imports nothing, so a client component
-// that does import it ships only these strings, never lib/site-config.json.
-// A new language is then a data change: add its entry below and its pages
-// under /{code}/, and no component changes.
-//
-// The site's to write and extend: the starter ships it empty.
 
 /** Every string the site's code uses, in the primary language. */
 const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
+  brandMark: "Paragraph Shortener",
+  menuOpen: "Open menu",
+  menuClose: "Close menu",
+  skipToTool: "Skip to the shortener",
+  skipToContent: "Skip to content",
+
+  toolLabel: "Paragraph Shortener",
+  textLabel: "Your text — plain text from any editor. Nothing leaves your browser.",
+  textPlaceholder: "Paste the paragraph you need shorter…",
+  targetLabel: "Target type",
+  targetPercent: "Percent to cut",
+  targetWords: "Exact word count",
+  targetChars: "Exact character count",
+  amountLabel: "Target amount",
+  amountHintPercent: "How much of the word count to cut (10–90)",
+  amountHintWords: "The word count to land on",
+  amountHintChars: "The character count to land on",
+  shortens: "Shorten paragraph",
+  notReady: "Add your text",
+  working: "Cutting the padding…",
+  trySample: "Try a sample",
+  reset: "Clear",
+  cleanText: "Clean text",
+  showEdits: "Show edits",
+  copyResult: "Copy result",
+  downloadTxt: "Download TXT",
+  copied: "Copied to clipboard",
+  copiedFail: "Copy failed — select the text manually.",
+  downloaded: "TXT downloaded",
+  restore: "Restore",
+  restored: "Restored",
+  undo: "Undo",
+  suggestionsTitle: "Every cut, one by one",
+  suggestionsEmpty: "No safe cuts found for this target. Nothing was changed.",
+  countsOriginal: "Original",
+  countsResult: "Result",
+  countsWords: "words",
+  countsChars: "chars",
+  savedWords: "Saved {words} words ({percent}%)",
+  savedChars: "Saved {chars} characters ({percent}%)",
+  targetReached: "Target reached",
+  overTargetWords: "Over target by {n} words",
+  overTargetChars: "Over target by {n} characters",
+  overTargetHint: "This text holds names, numbers, quotes or citations the engine protects. Restore a suggestion, or set a different target.",
+  errorEmpty: "Add your text first, then shorten.",
+  errorAmount: "Enter a target amount between 1 and 100000.",
+  errRetry: "Try again — nothing was changed.",
+
+  paywallResultTitle: "One draft is free. Every cut, on Pro",
+  paywallResultBullet1: "Batch local compression of up to 10 documents per run",
+  paywallResultBullet2: "Custom phrase lists of up to 200 replacement rules",
+  paywallResultBullet3: "Priority queue ahead of free users",
+  paywallWorkaround: "Shorten one document at a time on Free, as long as you like.",
+
+  secondDocTitle: "Free shortens one document at a time",
+  secondDocWorkaround: "Shorten the first document, then clear it and shorten the next.",
+  secondDocLimitFree: "Free",
+  secondDocLimitPaid: "Pro",
+  secondDocLimitUnlimited: "10 documents per run",
+  secondDocLimitUnit: "documents",
+  secondDocAria: "Document two is on the list. Free shortens one document at a time; Pro takes up to ten.",
+  finishNote: "Finished in under a second, on this page — the text never left your browser.",
+
+
+  footerTagline: "Cut the padding, not the proof.",
+  footerLegal: "Legal",
+  footerSite: "Site",
+  footerNote: "Runs in your browser. No text is uploaded, stored or used to train anything.",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;
