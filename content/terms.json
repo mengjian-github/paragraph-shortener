@@ -1,0 +1,42 @@
+{
+  "title": "Terms of Service – Paragraph Shortener",
+  "description": "The terms for using Paragraph Shortener: what the tool does, what you may run through it, and how paid plans are billed.",
+  "h1": "Terms of Service",
+  "heroText": "These terms cover your use of Paragraph Shortener, the free text shortener and the paid plans. By using the site you accept them.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "the-service",
+      "title": "What the service does",
+      "body": "Paragraph Shortener shortens text you provide by removing redundant phrases and wordy wording, showing you a diff review of every change before you accept it. It is an editing aid, not a guarantee of any particular result: you remain responsible for the final text you publish or submit."
+    },
+    {
+      "id": "acceptable-use",
+      "title": "Acceptable use",
+      "body": "Only shorten text you have the right to edit. Do not use the site to process content you do not hold the rights to, and do not try to disrupt the service or use it to build a competing index of its output."
+    },
+    {
+      "id": "paid-plans",
+      "title": "Paid plans",
+      "body": "Pro and Studio are monthly or yearly subscriptions; what each plan includes is stated on the [pricing page](/pricing/). Subscriptions renew until you cancel, and cancelling keeps your access until the end of the period you have paid for. If a charge does not seem right, the [refund policy](/refund/) explains how to ask for one."
+    },
+    {
+      "id": "independence",
+      "title": "Independence and liability",
+      "body": "Paragraph Shortener is an independent site run by its owner. It is not affiliated with any writing platform, publisher or AI provider it may mention. The service is provided as is, without warranties; to the extent the law allows, the owner is not liable for losses arising from its use."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Terms of Service",
+    "author": {
+      "@type": "Organization",
+      "name": "Paragraph Shortener"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Paragraph Shortener"
+    }
+  }
+}

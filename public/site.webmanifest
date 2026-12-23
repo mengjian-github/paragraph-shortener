@@ -1,0 +1,16 @@
+{
+  "name": "Paragraph Shortener",
+  "short_name": "Paragraph Shortener",
+  "description": "Shorten any text to a target word or character count right in your browser. Review every cut, keep names, numbers and citations. Free, nothing uploaded.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#f2efe7",
+  "theme_color": "#f2efe7",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

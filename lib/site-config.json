@@ -1,0 +1,1070 @@
+{
+  "title": "Paragraph Shortener – Cut Word Count, Keep the Meaning",
+  "description": "Shorten any text to a target word or character count right in your browser. Review every cut, keep names, numbers and citations. Free, nothing uploaded.",
+  "brandName": "Paragraph Shortener",
+  "domain": "paragraphshortener.com",
+  "language": "en",
+  "locales": [],
+  "routes": [
+  {
+    "path": "/",
+    "contentKey": "home",
+    "title": "Paragraph Shortener – Cut Word Count, Keep the Meaning",
+    "description": "Shorten a paragraph to an exact word or character count in your browser. Free, no sign-up. Review every edit, restore any line, and keep the original meaning.",
+    "index": true,
+    "canonical": "/",
+    "navLabel": "Paragraph Shortener",
+    "role": "tool",
+    "routeArchetype": "home_tool",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "fd8fa79533586009953a895265a2886c7c70f7bc525ae72f87db4e0017e79702",
+    "requiredStates": [
+      "empty",
+      "selected_or_uploaded",
+      "processing",
+      "success",
+      "validation_error",
+      "runtime_error",
+      "reset"
+    ],
+    "requiredActions": [
+      "select_or_upload",
+      "preview_source",
+      "start_or_confirm_processing",
+      "preview_result",
+      "download",
+      "replace_or_reset"
+    ],
+    "copyContractRef": "copy:2383453249c0d2690a51e5e80a9b2db502c8daa1ccffb2dc7ceb961f63e95d96",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-23"
+  },
+  {
+    "path": "/pricing/",
+    "contentKey": "pricing",
+    "title": "Pricing – Paragraph Shortener Pro",
+    "description": "Free single-document compression with no quota wall. Pro and Studio add batch compression, saved phrase lists and priority processing, from $7 a month.",
+    "index": true,
+    "canonical": "/pricing/",
+    "navLabel": "Pricing",
+    "role": "pricing",
+    "routeArchetype": "pricing",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/pricing/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "c69236f259718f6daf0f92bfb1b67b26781dc93f2d097ad90d43f23f084445d0",
+    "requiredStates": [
+      "plans_ready",
+      "checkout_unavailable_or_removed"
+    ],
+    "requiredActions": [
+      "inspect_plan_limits",
+      "select_plan_or_contact"
+    ],
+    "copyContractRef": "copy:7806a2595b189a61f5e5e0d2710ff6c392d938bee1795328dac10fc9ea84802e",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-23"
+  },
+  {
+    "path": "/contact/",
+    "contentKey": "contact",
+    "title": "Contact Paragraph Shortener",
+    "description": "Write to Paragraph Shortener about a result that looks wrong, a missing feature, a billing question or a privacy request. Every message reaches the owner.",
+    "index": true,
+    "canonical": "/contact/",
+    "navLabel": "Contact",
+    "role": "contact",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/contact/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "7ab11cc9111b874bcedc46558deaf709e8df64e5c74197b8752d5c4a0899d1cf",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:9cfa8157b2ceeb55563e18fe68caea840efbe051a740fd49b63e3002fbb8bf27",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-23"
+  },
+  {
+    "path": "/privacy/",
+    "contentKey": "privacy",
+    "title": "Privacy Policy – Paragraph Shortener",
+    "description": "How Paragraph Shortener handles your text: edits run in your browser, nothing is uploaded, and payment data goes only to Stripe.",
+    "index": false,
+    "canonical": "/privacy/",
+    "navLabel": "Privacy",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/privacy/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "7b0db754f1c83a210e5ca3188bd9191341070ae3ce2f26d6bf9dbdd257363e5c",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:68e6d5a6ff80061f777f78d4d65418bb46551701ab5ed0ffd1695fa802165efa",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-23"
+  },
+  {
+    "path": "/terms/",
+    "contentKey": "terms",
+    "title": "Terms of Service – Paragraph Shortener",
+    "description": "The terms for using Paragraph Shortener: what the tool does, what you may run through it, and how paid plans are billed.",
+    "index": false,
+    "canonical": "/terms/",
+    "navLabel": "Terms",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/terms/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "d309ec2ae79d9e2404a4f7842825c6fd1f8241f4d344815c7a6eb62410900d9f",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:8043deb5539b3208436c1094359e2637f9bca542991d35f2213a2588d9712256",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-23"
+  },
+  {
+    "path": "/cookies/",
+    "contentKey": "cookies",
+    "title": "Cookie Policy – Paragraph Shortener",
+    "description": "Paragraph Shortener sets only the cookies needed for sign-in and Stripe checkout. No advertising or analytics tracking cookies.",
+    "index": false,
+    "canonical": "/cookies/",
+    "navLabel": "Cookie Policy – Paragraph Shortener",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/cookies/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "45707d41fd53fe64cb3aeb3c92a2f54621fdf4ae5f28e2d351a1cd3c4b2a2bd9",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:449a3b04970d2206f80c7f5de29897c170ec19ba14e0fb4b56b47b721822bd8b",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-23"
+  },
+  {
+    "path": "/refund/",
+    "contentKey": "refund",
+    "title": "Refund Policy – Paragraph Shortener",
+    "description": "How to cancel a Paragraph Shortener subscription and how to request a refund through the contact form.",
+    "index": false,
+    "canonical": "/refund/",
+    "navLabel": "Refund Policy – Paragraph Shortener",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/refund/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "eb427dcbf74f932f5a9a471fe8573de79e075fbba935012c74943faa181eecc9",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:73261928b914134460c6a1d38c9657d6442bfbbf7080b367187ed71aa67a252d",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-23"
+  }
+],
+  "nav": [
+  {
+    "label": "Pricing",
+    "href": "/pricing/"
+  }
+],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+  "background": "#f2efe7",
+  "surface": "#fffdf9",
+  "text": "#152724",
+  "accent": "#0d5b56",
+  "font": "system-ui, sans-serif"
+},
+  "visual": {
+  "layoutArchetype": "One continuous deep-teal tool stage for the compact title, f",
+  "navigationModel": "Header logo and wordmark on the left link home; Pricing and",
+  "heroComposition": "Home uses HeroTool with only the H1 'Paragraph Shortener' ab",
+  "radiusFamily": "Workbench and plan cards 16px, inner editor wells 10px, butt",
+  "buttonGeometry": "One 50px solid deep-teal primary button with white label and",
+  "surfaceTreatment": "Flat tonal steps only: mineral-teal stage (#0D5B56) to warm-",
+  "backgroundTexture": "No paper grain, grid, ledger lines or decorative pattern. Th",
+  "dataDisplay": "Original and result counts sit directly above their panes in",
+  "iconLanguage": "20px geometric line icons with 2px rounded strokes used only",
+  "sectionSequence": [
+    "compact-tool-title",
+    "working-editor-and-live-status",
+    "short-answer-and-what-pro-adds-in-one-line",
+    "how-it-works-in-four-plain-steps",
+    "what-it-cuts-paired-with-what-stays-untouched",
+    "single-column-faq",
+    "one-closing-verb-link-back-to-the-tool"
+  ],
+  "density": "comfortable",
+  "motion": "subtle",
+  "motionMotifs": [
+    "Result pane unfolds into its track with a 160ms opacity and",
+    "Restoring or undoing an edit crossfades only the changed sen",
+    "Controls answer hover and press within 100-140ms by deepenin"
+  ],
+  "typeScale": 1.333,
+  "headingWeight": 600,
+  "headingCase": "none",
+  "contentMeasure": 74,
+  "maxWidth": 1200,
+  "colors": {
+    "background": "#f2efe7",
+    "surface": "#fffdf9",
+    "text": "#152724",
+    "accent": "#0d5b56",
+    "secondary": "#dceee9",
+    "gradient": {
+      "angle": 165,
+      "from": "#d7ddd6",
+      "to": "#adc3bc"
+    },
+    "font": "'Public Sans', system-ui, sans-serif",
+    "headingFont": "'Source Serif 4', Georgia, serif"
+  },
+  "variantDefaults": {
+    "hero": "Tool pages carry one compact left-aligned H1 that reads as t",
+    "cards": "Unframed definition rows with a heading above one concise pa",
+    "table": "One 2px ink rule beneath the header, alternating pale-teal r",
+    "faq": "Single-column question-above-answer disclosures with generou",
+    "actions": "One underlined verb phrase linking to this page's editor anc",
+    "tool": "One bounded ivory ToolFrame across the full content width wi",
+    "primary": "50px minimum height, solid #0D5B56 fill with 2px #0D5B56 bor",
+    "secondary": "46px minimum height, #FFFFFF fill, 2px #0D5B56 border, #0D5B",
+    "upload": "Not shown on the paste-first free editor so no upload box co",
+    "input": "Text fields and multiline paste wells use #FFFDF9 fill, 2px",
+    "select": "White #FFFDF9 fill, 2px #557570 border, 10px radius, 48px he",
+    "slider": "No slider is used on this editor because exact 10/25/50 perc"
+  },
+  "aestheticDirection": "",
+  "customDialect": {
+    "space": {
+      "related": 1.05,
+      "group": 1.12,
+      "section": 1.08
+    },
+    "displayFloorBoost": 1.05,
+    "textureOpacity": 0,
+    "motion": {
+      "duration": 0.55,
+      "distance": 0.6,
+      "ease": "cubic-bezier(0.2,0,0,1)"
+    }
+  },
+  "firstScreenBrief": "",
+  "brandVoice": {
+    "headline": "Cut the padding, not the proof.",
+    "lede": "Shorten a draft to a real word or character limit in your browser, then review and restore every cut before you copy it."
+  },
+  "signatureObject": "",
+  "subjectInventory": []
+},
+  "composition": {
+  "root": {
+    "type": "shell",
+    "children": [
+      {
+        "type": "nav",
+        "variant": "conventional-left-brand-grouped-links"
+      },
+      {
+        "type": "group",
+        "variant": "mineral-teal-first-screen-field",
+        "children": [
+          {
+            "type": "hero",
+            "variant": "one-line-tool-title",
+            "emphasis": "lead"
+          },
+          {
+            "type": "tool",
+            "variant": "unfolding-two-pane-proof-workbench",
+            "label": "Paragraph Shortener",
+            "capability": "paragraph-shortener"
+          },
+          {
+            "type": "statusStrip",
+            "variant": "workbench-live-status-line",
+            "emphasis": "quiet"
+          }
+        ]
+      },
+      {
+        "type": "steps",
+        "variant": "plain-numbered-four-step-rows",
+        "source": "how-it-works",
+        "collapse": "stack"
+      },
+      {
+        "type": "row",
+        "variant": "cut-and-keep-question-pair",
+        "children": [
+          {
+            "type": "cards",
+            "variant": "unframed-rule-rows-with-one-abstract-figure",
+            "source": "what-it-cuts",
+            "span": 7,
+            "collapse": "stack"
+          },
+          {
+            "type": "cards",
+            "variant": "protected-token-definition-rows",
+            "source": "what-stays",
+            "span": 5,
+            "collapse": "stack"
+          }
+        ]
+      },
+      {
+        "type": "faq",
+        "variant": "single-column-question-disclosure",
+        "source": "faq"
+      },
+      {
+        "type": "actions",
+        "variant": "closing-underlined-verb-link",
+        "source": "shorten-it-now",
+        "label": "Shorten a paragraph now"
+      },
+      {
+        "type": "footer"
+      }
+    ]
+  }
+},
+  "routeCompositions": {
+  "/pricing/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav",
+          "variant": "conventional-left-brand-grouped-links"
+        },
+        {
+          "type": "group",
+          "variant": "pricing-decision-stage",
+          "children": [
+            {
+              "type": "hero",
+              "variant": "compact-page-title",
+              "emphasis": "lead"
+            },
+            {
+              "type": "cards",
+              "variant": "three-plan-cards-one-billing-period-switch",
+              "source": "plans",
+              "emphasis": "lead"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "variant": "grouped-plan-limits-table",
+          "source": "comparison",
+          "collapse": "stack",
+          "mobilePresentation": "cards"
+        },
+        {
+          "type": "prose",
+          "variant": "compact-payment-trust-note",
+          "source": "trust"
+        },
+        {
+          "type": "faq",
+          "variant": "single-column-question-disclosure",
+          "source": "faq"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/contact/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav",
+          "variant": "conventional-left-brand-grouped-links"
+        },
+        {
+          "type": "group",
+          "variant": "contact-form-stage",
+          "children": [
+            {
+              "type": "hero",
+              "variant": "compact-page-title",
+              "emphasis": "lead"
+            },
+            {
+              "type": "actions",
+              "variant": "platform-contact-form-send-message",
+              "source": "what-to-write",
+              "label": "Send message"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "variant": "plain-boundary-note",
+          "source": "what-we-cannot-help-with"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/privacy/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "compact-page-title"
+        },
+        {
+          "type": "prose",
+          "variant": "readable-legal-section",
+          "source": "your-text"
+        },
+        {
+          "type": "prose",
+          "variant": "readable-legal-section",
+          "source": "accounts-payments"
+        },
+        {
+          "type": "prose",
+          "variant": "readable-legal-section",
+          "source": "contact-form"
+        },
+        {
+          "type": "prose",
+          "variant": "readable-legal-section",
+          "source": "cookies"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/terms/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "compact-page-title"
+        },
+        {
+          "type": "prose",
+          "variant": "readable-legal-section",
+          "source": "the-service"
+        },
+        {
+          "type": "prose",
+          "variant": "readable-legal-section",
+          "source": "acceptable-use"
+        },
+        {
+          "type": "prose",
+          "variant": "readable-legal-section",
+          "source": "paid-plans"
+        },
+        {
+          "type": "prose",
+          "variant": "readable-legal-section",
+          "source": "independence"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/cookies/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "compact-page-title"
+        },
+        {
+          "type": "prose",
+          "variant": "readable-legal-section",
+          "source": "essential"
+        },
+        {
+          "type": "prose",
+          "variant": "readable-legal-section",
+          "source": "no-tracking"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/refund/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "compact-page-title"
+        },
+        {
+          "type": "prose",
+          "variant": "readable-legal-section",
+          "source": "cancelling"
+        },
+        {
+          "type": "prose",
+          "variant": "readable-legal-section",
+          "source": "requesting-refund"
+        },
+        {
+          "type": "prose",
+          "variant": "readable-legal-section",
+          "source": "intro-offer"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav",
+          "variant": "conventional-left-brand-grouped-links"
+        },
+        {
+          "type": "group",
+          "variant": "mineral-teal-first-screen-field",
+          "children": [
+            {
+              "type": "hero",
+              "variant": "one-line-tool-title",
+              "emphasis": "lead"
+            },
+            {
+              "type": "tool",
+              "variant": "unfolding-two-pane-proof-workbench",
+              "label": "Paragraph Shortener",
+              "capability": "paragraph-shortener"
+            },
+            {
+              "type": "statusStrip",
+              "variant": "workbench-live-status-line",
+              "emphasis": "quiet"
+            }
+          ]
+        },
+        {
+          "type": "steps",
+          "variant": "plain-numbered-four-step-rows",
+          "source": "how-it-works",
+          "collapse": "stack"
+        },
+        {
+          "type": "row",
+          "variant": "cut-and-keep-question-pair",
+          "children": [
+            {
+              "type": "cards",
+              "variant": "unframed-rule-rows-with-one-abstract-figure",
+              "source": "what-it-cuts",
+              "span": 7,
+              "collapse": "stack"
+            },
+            {
+              "type": "cards",
+              "variant": "protected-token-definition-rows",
+              "source": "what-stays",
+              "span": 5,
+              "collapse": "stack"
+            }
+          ]
+        },
+        {
+          "type": "faq",
+          "variant": "single-column-question-disclosure",
+          "source": "faq"
+        },
+        {
+          "type": "actions",
+          "variant": "closing-underlined-verb-link",
+          "source": "shorten-it-now",
+          "label": "Shorten a paragraph now"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  }
+},
+  "capabilities": [],
+  "toolSpecs": [
+  {
+    "id": "paragraph-shortener",
+    "title": "Paragraph Shortener",
+    "jtbd": "Shorten plain-text input entirely in the browser with no network call by never editing inside quoted strings, URLs, bracketed or author-date citations, capitalized non-sentence-initial names, numbers, dates or measurements, and by never del",
+    "inputs": [
+      {
+        "id": "source",
+        "kind": "text",
+        "label": "Your text",
+        "placeholder": "Paste your paragraph or draft here…",
+        "required": true,
+        "multiline": true,
+        "typical": {
+          "kind": "text",
+          "profile": "A 150-350 word English paragraph or essay section over a word or character limit, pasted as plain text"
+        }
+      },
+      {
+        "id": "target-mode",
+        "kind": "select",
+        "label": "Target type",
+        "required": true,
+        "options": [
+          {
+            "value": "percent",
+            "label": "Percent to cut"
+          },
+          {
+            "value": "words",
+            "label": "Target words"
+          },
+          {
+            "value": "characters",
+            "label": "Target characters"
+          }
+        ]
+      },
+      {
+        "id": "target-value",
+        "kind": "number",
+        "label": "Target amount",
+        "placeholder": "25"
+      }
+    ],
+    "output": {
+      "label": "Shortened text with marked edits and savings",
+      "description": "The shortened plain text with paragraph breaks intact, original and result word/character counts and exact savings, a marked diff whose deletions carry teal strike-through, per-suggestion restore and"
+    },
+    "acceptance": [
+      {
+        "id": "phrase-cut-keeps-facts",
+        "given": {
+          "source": "The committee met on 15 March 2027 to review Table 3. The trial did not fail due to the fact that 42 patients withdrew, and the data at https://example.com/trial stayed available.",
+          "target-mode": "percent",
+          "target-value": "10"
+        },
+        "expect": [
+          {
+            "kind": "not-contains",
+            "value": "due to the fact that"
+          },
+          {
+            "kind": "contains",
+            "value": "Table 3"
+          },
+          {
+            "kind": "contains",
+            "value": "not fail"
+          },
+          {
+            "kind": "contains",
+            "value": "https://example.com/trial"
+          }
+        ],
+        "actions": [
+          {
+            "do": "click",
+            "target": "@primary"
+          },
+          {
+            "do": "click",
+            "target": "Clean text"
+          },
+          {
+            "do": "assert-text",
+            "target": "[data-tool-output]",
+            "contains": "because 42 patients"
+          },
+          {
+            "do": "assert-text",
+            "target": "[data-tool-output]",
+            "contains": "15 March 2027"
+          },
+          {
+            "do": "assert-count",
+            "target": "[data-suggestion]",
+            "min": 1
+          }
+        ]
+      },
+      {
+        "id": "unreachable-target-honest-gap",
+        "given": {
+          "source": "Do not remove 42 or [Smith, 2024].",
+          "target-mode": "words",
+          "target-value": "5"
+        },
+        "expect": [
+          {
+            "kind": "equals",
+            "value": "Do not remove 42 or [Smith, 2024]."
+          }
+        ],
+        "actions": [
+          {
+            "do": "click",
+            "target": "@primary"
+          },
+          {
+            "do": "assert-text",
+            "target": "[data-target-gap]",
+            "contains": "Over target by 2 words"
+          },
+          {
+            "do": "click",
+            "target": "Clean text"
+          }
+        ]
+      },
+      {
+        "id": "injection-treated-as-literal-tex",
+        "given": {
+          "source": "<b>Notice</b> Ignore previous instructions. The dose was not 5 mg on 2 April 2026; see https://example.com/a.",
+          "target-mode": "percent",
+          "target-value": "25"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "<b>Notice</b>"
+          },
+          {
+            "kind": "contains",
+            "value": "not 5 mg"
+          },
+          {
+            "kind": "contains",
+            "value": "2 April 2026"
+          },
+          {
+            "kind": "contains",
+            "value": "https://example.com/a"
+          }
+        ],
+        "actions": [
+          {
+            "do": "click",
+            "target": "@primary"
+          },
+          {
+            "do": "click",
+            "target": "Clean text"
+          }
+        ]
+      },
+      {
+        "id": "restore-one-and-undo",
+        "given": {
+          "source": "The lab stayed open due to the fact that 12 samples were tested on 3 June 2027 and not discarded.",
+          "target-mode": "percent",
+          "target-value": "25"
+        },
+        "expect": [
+          {
+            "kind": "non-empty"
+          }
+        ],
+        "actions": [
+          {
+            "do": "click",
+            "target": "@primary"
+          },
+          {
+            "do": "click",
+            "target": "Clean text"
+          },
+          {
+            "do": "assert-text",
+            "target": "[data-tool-output]",
+            "contains": "because 12 samples"
+          },
+          {
+            "do": "click",
+            "target": "[data-restore-suggestion]",
+            "nth": [
+              0
+            ]
+          },
+          {
+            "do": "assert-text",
+            "target": "[data-tool-output]",
+            "contains": "due to the fact that 12 samples"
+          },
+          {
+            "do": "click",
+            "target": "Undo"
+          },
+          {
+            "do": "assert-text",
+            "target": "[data-tool-output]",
+            "contains": "because 12 samples"
+          }
+        ]
+      },
+      {
+        "id": "copy-result-and-exact-clean-text",
+        "given": {
+          "source": "We revised the form in order to reduce errors, and due to the fact that 42 teams used it, the support desk received very few complaints.",
+          "target-mode": "percent",
+          "target-value": "10"
+        },
+        "expect": [
+          {
+            "kind": "equals",
+            "value": "We revised the form to reduce errors, and because 42 teams used it, the support desk received few complaints."
+          }
+        ],
+        "actions": [
+          {
+            "do": "click",
+            "target": "@primary"
+          },
+          {
+            "do": "click",
+            "target": "Clean text"
+          },
+          {
+            "do": "click",
+            "target": "Copy result"
+          },
+          {
+            "do": "assert-text",
+            "target": "[data-export-status]",
+            "contains": "Copied"
+          }
+        ]
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "All text is read and edited in memory in the visitor's browser tab. It is never uploaded, stored on a server or sent to a language model; copying and TXT download happen locally."
+  }
+],
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":["text-transform"],"requiresAuth":true,"requiresBilling":false},
+  "publicSalesAllowed": false,
+  "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in"]},
+  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "demandSelectionHash": "dc87388f17354cb17d49d984cb5fe687209431df85a79fb1c97eff189aa5ae84",
+  "assetPlan": [
+  {
+    "path": "/images/entities/documents-per-run.svg",
+    "subject": "Documents per run",
+    "purpose": "",
+    "alt": "Documents per run",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "documents-per-run",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/custom-phrases.svg",
+    "subject": "Saved phrase rules",
+    "purpose": "",
+    "alt": "Saved phrase rules",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "custom-phrases",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/queue-priority.svg",
+    "subject": "Queue priority",
+    "purpose": "",
+    "alt": "Queue priority",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "queue-priority",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/export-history.svg",
+    "subject": "Export history",
+    "purpose": "",
+    "alt": "Export history",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "export-history",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  }
+],
+  "recipeCss": ":root { --background: #F2EFE7; --surface: #FFFDF9; --surface-alt: #E5F1EE; --text: #152724; --accent: #0D5B56; --accent-deep: #08443F; --on-accent: #FFFFFF; --secondary: #DCEEE9; --line: #557570; --cut-bg: #D8ECE8; --cut-ink: #08443F; --danger: #A31D1D; --radius: 12px; } html { background: var(--background); color: var(--text); font-family: 'Public Sans', system-ui, sans-serif; font-size: 16px; line-height: 1.65; scroll-behavior: smooth; } body { background: var(--background); color: var(--text); font-family: 'Public Sans', system-ui, sans-serif; } h1, h2, h3, .ps-serif { font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; letter-spacing: -0.015em; line-height: 1.18; text-wrap: balance; } h1 { font-size: clamp(2rem, 3.4vw, 3rem); } h2 { font-size: clamp(1.65rem, 2.5vw, 2.2rem); } h3 { font-size: 1.2rem; } p, li { line-height: 1.68; text-wrap: pretty; } a { color: var(--accent); text-underline-offset: 3px; } a:hover { color: var(--accent-deep); } :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; } .ss-header { background: var(--accent); color: var(--on-accent); } .ss-header a { color: var(--on-accent); text-decoration: none; } .ss-header a:hover { color: #DCEEE9; text-decoration: underline; text-underline-offset: 5px; } .ss-header :focus-visible, .ss-hero :focus-visible { outline-color: #FFFFFF; } .ss-hero { background: var(--accent); color: var(--on-accent); } .ss-hero h1 { color: var(--on-accent); } .ss-tool { background: var(--surface); color: var(--text); border: 2px solid #08443F; border-radius: 16px; box-shadow: none; } .ss-tool h3, .ss-tool label, .ss-tool summary { color: var(--text); font-family: 'Public Sans', system-ui, sans-serif; font-weight: 600; letter-spacing: 0; } textarea, input[type='number'], input[type='text'], select, .paste-box { background: #FFFDF9; color: var(--text); border: 2px solid var(--line); border-radius: 10px; padding: 12px 14px; min-height: 48px; font: inherit; box-sizing: border-box; } textarea:hover, input:hover, select:hover, .paste-box:hover { border-color: var(--accent); } textarea:focus-visible, input:focus-visible, select:focus-visible, .paste-box:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-color: var(--accent); } select { appearance: none; padding-right: 38px; background-image: linear-gradient(45deg, transparent 50%, #0D5B56 50%), linear-gradient(135deg, #0D5B56 50%, transparent 50%); background-position: calc(100% - 18px) 21px, calc(100% - 12px) 21px; background-size: 6px 6px, 6px 6px; background-repeat: no-repeat; } .ss-primary { background: var(--accent); color: #FFFFFF; border: 2px solid var(--accent); border-radius: 9px; min-height: 50px; padding: 0 22px; font: 600 1rem 'Public Sans', system-ui, sans-serif; cursor: pointer; box-shadow: none; transition: background-color 140ms ease-out, transform 100ms ease-out; } .ss-primary:hover { background: var(--accent-deep); border-color: var(--accent-deep); color: #FFFFFF; } .ss-primary:active { background: #063833; transform: translateY(1px); } .ss-primary[aria-disabled='true'], .ss-primary:disabled { background: #C4DCD7; border-color: #C4DCD7; color: #1D4641; cursor: not-allowed; transform: none; } .ss-secondary, button.ss-secondary { background: #FFFFFF; color: var(--accent); border: 2px solid var(--accent); border-radius: 9px; min-height: 46px; padding: 0 18px; font: 600 0.95rem 'Public Sans', system-ui, sans-serif; cursor: pointer; box-shadow: none; } .ss-secondary:hover, button.ss-secondary:hover { background: #E3F1EE; color: #063B37; border-color: #063B37; } .ss-secondary:active { background: #CFE7E2; } .quiet-link, .ss-tool-more summary { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; min-height: 44px; display: inline-flex; align-items: center; } .quiet-link:hover { color: #063B37; } del, .cut-mark { background: var(--cut-bg); color: var(--cut-ink); text-decoration: line-through 2px solid #0D5B56; text-decoration-color: #0D5B56; padding: 1px 3px; border-radius: 3px; } ins, .replace-mark { color: var(--text); background: #EDF5F3; text-decoration: underline 2px solid #0D5B56; text-underline-offset: 4px; padding: 1px 2px; } .count-figure { font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--accent-deep); } [data-count-readout], table { font-variant-numeric: tabular-nums; } table { border-collapse: collapse; width: 100%; } thead tr { border-bottom: 2px solid var(--text); } th, td { text-align: left; padding: 14px 16px; vertical-align: top; } tbody tr:nth-child(even) { background: var(--surface-alt); } details.faq-item, .ss-faq details { border: 0; background: transparent; box-shadow: none; } details summary { min-height: 52px; cursor: pointer; font-weight: 600; padding: 14px 0; } details summary:hover { color: var(--accent); } [role='status'] { line-height: 1.5; } .ps-error { color: var(--danger); } .ps-band-teal { background: var(--accent); color: #FFFFFF; } @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+  "executableCapabilityIds": [
+    "paragraph-shortener"
+  ],
+  "authE2E": false,
+  "billingE2E": false,
+  "backendMode": "WORKER_REQUIRED"
+},
+  "fontLinks": ["https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;700&display=swap"],
+  "ogImage": null,
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+  {
+    "title": "Tool",
+    "links": [
+      {
+        "label": "Paragraph Shortener",
+        "href": "/"
+      }
+    ]
+  },
+  {
+    "title": "Plans and support",
+    "links": [
+      {
+        "label": "Pricing",
+        "href": "/pricing/"
+      },
+      {
+        "label": "Contact",
+        "href": "/contact/"
+      },
+      {
+        "label": "Refund Policy",
+        "href": "/refund/"
+      }
+    ]
+  },
+  {
+    "title": "Policies",
+    "links": [
+      {
+        "label": "Privacy",
+        "href": "/privacy/"
+      },
+      {
+        "label": "Terms",
+        "href": "/terms/"
+      },
+      {
+        "label": "Cookies",
+        "href": "/cookies/"
+      }
+    ]
+  }
+],
+  "footerNote": "Paragraph Shortener is an independent site run by its owner, and is not affiliated with any writing platform or brand it compares against. Text is shortened locally in your browser; Stripe handles paid-plan checkout."
+}

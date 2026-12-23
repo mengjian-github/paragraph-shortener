@@ -1,0 +1,58 @@
+{
+  "title": "Privacy Policy – Paragraph Shortener",
+  "description": "How Paragraph Shortener handles your text: edits run in your browser, nothing is uploaded, and payment data goes only to Stripe.",
+  "h1": "Privacy Policy",
+  "heroText": "Paragraph Shortener is built so your writing never has to leave your device to be shortened. This page explains exactly what the site does and does not collect.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "your-text",
+      "title": "Your text stays with you",
+      "body": "Every shortening job — a sentence shortener pass, an essay shortener pass, or a single paragraph — runs in your browser. The text you paste is not uploaded to a server, is not sent to any AI service, and is not logged. The word and character count figures you see, including whether you have reached your target length, are also computed locally, on your device.",
+      "items": [
+        {
+          "title": "No upload",
+          "body": "The editor, the diff review and the download TXT action all work on your copy of the text, in your browser."
+        },
+        {
+          "title": "No text telemetry",
+          "body": "The site does not record what you pasted, what it shortened, or which redundant phrases it removed."
+        }
+      ]
+    },
+    {
+      "id": "accounts-payments",
+      "title": "Accounts and payments",
+      "body": "If you subscribe to Pro or Studio, sign-in is handled through Google so the site can recognise your plan. The site stores your account identifier and your plan status. It never sees your card details: payments are processed by Stripe, which collects the billing information needed for the charge under its own privacy policy.",
+      "items": [
+        {
+          "title": "Custom phrase lists",
+          "body": "Paid plans can save a personal list of phrases to shorten. That list is stored so the plan works across your visits, and you can ask for it to be deleted at any time through the contact form."
+        }
+      ]
+    },
+    {
+      "id": "contact-form",
+      "title": "Contact form",
+      "body": "The message form on the [contact page](/contact/) sends your message, your email address and whatever you choose to include to the site's owner, so the request can be answered. Messages are kept only as long as needed to handle them."
+    },
+    {
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "The site uses only the cookies needed for sign-in sessions and the Stripe checkout. It sets no advertising or analytics tracking cookies. The [cookie policy](/cookies/) lists them in full."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Privacy Policy",
+    "author": {
+      "@type": "Organization",
+      "name": "Paragraph Shortener"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Paragraph Shortener"
+    }
+  }
+}

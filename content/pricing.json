@@ -1,0 +1,146 @@
+{
+  "title": "Pricing – Paragraph Shortener Pro",
+  "description": "Free single-document compression with no quota wall. Pro and Studio add batch compression, saved phrase lists and priority processing, from $7 a month.",
+  "h1": "Paragraph Shortener Pro pricing",
+  "heroText": "",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Plans",
+      "body": "The free core does the whole compression job on one document at a time. The paid plans are for writers who compress several documents in a sitting and want the tool to remember their own wording rules.",
+      "items": [
+        {
+          "title": "Free — $0",
+          "body": "For trying the tool on a single draft. Full compression with every target setting (percent or exact words or characters), the marked diff with restore and undo changes, and copy or download TXT. Limits: one document per run, no saved custom phrase lists."
+        },
+        {
+          "title": "Pro — first month $3.50, then $7/mo",
+          "body": "For writers compressing several pieces a week: papers, applications, work drafts. Batch local compression of up to 10 documents per run, custom phrase lists of up to 200 replacement rules, and priority queue ahead of free users. Recommended for most buyers."
+        },
+        {
+          "title": "Pro yearly — $5.83/mo, billed $70 yearly",
+          "body": "Same limits as Pro monthly, paid once for the year. Save 17% against the monthly price."
+        },
+        {
+          "title": "Studio — first month $6, then $12/mo",
+          "body": "For high-volume writers, editors and small studios: up to 30 documents per run, custom phrase lists of up to 1,000 replacement rules, higher priority queue, and export history kept for 90 days."
+        },
+        {
+          "title": "Studio yearly — $10/mo, billed $120 yearly",
+          "body": "Same limits as Studio monthly, paid once for the year. Save 17% against the monthly price."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "What separates the plans",
+      "body": "The table lists every limit that differs between the tiers.",
+      "table": {
+        "caption": "Plan limits",
+        "columns": [
+          "Free",
+          "Pro",
+          "Studio"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Documents per run",
+              "1",
+              "10"
+            ],
+            "status": "working",
+            "recordKey": "documents-per-run",
+            "observedAt": "2026-12-23"
+          },
+          {
+            "cells": [
+              "Saved phrase rules",
+              "—",
+              "200"
+            ],
+            "status": "working",
+            "recordKey": "custom-phrases",
+            "observedAt": "2026-12-23"
+          },
+          {
+            "cells": [
+              "Queue priority",
+              "Standard",
+              "Priority"
+            ],
+            "status": "working",
+            "recordKey": "queue-priority",
+            "observedAt": "2026-12-23"
+          },
+          {
+            "cells": [
+              "Export history",
+              "—",
+              "—"
+            ],
+            "status": "working",
+            "recordKey": "export-history",
+            "observedAt": "2026-12-23"
+          }
+        ],
+        "lastCheckedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "trust",
+      "title": "Payments",
+      "body": "Checkout is handled by Stripe: card, Apple Pay, Google Pay and Link. Verified payment methods, cancel anytime — refunds and cancellation are set out in the [refund policy](/refund/)."
+    },
+    {
+      "id": "faq",
+      "title": "Billing questions",
+      "body": "The things buyers ask before checking out."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I cancel anytime?",
+      "answer": "Yes. Monthly plans renew month to month and can be cancelled at any time; yearly plans run to the end of the year you paid for. The checkout page states today's charge, the renewal price and cancellation before you pay."
+    },
+    {
+      "question": "How does the first-month 50% discount work?",
+      "answer": "New customers pay half for the first month: $3.50 on Pro, $6 on Studio. The following month billing moves to the regular price, $7 or $12. The discount applies once per customer and cannot be combined with an annual plan."
+    },
+    {
+      "question": "Do yearly plans save money?",
+      "answer": "Yes. Pro yearly is $70 instead of $84 over twelve months, and Studio yearly is $120 instead of $144 — about 17% off in both cases, billed once."
+    },
+    {
+      "question": "Which payment methods can I use?",
+      "answer": "Cards, Apple Pay, Google Pay and Link, all through Stripe Checkout. Payment details are held by Stripe, never by this site."
+    },
+    {
+      "question": "What if a plan is not right for me?",
+      "answer": "Refunds and cancellations follow the refund policy linked above. If something about a purchase or a plan does not work as described, write through the [contact form](/contact/) and it will be put right."
+    },
+    {
+      "question": "Does paying change how the tool works?",
+      "answer": "No paid tier touches the compression itself — it is the same browser-local engine. Paid plans add batch runs, saved phrase lists and priority, and the free path is never blocked to push an upgrade."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Paragraph Shortener",
+        "item": "https://paragraphshortener.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Pricing",
+        "item": "https://paragraphshortener.com/pricing/"
+      }
+    ]
+  }
+}

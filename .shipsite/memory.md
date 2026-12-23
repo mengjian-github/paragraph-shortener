@@ -1,0 +1,23 @@
+# Site memory
+
+<!-- site-memory/1 -->
+
+What this site's agents (the engineer, its repairs, the designer and the maker) decided and learned, so a mistake fixed once stays fixed.
+Every build, repair and design run reads it first. It is your file: edit, add or delete any line, and add sections of your own.
+One line per entry: `- date · what — why: reason (from where)`.
+An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
+
+## Owner decisions
+_(none yet)_
+
+## Never do
+_(none yet)_
+
+## Product decisions
+- 2026-12-23 · 首页首屏草稿已定稿存档（四态：空/就绪/运行中/结果；深矿物青 #0D5B56 场 + 暖白两态展开工作台，青色删除线 diff + Restore），aesthetic_direction 统一为 "Proofreader's teal strike on warm proof paper"；渲染受 owner_browser_unavailable:cloud_browser_held 阻断未执行。 — why: 契约 check_design 全字段 passed、self_check_draft 无阻断项；站长本月云浏览器小时已用尽，render_draft 本阶段无法运行，草稿需待站长启用后按 states "ready,working,result"（edits-only）渲染，勿重新起草。 (from run_7bfe215a-eff-design)
+
+## Open issues
+- 2026-12-23 · Home first-screen draft (/, four tool states: empty/ready/working/result) is stored via self_check_draft but not yet rendered — owner's cloud browser is held (cloud_browser_held), render_draft cannot run this stage; next — why: render_draft returned owner_browser_unavailable:cloud_browser_held on 2026-12 turn 2; the stage instruction says carry on with check_design and hand the stored draft on. (from run_7bfe215a-eff-design)
+
+## Lessons
+_(none yet)_

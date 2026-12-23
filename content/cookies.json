@@ -1,0 +1,42 @@
+{
+  "title": "Cookie Policy – Paragraph Shortener",
+  "description": "Paragraph Shortener sets only the cookies needed for sign-in and Stripe checkout. No advertising or analytics tracking cookies.",
+  "h1": "Cookie Policy",
+  "heroText": "This site keeps cookies to a minimum. Here is every kind it sets, and none of them track you across other websites.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "essential",
+      "title": "Essential cookies only",
+      "body": "Two purposes, both necessary for the site to work: a session cookie that keeps you signed in if you have a paid plan, and cookies set by Stripe during checkout to process your payment securely.",
+      "items": [
+        {
+          "title": "Session",
+          "body": "Set when you sign in with Google; lets the site recognise your plan on your next visit."
+        },
+        {
+          "title": "Stripe",
+          "body": "Set by Stripe's checkout while a payment is processed; Stripe controls these cookies."
+        }
+      ]
+    },
+    {
+      "id": "no-tracking",
+      "title": "What is not set",
+      "body": "No advertising cookies, no analytics or profiling cookies, no cross-site trackers. Nothing records the text you paste into the editor. You can clear cookies in your browser settings at any time; clearing the session cookie simply signs you out."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Cookie Policy",
+    "author": {
+      "@type": "Organization",
+      "name": "Paragraph Shortener"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Paragraph Shortener"
+    }
+  }
+}

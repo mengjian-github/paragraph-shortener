@@ -1,0 +1,37 @@
+{
+  "title": "Refund Policy – Paragraph Shortener",
+  "description": "How to cancel a Paragraph Shortener subscription and how to request a refund through the contact form.",
+  "h1": "Refund Policy",
+  "heroText": "You can cancel either paid plan at any time, and you keep what you paid for until the end of that billing period. If a charge went wrong, here is how to get it looked at.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "cancelling",
+      "title": "Cancelling your plan",
+      "body": "Cancelling Pro or Studio stops the next renewal immediately. Your plan stays active, with its document limits and custom phrase lists, until the end of the period you have already paid for. There is no cancellation fee."
+    },
+    {
+      "id": "requesting-refund",
+      "title": "Requesting a refund",
+      "body": "Send a refund request through the message form on the contact page. Include the email address on the Stripe receipt, the date and amount of the charge, and what went wrong. Requests made shortly after an accidental or duplicate charge are the easiest to resolve; each request is reviewed individually by the site's owner."
+    },
+    {
+      "id": "intro-offer",
+      "title": "About the first-month offer",
+      "body": "New subscriptions start with the first month 50% off, then the regular monthly price applies unless you cancel before renewal. A discounted first month is a paid month like any other, and the same cancellation terms apply to it."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Refund Policy",
+    "author": {
+      "@type": "Organization",
+      "name": "Paragraph Shortener"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Paragraph Shortener"
+    }
+  }
+}

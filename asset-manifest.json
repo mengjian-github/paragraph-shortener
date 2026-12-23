@@ -1,0 +1,9 @@
+{
+  "available": [
+    "/images/entities/documents-per-run.svg",
+    "/images/entities/custom-phrases.svg",
+    "/images/entities/queue-priority.svg",
+    "/images/entities/export-history.svg"
+  ],
+  "missing": []
+}

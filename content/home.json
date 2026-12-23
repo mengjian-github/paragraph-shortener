@@ -1,0 +1,225 @@
+{
+  "title": "Paragraph Shortener – Cut Word Count, Keep the Meaning",
+  "description": "Shorten a paragraph to an exact word or character count in your browser. Free, no sign-up. Review every edit, restore any line, and keep the original meaning.",
+  "h1": "Paragraph Shortener",
+  "heroText": "Paste your text, pick how much to cut — 10, 25 or 50 percent, or an exact target in words or characters — and this paragraph shortener shows every edit it made before you accept anything. It works entirely in your browser: nothing is uploaded, no sign-up is needed, and the free core has no quota wall.",
+  "ctas": [
+    {
+      "label": "Shorten a paragraph now",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See what Pro adds",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "Four steps from over-limit draft to text that fits. Every step stays on your device.",
+      "steps": [
+        {
+          "title": "Paste your text",
+          "body": "Plain text from any editor. Your paragraphs and line breaks are kept exactly as you wrote them, so the result drops back into your document without reformatting."
+        },
+        {
+          "title": "Choose how much to cut",
+          "body": "Take a preset of 10, 25 or 50 percent, or set an exact target word count or character count. Live counts for original and result sit beside each other, so you watch the gap close as you reduce word count."
+        },
+        {
+          "title": "Review the diff",
+          "body": "Every deletion is marked in the result pane. Restore any single suggestion you want to keep, and undo changes in one step if a run cut deeper than you meant. Nothing is final until you copy it out."
+        },
+        {
+          "title": "Copy or download TXT",
+          "body": "Take the result into your document, or download it as a TXT file. Run it again with a different target any time; repeat runs never change an earlier result."
+        }
+      ]
+    },
+    {
+      "id": "what-it-cuts",
+      "title": "What it cuts",
+      "body": "The engine removes length the reader never misses, with sentence-aware boundaries so a cut never breaks a sentence in half. It works by three kinds of edits:",
+      "items": [
+        {
+          "title": "Redundant phrases",
+          "body": "Pairs like \"each and every\" or \"completely eliminate\" say one thing twice. The shortener collapses them to the stronger word."
+        },
+        {
+          "title": "Wordy constructions",
+          "body": "\"In order to\" becomes \"to\"; \"due to the fact that\" becomes \"because\". The replacement keeps the sentence's grammar intact."
+        },
+        {
+          "title": "Filler words",
+          "body": "Openers like \"there is\", hedges like \"very\" and \"really\" pad sentences without adding meaning. They go first."
+        },
+        {
+          "title": "A plain-language check",
+          "body": "This matches public writing guidance: writing experts recommend paragraphs of no more than 150 words, and short sentences carry complex information better. See the [federal plain-language paragraph guideline](https://www.plainlanguage.gov/guidelines/concise/write-short-paragraphs) and its [companion on short sentences](https://www.plainlanguage.gov/guidelines/concise/write-short-sentences)."
+        }
+      ]
+    },
+    {
+      "id": "what-stays",
+      "title": "What stays untouched",
+      "body": "Cutting length must not cut the load-bearing parts of your text. The engine protects them by rule, and it tells you honestly when a target is out of reach.",
+      "items": [
+        {
+          "title": "The original meaning",
+          "body": "Edits remove words, not ideas. The argument, its order and its claims keep the original meaning; a generic text shortener that rewrites sentences cannot promise that."
+        },
+        {
+          "title": "Names, numbers, dates",
+          "body": "Proper nouns, figures, dates and measurements are never altered, because a changed number is a wrong document."
+        },
+        {
+          "title": "Quotes and citations",
+          "body": "Quoted material is left as written — with APA style, direct quotations of 40 words or fewer must stay verbatim in quotation marks, per this [APA 7 formatting checklist](https://ocls.indwes.edu/homepage/apa-7e-checklist)."
+        },
+        {
+          "title": "URLs and conditions",
+          "body": "Links, negations (\"not\", \"never\") and conditional clauses (\"if\", \"unless\") are preserved, since removing one flips what a sentence says."
+        },
+        {
+          "title": "An honest gap",
+          "body": "If the target cannot be reached without losing meaning, the tool says so and shows how far it got. It never chops text to hit a number or invents content to fill one."
+        },
+        {
+          "title": "Who runs it",
+          "body": "Paragraph Shortener is an independent site run by its owner. It is not affiliated with any writing platform or brand it compares against."
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "title": "Questions writers ask",
+      "body": "Short answers to the things people check before pasting a draft."
+    },
+    {
+      "id": "shorten-it-now",
+      "title": "Shorten it now",
+      "body": "Paste your over-limit draft into the editor above, pick a target, and watch the marked edits bring the count down — then keep only the cuts you agree with."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is my text uploaded anywhere?",
+      "answer": "No. The shortening runs in your browser, on your device. Your draft is never sent to a server, stored, or used to train anything. What that means in detail — the site sets no advertising or tracking cookies and keeps no copy of your text — is in the [privacy policy](/privacy/), and the site's ground rules are in its [terms](/terms/)."
+    },
+    {
+      "question": "Will it hit my exact target word count?",
+      "answer": "Often, yes, and the live counts show it. When a target would force the tool to remove meaning — a dense legal clause, a quote you must keep — it stops at the largest safe cut and explains the gap instead of chopping sentences to reach the number. You then decide: accept the result, restore suggestions, or set a new target."
+    },
+    {
+      "question": "Does it keep quotes and citations intact?",
+      "answer": "Yes. Quoted text is never edited, because citation styles require quotations to stay verbatim; in APA style, for example, short direct quotations must reproduce the source exactly. Citation markers, reference lists, URLs, numbers and dates all pass through unchanged."
+    },
+    {
+      "question": "Is this an AI tool?",
+      "answer": "The free core is not generative. It applies deterministic editing rules — collapsing redundancy, replacing wordy phrases, removing filler words — at sentence boundaries. The same input always produces the same output, which is why every edit is reviewable and reversible. No text is sent to a language model."
+    },
+    {
+      "question": "What does the paid plan add?",
+      "answer": "Batch compression of several documents in one run, saved custom phrase lists for wording you replace repeatedly, and priority processing. All prices and limits are on the [pricing page](/pricing/); the free single-document core stays fully usable with no quota wall."
+    },
+    {
+      "question": "Something it cut looks wrong. What do I do?",
+      "answer": "Restore that suggestion in the diff view and keep the original wording — you never have to accept a bad edit. If a rule repeatedly misfires on text like yours, write through the [contact form](/contact/) with the sentence and what you expected; reports shape the next set of rules."
+    },
+    {
+      "question": "Do I need an account?",
+      "answer": "No. Paste, shorten, review, copy — the whole core task works anonymously in your browser with no sign-in and no quota wall. An account is only involved if you choose a paid plan for batch compression."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Paragraph Shortener",
+        "url": "https://paragraphshortener.com/",
+        "applicationCategory": "WritingApplication",
+        "operatingSystem": "Web",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "Organization",
+        "name": "Paragraph Shortener",
+        "url": "https://paragraphshortener.com/"
+      },
+      {
+        "@type": "WebSite",
+        "name": "Paragraph Shortener",
+        "url": "https://paragraphshortener.com/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is my text uploaded anywhere?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The shortening runs in your browser, on your device. Your draft is never sent to a server, stored, or used to train anything."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will it hit my exact target word count?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Often, yes. When a target would force the tool to remove meaning, it stops at the largest safe cut and explains the gap instead of chopping sentences to reach the number."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it keep quotes and citations intact?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Quoted text is never edited. Citation markers, reference lists, URLs, numbers and dates all pass through unchanged."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is this an AI tool?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The free core is not generative. It applies deterministic editing rules at sentence boundaries; the same input always produces the same output. No text is sent to a language model."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What does the paid plan add?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Batch compression of several documents in one run, saved custom phrase lists, and priority processing. The free single-document core stays fully usable."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Something it cut looks wrong. What do I do?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Restore that suggestion in the diff view. If a rule repeatedly misfires, report the sentence through the contact form."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need an account?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The whole core task works anonymously in your browser with no sign-in and no quota wall."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

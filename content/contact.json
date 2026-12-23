@@ -1,0 +1,51 @@
+{
+  "title": "Contact Paragraph Shortener",
+  "description": "Write to Paragraph Shortener about a result that looks wrong, a missing feature, a billing question or a privacy request. Every message reaches the owner.",
+  "h1": "Contact Paragraph Shortener",
+  "heroText": "",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-to-write",
+      "title": "What to write about",
+      "body": "Use the form below. Messages reach the owner directly.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "Include the text you pasted and the result you expected, so the edit can be reproduced and, if it is a rule problem, fixed."
+        },
+        {
+          "title": "A missing feature",
+          "body": "If the tool will not do something your limit requires, say what you tried to compress and what you needed. Feature requests are read, even when they are not built."
+        },
+        {
+          "title": "A paid plan or billing question",
+          "body": "Include the email address you paid with and what the charge or plan question is. Refund eligibility is set out in the [refund policy](/refund/), which answers most cases first."
+        },
+        {
+          "title": "A privacy or deletion request",
+          "body": "Ask about the data described in the [privacy policy](/privacy/). Deletion requests are carried out and confirmed."
+        }
+      ]
+    },
+    {
+      "id": "what-we-cannot-help-with",
+      "title": "What this site cannot help with",
+      "body": "Two things, said plainly. This site does not write, rewrite or grade your text — it only shortens what you paste. And it cannot guarantee any outcome that depends on someone else's rules, such as a journal's acceptance, a submission portal's limits, or a grade. What it can promise is on the [homepage](/): a shorter text with the meaning kept, and an honest note when a target cannot be reached safely."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Contact Paragraph Shortener",
+    "author": {
+      "@type": "Organization",
+      "name": "Paragraph Shortener"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Paragraph Shortener"
+    },
+    "mainEntityOfPage": "https://paragraphshortener.com/contact/"
+  }
+}
