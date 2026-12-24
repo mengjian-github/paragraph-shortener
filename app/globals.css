@@ -99,9 +99,209 @@ h1, h2, h3, h4 {
   font-weight: 600;
   letter-spacing: -0.01em;
   text-wrap: balance;
+  /* Flat title step: page h1s sit on the scale at the display size. */
+  font-size: var(--text-display);
 }
 
-p { text-wrap: pretty; }
+p, li { text-wrap: pretty; }
+
+/* Every page's section content keeps one reading measure (about 45-90
+   characters a line) wherever it sits — beside an aside or the page index. */
+.ps-section p,
+.ps-section li,
+.ps-body-aside,
+.ps-legal-section p,
+.ps-legal-section li,
+.ps-legal-items dd,
+.ps-contact-section p {
+  max-width: 80ch;
+}
+
+/* Code-drawn figures beside the text they explain (A1, A6, A16) */
+.ps-fig {
+  margin: var(--space-block) 0 var(--space-1);
+  padding: var(--space-4);
+  border: 1px solid var(--line-1);
+  border-radius: 12px;
+  background: var(--paper-2);
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.ps-fig-body {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.ps-fig-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.ps-fig-title {
+  font-size: var(--text-0);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.ps-fig-count {
+  font-size: var(--text-0);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-2);
+}
+
+.ps-fig-track {
+  position: relative;
+  height: 2.25rem;
+  border-radius: 999px;
+  background: var(--paper-3);
+  border: 1px solid var(--line-1);
+  overflow: hidden;
+}
+
+.ps-fig-cut,
+.ps-fig-kept {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+}
+
+.ps-fig-cut {
+  left: 0;
+  background: color-mix(in srgb, var(--danger) 18%, var(--paper-2));
+}
+
+.ps-fig-cut::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    -45deg,
+    transparent 0 7px,
+    color-mix(in srgb, var(--danger) 45%, transparent) 7px 8px
+  );
+}
+
+.ps-fig-kept {
+  right: 0;
+  background: color-mix(in srgb, var(--accent) 16%, var(--paper-2));
+}
+
+.ps-fig-legend {
+  display: flex;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  font-size: var(--text-0);
+  color: var(--ink-2);
+}
+
+.ps-fig-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.ps-fig-swatch {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 3px;
+  border: 1px solid var(--line-1);
+}
+
+.ps-fig-swatch.is-cut {
+  background: color-mix(in srgb, var(--danger) 30%, var(--paper-2));
+}
+
+.ps-fig-swatch.is-kept {
+  background: color-mix(in srgb, var(--accent) 30%, var(--paper-2));
+}
+
+.ps-fig-caption {
+  font-size: var(--text-0);
+  color: var(--ink-2);
+  max-width: 80ch;
+}
+
+/* Narrow screens: a long table header breaks its label above its value (also-fix, 390px) */
+@media (max-width: 480px) {
+  .ps-table th[data-long] {
+    white-space: normal;
+  }
+}
+
+/* Figures drawn in code: a diagram in the page, sized inside the reading measure. */
+.ps-fig {
+  display: block;
+  max-width: min(720px, 100%);
+  margin: 0.5rem 0 1.5rem;
+}
+
+.ps-fig-bar {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--ink-soft, #4b5563);
+}
+
+.ps-fig-bar span:last-child {
+  font-variant-numeric: tabular-nums;
+}
+
+.ps-fig-track {
+  display: flex;
+  height: 14px;
+  margin: 0.35rem 0 0.6rem;
+  overflow: hidden;
+  background: var(--teal, #0d5b56);
+}
+
+.ps-fig-cut {
+  background: #c2410c;
+}
+
+.ps-fig-kept {
+  background: var(--teal, #0d5b56);
+}
+
+.ps-fig-caption,
+.ps-fig figcaption {
+  margin: 0.5rem 0 0;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--ink-soft, #4b5563);
+}
+
+.ps-comparison .ps-fig {
+  max-width: 560px;
+}
+
+/* Long first-column values (e.g. "Saved phrase rules") break to their own line
+   instead of squeezing into a three-line cell at 390px. */
+.ps-table th[data-long] {
+  white-space: normal;
+}
+
+.ps-table th[data-long] .ps-cell-value {
+  display: block;
+  margin-top: 0.15rem;
+}
+
+/* Reading rhythm: one section rhythm token across the site. */
+main > .ps-section,
+main > .ps-pricing-section,
+.ps-contact-section,
+.ps-legal-section {
+  margin-top: var(--space-section);
+}
+
+/* Page heads (h1 + lede) sit one section step above their first section. */
+main > .ps-page-head + section { margin-top: var(--space-section); }
 
 /* Controls — one family, styled, with every state written */
 .ps-btn {
@@ -173,11 +373,13 @@ p { text-wrap: pretty; }
   appearance: none;
   min-height: 50px;
   padding-right: 2.2rem;
-  background-image: linear-gradient(45deg, transparent 50%, var(--accent) 50%),
-    linear-gradient(135deg, var(--accent) 50%, transparent 50%);
-  background-position: calc(100% - 18px) 55%, calc(100% - 12px) 55%;
-  background-size: 6px 6px;
+  /* Flat caret: a CSS triangle drawn with a single solid colour, no gradient. */
+  background-image: linear-gradient(var(--accent-deep), var(--accent-deep));
+  background-position: right 0.95rem top 55%;
+  background-size: 12px 4px;
   background-repeat: no-repeat;
+  background-origin: content-box;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
 }
 
 /* The teal strike — the proofreader's signature */
@@ -551,12 +753,12 @@ p { text-wrap: pretty; }
   margin: 0 auto;
   padding: 3.5rem 1.5rem 4rem;
 }
-.ps-body > * { max-width: 68ch; margin-left: auto; margin-right: auto; }
+.ps-body > * { max-width: 80ch; margin-left: auto; margin-right: auto; }
 @media (max-width: 900px) {
   .ps-body { grid-template-columns: minmax(0, 1fr); }
 }
 .ps-section { scroll-margin-top: 5rem; }
-.ps-section + .ps-section { margin-top: 2.75rem; }
+.ps-section + .ps-section { margin-top: var(--space-section); }
 .ps-section h2 {
   font: 600 clamp(1.35rem, 2.2vw, 1.7rem)/1.25 var(--font-display);
   margin: 0 0 0.9rem;
@@ -720,7 +922,8 @@ p { text-wrap: pretty; }
   max-width: 1120px;
   width: 100%;
   min-width: 0;
-  margin: 2.75rem auto 0;
+  /* One section rhythm: no odd margin — same top room as every other section. */
+  margin: var(--space-section) auto 0;
   padding: 0 1.5rem;
   box-sizing: border-box;
 }
@@ -748,8 +951,10 @@ p { text-wrap: pretty; }
 .ps-table-checked { margin: 0.6rem 0 0; font-size: 0.85rem; color: var(--text-faint); }
 
 .ps-faq-entry {
-  border-top: 1px solid var(--line);
   padding: 0.9rem 0;
+}
+.ps-faq-entry + .ps-faq-entry {
+  border-top: 1px solid var(--line);
 }
 .ps-faq-entry summary {
   cursor: pointer;
@@ -780,7 +985,7 @@ p { text-wrap: pretty; }
 .ps-contact-status { margin: 0; font-size: 0.92rem; color: var(--text-muted); }
 .ps-contact-section {
   max-width: 760px;
-  margin: 2.75rem auto 0;
+  margin: var(--space-section) auto 0;
   padding: 0 1.5rem;
 }
 .ps-contact-section h2 {
@@ -797,10 +1002,10 @@ p { text-wrap: pretty; }
   text-transform: uppercase;
   color: var(--text-faint);
 }
-.ps-legal-head h1 { font: 600 clamp(1.8rem, 3vw, 2.3rem)/1.2 var(--font-display); margin: 0 0 0.6rem; }
+.ps-legal-head h1 { font: 600 var(--text-display)/1.2 var(--font-display); margin: 0 0 0.6rem; }
 .ps-legal-lede { margin: 0 0 0.75rem; font-size: 1.02rem; line-height: 1.6; color: var(--text-muted); }
 .ps-legal-revised { margin: 0 0 1rem; font-size: 0.88rem; color: var(--text-faint); }
-.ps-legal-section { margin-top: 2.75rem; scroll-margin-top: 5rem; }
+.ps-legal-section { margin-top: var(--space-section); scroll-margin-top: 5rem; }
 .ps-legal-section h2 {
   font: 600 clamp(1.3rem, 2.2vw, 1.6rem)/1.25 var(--font-display);
   margin: 0 0 0.9rem;

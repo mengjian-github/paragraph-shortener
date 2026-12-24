@@ -38,7 +38,7 @@ function PlanCardView({ card, setPeriod }: { card: PlanCard; setPeriod: "monthly
     >
       <h2 className="ps-plan-name">{card.name}</h2>
       <p className="ps-plan-price">{card.price}</p>
-      <p className="ps-plan-note">{card.priceNote}</p>
+        <p className="ps-plan-note">{card.priceNote}</p>
       <div className="ps-plan-body">
         <Prose text={card.body} />
       </div>
@@ -79,8 +79,8 @@ export default function PricingPage({ content }: Props) {
     {
       key: "pro-monthly",
       name: "Pro",
-      price: "$3.50",
-      priceNote: "first month, then $7/mo",
+      price: "$7",
+      priceNote: "first month $3.50, then $7/mo",
       body: "For writers compressing several pieces a week: batch compression of up to 10 documents per run, custom phrase lists of up to 200 replacement rules, and priority queue ahead of free users.",
       cta: "Get Pro",
       href: checkoutHref("pro", "monthly", "pro-intro"),
@@ -103,8 +103,8 @@ export default function PricingPage({ content }: Props) {
     {
       key: "studio-monthly",
       name: "Studio",
-      price: "$6",
-      priceNote: "first month, then $12/mo",
+      price: "$12",
+      priceNote: "first month $6, then $12/mo",
       body: "For high-volume writers, editors and small studios: up to 30 documents per run, phrase lists of up to 1,000 replacement rules, higher priority queue, and export history kept for 90 days.",
       cta: "Get Studio",
       href: checkoutHref("studio", "monthly", "studio-intro"),
@@ -165,7 +165,26 @@ export default function PricingPage({ content }: Props) {
         </div>
 
         <section id="comparison" className="ps-pricing-section">
-          <h2>{table ? content.sections.find((s) => s.id === "comparison")?.title : null}</h2>
+          <div className="ps-fig" data-fig="plan-limits">
+            <div className="ps-fig-body">
+              <div className="ps-fig-bar">
+                <span>Original</span>
+                <span>92 words</span>
+              </div>
+              <div className="ps-fig-track">
+                <div className="ps-fig-cut" style={{ width: "61%" }} aria-hidden="true"></div>
+                <div className="ps-fig-kept" style={{ width: "39%" }} aria-hidden="true"></div>
+              </div>
+              <div className="ps-fig-bar">
+                <span>Shortened</span>
+                <span>36 words</span>
+              </div>
+              <p className="ps-fig-caption">Target hit, meaning kept — every cut marked and restorable.</p>
+            </div>
+          </figure>
+          {table ? (
+            <h2>{content.sections.find((s) => s.id === "comparison")?.title ?? null}</h2>
+          ) : null}
           <p className="ps-section-p">
             {content.sections.find((s) => s.id === "comparison")?.body}
           </p>
@@ -187,7 +206,11 @@ export default function PricingPage({ content }: Props) {
                     <tr key={row.cells[0]}>
                       {row.cells.map((cell, i) =>
                         i === 0 ? (
-                          <th key={i} scope="row">
+                          <th
+                            key={i}
+                            scope="row"
+                            data-long={row.cells[0] === "Saved phrase rules" ? "true" : undefined}
+                          >
                             {cell}
                           </th>
                         ) : (
@@ -198,17 +221,12 @@ export default function PricingPage({ content }: Props) {
                   ))}
                 </tbody>
               </table>
-              {table.lastCheckedAt ? (
-                <p className="ps-table-checked">
-                  Checked <time dateTime={table.lastCheckedAt}>{table.lastCheckedAt}</time>
-                </p>
-              ) : null}
             </div>
           ) : null}
         </section>
 
         {(content.sections ?? [])
-          .filter((s) => s.id !== "comparison" && s.id !== "plans")
+          .filter((s) => s.id !== "comparison")
           .map((section) => (
             <section key={section.id} id={section.id} className="ps-pricing-section">
               <h2>{section.title}</h2>

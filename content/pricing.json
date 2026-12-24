@@ -1,6 +1,6 @@
 {
   "title": "Pricing – Paragraph Shortener Pro",
-  "description": "Free single-document compression with no quota wall. Pro and Studio add batch compression, saved phrase lists and priority processing, from $7 a month.",
+  "description": "Free single-document compression with no quota wall. Pro and Studio add batch compression, saved phrase lists and priority processing — Studio from $12 a month.",
   "h1": "Paragraph Shortener Pro pricing",
   "heroText": "",
   "ctas": [],
@@ -15,7 +15,7 @@
           "body": "For trying the tool on a single draft. Full compression with every target setting (percent or exact words or characters), the marked diff with restore and undo changes, and copy or download TXT. Limits: one document per run, no saved custom phrase lists."
         },
         {
-          "title": "Pro — first month $3.50, then $7/mo",
+          "title": "Pro — $7 a month, first month $3.50",
           "body": "For writers compressing several pieces a week: papers, applications, work drafts. Batch local compression of up to 10 documents per run, custom phrase lists of up to 200 replacement rules, and priority queue ahead of free users. Recommended for most buyers."
         },
         {
@@ -23,7 +23,7 @@
           "body": "Same limits as Pro monthly, paid once for the year. Save 17% against the monthly price."
         },
         {
-          "title": "Studio — first month $6, then $12/mo",
+          "title": "Studio — $12 a month, first month $6",
           "body": "For high-volume writers, editors and small studios: up to 30 documents per run, custom phrase lists of up to 1,000 replacement rules, higher priority queue, and export history kept for 90 days."
         },
         {
@@ -53,8 +53,7 @@
               "30"
             ],
             "status": "working",
-            "recordKey": "documents-per-run",
-            "observedAt": "2026-12-23"
+            "recordKey": "documents-per-run"
           },
           {
             "cells": [
@@ -64,8 +63,7 @@
               "1,000"
             ],
             "status": "working",
-            "recordKey": "custom-phrases",
-            "observedAt": "2026-12-23"
+            "recordKey": "custom-phrases"
           },
           {
             "cells": [
@@ -75,8 +73,7 @@
               "Priority"
             ],
             "status": "working",
-            "recordKey": "queue-priority",
-            "observedAt": "2026-12-23"
+            "recordKey": "queue-priority"
           },
           {
             "cells": [
@@ -86,11 +83,9 @@
               "90 days"
             ],
             "status": "working",
-            "recordKey": "export-history",
-            "observedAt": "2026-12-23"
+            "recordKey": "export-history"
           }
-        ],
-        "lastCheckedAt": "2026-12-23"
+        ]
       }
     },
     {
