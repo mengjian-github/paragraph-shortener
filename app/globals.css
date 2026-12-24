@@ -1014,6 +1014,29 @@ main > .ps-page-head + section { margin-top: var(--space-section); }
 .ps-legal-item dt { font: 600 1.05rem/1.3 var(--font-display); margin-bottom: 0.3rem; }
 .ps-legal-item dd { margin: 0; font-size: 0.98rem; line-height: 1.65; color: var(--text-muted); }
 
+/* Sentence Shortener page: quiet scope note beside the tool, related-pages line */
+.ps-scope-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0.9rem auto 0;
+  max-width: 72ch;
+  font-size: 0.92rem;
+  color: var(--text-faint);
+}
+.ps-scope-current { font-weight: 600; color: var(--text-muted); }
+.ps-scope-switch { color: var(--accent-deep); }
+.ps-related {
+  margin: 2.5rem auto 0;
+  max-width: 72ch;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--text-muted);
+  border-top: 1px solid var(--line);
+  padding-top: 1.25rem;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

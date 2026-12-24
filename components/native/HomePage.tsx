@@ -65,6 +65,12 @@ export default function HomePage() {
               ) : null}
             </section>
           ))}
+          <p className="ps-related">
+            Working on a single sentence? The{" "}
+            <a href="/sentence-shortener/">sentence shortener</a> cuts one
+            sentence to an exact word or character count with the same
+            review-and-restore proof.
+          </p>
         </div>
       </main>
       <SiteFooter config={siteConfigJson as unknown as SiteConfig} />

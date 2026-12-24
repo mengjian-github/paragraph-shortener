@@ -1,0 +1,61 @@
+{
+  "title": "Sentence Shortener – Trim Long Sentences to Fit",
+  "description": "Free sentence shortener that trims long sentences to a target word or character count in your browser. Review every cut and keep names, numbers and meaning.",
+  "h1": "Sentence Shortener",
+  "heroText": "Paste one sentence or a short passage into the sentence shortener above. It is already set to sentence scope: choose an exact word count, an exact character count, or a 10%, 25% or 50% cut, then run Shorten. Your original and shortened text sit side by side with live word and character counts. Every deletion or replacement is marked in the result pane, so you can restore one suggestion, undo all changes in one step, and only then copy the result or download it as a TXT file.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "shortener",
+      "title": "A real result, with every cut visible",
+      "body": "Try the page's sample sentence: “There is a very clear link between regular exercise and better sleep in older adults.” Shortening removes the “there is” opener and the hedge “very,” producing: “A clear link between regular exercise and better sleep in older adults.” The live count moves from 15 words to 12 words. The result is still the original sentence, not a newly written paraphrase: only the marked filler has gone. You can inspect that edit, put “very” back by restoring its suggestion, or return to the untouched original before copying or downloading."
+    },
+    {
+      "id": "examples",
+      "title": "Before and after examples",
+      "body": "These examples show the kinds of edits the sentence shortener makes when they are safe and applicable. Each pair is an exact before-and-after result, with the original word count followed by the shortened count.",
+      "items": [
+        {
+          "title": "Filler opener and hedge — 15 words to 12",
+          "body": "Before: “There is a very clear link between regular exercise and better sleep in older adults.” After: “A clear link between regular exercise and better sleep in older adults.” The opening “There is a” construction becomes “A,” and the hedge “very” is removed. The link, the two things being linked, and the group being described all remain."
+        },
+        {
+          "title": "Wordy phrases — 23 words to 17",
+          "body": "Before: “The team revised the survey in order to reduce bias, and they repeated it due to the fact that two items were unclear.” After: “The team revised the survey to reduce bias, and they repeated it because two items were unclear.” Here “in order to” becomes “to,” while “due to the fact that” becomes “because.” The purpose and the reason stay attached to the same actions."
+        },
+        {
+          "title": "A redundant pair — 13 words to 11",
+          "body": "Before: “Each and every participant signed the consent form before the first interview began.” After: “Each participant signed the consent form before the first interview began.” Replacing “each and every” with “each” removes repetition without changing who had to sign or when they signed."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "What it safely cuts — and what it never does",
+      "body": "This tool makes sentence-aware, meaning-preserving edits. It works within sentence boundaries rather than splitting a sentence into fragments, and it is built to preserve names, numbers, dates, quotations, negations and conditions. It does not summarize, reword ideas into fresh phrasing, or fix grammar and style. Sometimes a requested count is out of reach once all safe edits are exhausted. In that case it stops with meaning intact and reports the honest gap: the count still remaining and why further cutting would require removing content rather than only trimming it."
+    },
+    {
+      "id": "privacy-and-scope",
+      "title": "Your draft stays on your device",
+      "body": "The engine runs locally in your browser, so your pasted text is not uploaded for compression. The free core covers one document at a time with the full set of target, review and export controls. Batch compression and saved custom phrase lists belong to the paid plans; see [pricing](/pricing/) for what each plan includes. This page is part of [Paragraph Shortener](/), and the homepage's [sentence shortener](/) uses the same preservation-first approach for broader passages. Last updated: publication date. Ready to work on your own line? [Shorten sentences](#shortener)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does it keep the original meaning, names and numbers?",
+      "answer": "Yes. Its edits target filler, wordy phrases and redundant pairs rather than your facts or claims. Names, numbers, dates, quotations, negations and conditions are protected by the preservation rules."
+    },
+    {
+      "question": "How is this different from an AI summarizer?",
+      "answer": "An AI summarizer writes a new, shorter version of your ideas. This sentence shortener keeps your wording wherever it can and shows each rule-based cut as an individual suggestion you can restore."
+    },
+    {
+      "question": "Is my text uploaded anywhere?",
+      "answer": "No. Compression runs in your browser on your device, so using it does not send your draft to a remote compression service."
+    },
+    {
+      "question": "What happens when it cannot reach the target count?",
+      "answer": "It returns the result of all safe cuts, tells you how much of the gap remains, and explains that reaching the target would mean deleting content. It does not force the count by cutting protected or meaning-bearing text."
+    }
+  ]
+}

@@ -210,9 +210,24 @@
       "copyContractRef": "copy:73261928b914134460c6a1d38c9657d6442bfbbf7080b367187ed71aa67a252d",
       "verdict": "not_applicable",
       "lastModified": "2026-12-23"
+    },
+    {
+      "path": "/sentence-shortener/",
+      "contentKey": "sentence-shortener",
+      "role": "tool_variant",
+      "title": "Sentence Shortener – Trim Long Sentences to Fit",
+      "description": "Free sentence shortener that trims long sentences to a target word or character count in your browser. Review every cut and keep names, numbers and meaning.",
+      "index": true,
+      "navLabel": "Sentence Shortener",
+      "lastModified": "2026-12-24",
+      "canonical": "/sentence-shortener/"
     }
   ],
   "nav": [
+    {
+      "label": "Sentence Shortener",
+      "href": "/sentence-shortener/"
+    },
     {
       "label": "Pricing",
       "href": "/pricing/"
@@ -1039,8 +1054,12 @@
       "links": [
         {
           "label": "Paragraph Shortener",
-          "href": "/"
-        }
+      "href": "/"
+    },
+    {
+      "label": "Sentence Shortener",
+      "href": "/sentence-shortener/"
+    }
       ]
     },
     {
