@@ -281,6 +281,41 @@ p, li { text-wrap: pretty; }
   max-width: 560px;
 }
 
+/* Worked before/after sample on the pricing page: the original and the tool's
+   own shortened version, each with its word count. */
+.ps-sample {
+  margin: 0;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.ps-sample-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--line-1);
+  padding-bottom: 0.35rem;
+}
+
+.ps-sample-label {
+  font-size: var(--text-0);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.ps-sample-count {
+  font-size: var(--text-0);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-2);
+}
+
+.ps-sample-text {
+  margin: 0;
+  max-width: 80ch;
+}
+
 /* Long first-column values (e.g. "Saved phrase rules") break to their own line
    instead of squeezing into a three-line cell at 390px. */
 .ps-table th[data-long] {

@@ -164,24 +164,49 @@ export default function PricingPage({ content }: Props) {
           ))}
         </div>
 
-        <section id="comparison" className="ps-pricing-section">
-          <div className="ps-fig" data-fig="plan-limits">
-            <div className="ps-fig-body">
-              <div className="ps-fig-bar">
-                <span>Original</span>
-                <span>92 words</span>
+        {/* One worked sample, placed first after the plans: the original and the
+            tool's own shortened version side by side with both word counts, so a
+            buyer can verify the result on the free plan before anything is paid. */}
+        <section id="example" className="ps-pricing-section">
+          <div className="ps-fig" data-fig="plan-sample">
+            <figure className="ps-sample">
+              <div className="ps-sample-head">
+                <span className="ps-sample-label">Original</span>
+                <span className="ps-sample-count">69 words</span>
               </div>
-              <div className="ps-fig-track">
-                <div className="ps-fig-cut" style={{ width: "61%" }} aria-hidden="true"></div>
-                <div className="ps-fig-kept" style={{ width: "39%" }} aria-hidden="true"></div>
+              <p className="ps-sample-text">
+                At this point in time, in spite of the fact that the committee had a
+                large number of concerns, it decided in order to keep the project
+                moving that it would utilize the sealed log, and the vast majority of
+                members agreed that due to the fact that funding was secure, each and
+                every entry in the process of being made by hand could commence in the
+                near future.
+              </p>
+              <div className="ps-sample-head">
+                <span className="ps-sample-label">Shortened, 25% cut</span>
+                <span className="ps-sample-count">43 words</span>
               </div>
-              <div className="ps-fig-bar">
-                <span>Shortened</span>
-                <span>36 words</span>
-              </div>
-              <p className="ps-fig-caption">Target hit, meaning kept — every cut marked and restorable.</p>
+              <p className="ps-sample-text">
+                At this point in time, although the committee had many concerns, it
+                decided to keep the project moving that it would use the sealed log,
+                and most members agreed that because funding was secure, every entry
+                being made by hand could start soon.
+              </p>
+              <figcaption className="ps-fig-caption">
+                Produced by the same engine the free tool runs in your browser — paste
+                the original above, pick 25%, and you get the shortened text below it,
+                word for word. Every replacement keeps grammar, names, numbers and
+                quotes untouched. Free plan, no account needed.
+              </figcaption>
+            </figure>
+            <div className="ps-fig-track" aria-hidden="true">
+              <div className="ps-fig-cut" style={{ width: "38%" }}></div>
+              <div className="ps-fig-kept" style={{ width: "62%" }}></div>
             </div>
           </div>
+        </section>
+
+        <section id="comparison" className="ps-pricing-section">
           {table ? (
             <h2>{content.sections.find((s) => s.id === "comparison")?.title ?? null}</h2>
           ) : null}

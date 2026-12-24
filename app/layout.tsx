@@ -9,6 +9,7 @@ import "./frame.css";
 import "./globals.css";
 
 import { AnalyticsTags } from "../components/AnalyticsTags";
+import { VisitReport } from "../components/VisitReport";
 
 export const metadata = {
   title: "Shipsite Generated Site",
@@ -19,6 +20,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <>
       <AnalyticsTags />
+      {/* The funnel's visit step: one report per page visit, from this browser. */}
+      <VisitReport />
       {children}
     </>
   );
