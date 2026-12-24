@@ -122,7 +122,7 @@ export function SiteHeader({ config, currentPath }: SiteHeaderProps) {
   return (
     <>
       <FontLinks />
-      <a className="ps-skip" href="#tool">{t.skipToTool}</a>
+      <a className="ps-skip" href="#main">{t.skipToContent}</a>
       <HeaderClient
         brandName={config.brandName}
         brandLogo={config.brandLogo ?? ""}

@@ -80,7 +80,7 @@ export default function PricingPage({ content }: Props) {
       key: "pro-monthly",
       name: "Pro",
       price: "$7",
-      priceNote: "first month $3.50, then $7/mo",
+      priceNote: "first month $3.50",
       body: "For writers compressing several pieces a week: batch compression of up to 10 documents per run, custom phrase lists of up to 200 replacement rules, and priority queue ahead of free users.",
       cta: "Get Pro",
       href: checkoutHref("pro", "monthly", "pro-intro"),
@@ -129,6 +129,7 @@ export default function PricingPage({ content }: Props) {
 
   return (
     <>
+      <a className="ps-skip" href="#main">{t.skipToContent}</a>
       <SiteHeader config={siteConfigJson as unknown as SiteConfig} />
       <main id="main" className="ps-pricing">
         <header className="ps-page-head">
@@ -152,13 +153,11 @@ export default function PricingPage({ content }: Props) {
             Yearly
           </button>
         </div>
-        <p className="ps-period-note">
-          {period === "monthly"
-            ? "New customers pay half for the first month on both monthly plans."
-            : "Yearly plans bill once and work out about 17% cheaper."}
-        </p>
+        {period === "monthly" ? null : (
+          <p className="ps-period-note">Yearly plans bill once and work out about 17% cheaper.</p>
+        )}
 
-        <div className="ps-plan-grid">
+        <div className="ps-plan-grid" id="plans">
           {cards.map((card) => (
             <PlanCardView key={card.key} card={card} setPeriod={period} />
           ))}
