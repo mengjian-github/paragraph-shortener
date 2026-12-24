@@ -48,6 +48,10 @@
   --font-text: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
 
   --ease-out: cubic-bezier(0.2, 0, 0, 1);
+
+  /* One section step between same-level sections site-wide (kit's section
+     pair --space-xl-2xl), so no page invents its own room. */
+  --space-section: var(--space-xl-2xl);
 }
 
 @theme inline {
@@ -292,16 +296,16 @@ p, li { text-wrap: pretty; }
   margin-top: 0.15rem;
 }
 
-/* Reading rhythm: one section rhythm token across the site. */
+/* Reading rhythm: one section rhythm token across the site — every pair of
+   same-level sections takes exactly this step, nothing invents its own. */
+main > .ps-page-head + section,
 main > .ps-section,
 main > .ps-pricing-section,
+main > section + section,
 .ps-contact-section,
 .ps-legal-section {
   margin-top: var(--space-section);
 }
-
-/* Page heads (h1 + lede) sit one section step above their first section. */
-main > .ps-page-head + section { margin-top: var(--space-section); }
 
 /* Controls — one family, styled, with every state written */
 .ps-btn {
@@ -835,7 +839,7 @@ main > .ps-page-head + section { margin-top: var(--space-section); }
 }
 
 /* ---------- Pricing ---------- */
-.ps-pricing { padding-bottom: 4rem; }
+.ps-pricing { padding-bottom: var(--space-section); }
 .ps-period-toggle {
   max-width: 1120px;
   margin: 1.5rem auto 0;
@@ -922,7 +926,6 @@ main > .ps-page-head + section { margin-top: var(--space-section); }
   max-width: 1120px;
   width: 100%;
   min-width: 0;
-  /* One section rhythm: no odd margin — same top room as every other section. */
   margin: var(--space-section) auto 0;
   padding: 0 1.5rem;
   box-sizing: border-box;
@@ -932,7 +935,9 @@ main > .ps-page-head + section { margin-top: var(--space-section); }
   font: 600 clamp(1.35rem, 2.2vw, 1.7rem)/1.25 var(--font-display);
   margin: 0 0 0.9rem;
 }
-.ps-section-p { margin: 0 0 1rem; max-width: 72ch; color: var(--text-muted); line-height: 1.65; }
+.ps-section-p { margin: 0 0 1rem; max-width: 65ch; color: var(--text-muted); line-height: 1.65; }
+.ps-section-p a,
+.ps-pricing-section p a { text-decoration: underline; text-underline-offset: 3px; color: var(--accent-deep); }
 
 .ps-table-wrap { margin: 0; }
 .ps-table {
