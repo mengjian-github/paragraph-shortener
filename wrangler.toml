@@ -34,7 +34,7 @@ workers_dev = true
 
 [[env.preview.d1_databases]]
 binding = "DB"
-database_name = "paragraph-shortener-db"
+database_name = "paragraph-shortener-db-preview"
 database_id = "46df64fe-7014-43a4-ab35-5bdc914be052"
 
 [env.preview.assets]

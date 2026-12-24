@@ -3,6 +3,7 @@
 // Tier limits come from the pricing contract:
 // free: 1 document, no phrase list; Pro: 10 docs, 200 phrases; Studio: 30 docs,
 // 1000 phrases, export history kept 90 days.
+import { recordEvent } from "./site-events.mjs";
 const TIERS = {
   free: { batchLimit: 1, phraseLimit: 0, exportRetentionDays: 0 },
   pro: { batchLimit: 10, phraseLimit: 200, exportRetentionDays: 7 },
@@ -548,6 +549,17 @@ export async function handleApi(request, env, url) {
     if (path === "/api/pay/webhook") return await payWebhook(request, env);
     if (path === "/api/pay/portal") return await payPortal(request, env, url);
     if (path === "/api/_site/contact" && request.method === "POST") return await contactAdd(request, env);
+    if (path === "/api/_site/events" && request.method === "POST") {
+      if (env.DB === undefined) return json({ error: "database_unavailable" }, 404);
+      let body;
+      try {
+        body = await request.json();
+      } catch {
+        return json({ error: "invalid_json" }, 400);
+      }
+      const eventId = await recordEvent(env.DB, body);
+      return json({ id: eventId }, eventId ? 200 : 202);
+    }
     if (seg[1] === "tools") {
       if (seg[2] === "phrases") {
         if (request.method === "GET") return await phrasesList(request, env);
