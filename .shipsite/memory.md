@@ -14,6 +14,7 @@ _(none yet)_
 _(none yet)_
 
 ## Product decisions
+- 2026-12-23 · Maker chose build: The build check fails on TypeScript type errors only — clear all six so `next build` completes and the version can deploy, without removing any designed behavio — why: The version was never deployed because `next build` fails type checking with six concrete TypeScript errors (the check's excerpt lists all of them). This is a code defect in the built pages — the layer is build, not plan, copy or design: th (from run_4927d697-c02)
 - 2026-12-23 · 首页首屏草稿已定稿存档（四态：空/就绪/运行中/结果；深矿物青 #0D5B56 场 + 暖白两态展开工作台，青色删除线 diff + Restore），aesthetic_direction 统一为 "Proofreader's teal strike on warm proof paper"；渲染受 owner_browser_unavailable:cloud_browser_held 阻断未执行。 — why: 契约 check_design 全字段 passed、self_check_draft 无阻断项；站长本月云浏览器小时已用尽，render_draft 本阶段无法运行，草稿需待站长启用后按 states "ready,working,result"（edits-only）渲染，勿重新起草。 (from run_7bfe215a-eff-design)
 
 ## Open issues

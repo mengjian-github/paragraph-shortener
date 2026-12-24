@@ -4,6 +4,7 @@ import { uiStringsFor } from "@/lib/ui-strings";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { Prose } from "@/components/site/Prose";
 import ShortenerTool from "./ShortenerTool";
+import type { SiteConfig } from "@/lib/site-config";
 
 const siteConfig = siteConfigJson as unknown as { language: string };
 const t = uiStringsFor(siteConfig.language ?? "en");
@@ -27,7 +28,7 @@ export default function HomePage() {
   const [lede, ...rest] = home.heroText.split(/(?<=\.)\s+/);
   return (
     <>
-      <SiteHeader />
+      <SiteHeader config={siteConfigJson as unknown as SiteConfig} />
       <main id="main">
         <div className="ps-hero-field">
           <div className="ps-hero-inner">
@@ -66,7 +67,7 @@ export default function HomePage() {
           ))}
         </div>
       </main>
-      <SiteFooter />
+      <SiteFooter config={siteConfigJson as unknown as SiteConfig} />
     </>
   );
 }

@@ -701,6 +701,20 @@ p { text-wrap: pretty; }
 .ps-plan-body { font-size: 0.95rem; line-height: 1.6; color: var(--text-muted); }
 .ps-plan-body p { margin: 0; }
 .ps-plan-cta { margin-top: auto; width: 100%; }
+/* Paid tiers announce their state instead of offering a checkout link. */
+.ps-plan-coming {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 0 1.4rem;
+  border: 2px dashed var(--line);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--text-faint);
+  font: 600 1rem/1 var(--font-text);
+  text-align: center;
+}
 
 .ps-pricing-section {
   max-width: 1120px;

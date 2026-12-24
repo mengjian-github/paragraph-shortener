@@ -16,8 +16,6 @@ import {
   type TargetMode,
 } from "@/lib/shorten";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
-import { entryOffer } from "@/lib/entry-offer";
-import { LimitCard, OfferCard } from "@/components/Paywall";
 
 const SAMPLE =
   "In order to understand the competitive landscape, our team conducted a comprehensive analysis of the market, and it is important to note that, due to the fact that consumer preferences have shifted, we believe that it is absolutely essential that we adapt our strategy in a timely manner in order to remain competitive in the marketplace going forward.";
@@ -169,15 +167,9 @@ export default function ShortenerTool({ t }: { t: UiStrings }) {
           aria-describedby={source.includes("\f") ? "ps-second-doc-limit" : undefined}
         />
         {source.includes("\f") ? (
-          <LimitCard
-            id="ps-second-doc-limit"
-            offer={entryOffer}
-            title={t.secondDocTitle}
-            limit={{ free: 1, paid: 10, unit: t.secondDocLimitUnit }}
-            freeLabel={t.secondDocLimitFree}
-            paidLabel={t.secondDocLimitPaid}
-            workaround={t.secondDocWorkaround}
-          />
+          <p className="ps-error" id="ps-second-doc-limit" role="alert">
+            {t.secondDocWorkaround}
+          </p>
         ) : null}
         <div className="ps-target-row">
           <div className="ps-target-field">
@@ -219,7 +211,7 @@ export default function ShortenerTool({ t }: { t: UiStrings }) {
             className="primary ps-btn ps-btn-primary"
             data-jtbd-action="shorten paragraph"
             aria-disabled={ready ? undefined : "true"}
-            aria-busy={state === "working" ? "true" : undefined}
+            aria-busy={ready ? "true" : undefined}
             onClick={run}
           >
             {ready ? t.shortens : t.notReady}
@@ -345,13 +337,6 @@ export default function ShortenerTool({ t }: { t: UiStrings }) {
               {exportStatus}
             </p>
           </div>
-          <OfferCard
-            moment="result"
-            offer={entryOffer}
-            title={t.paywallResultTitle}
-            bullets={[t.paywallResultBullet1, t.paywallResultBullet2, t.paywallResultBullet3]}
-            workaround={t.paywallWorkaround}
-          />
           <p className="ps-finish-note">{t.finishNote}</p>
         </div>
       ) : null}

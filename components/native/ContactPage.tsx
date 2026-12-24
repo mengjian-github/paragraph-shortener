@@ -1,14 +1,16 @@
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { Prose } from "@/components/site/Prose";
 import ContactForm from "./ContactForm";
+import siteConfigJson from "@/lib/site-config.json";
 import type { PageContent } from "@/lib/content";
+import type { SiteConfig } from "@/lib/site-config";
 
 type Props = { content: PageContent };
 
 export default function ContactPage({ content }: Props) {
   return (
     <>
-      <SiteHeader />
+      <SiteHeader config={siteConfigJson as unknown as SiteConfig} />
       <main id="main" className="ps-contact">
         <header className="ps-page-head">
           <h1>{content.h1}</h1>
@@ -36,7 +38,7 @@ export default function ContactPage({ content }: Props) {
           </section>
         ))}
       </main>
-      <SiteFooter />
+      <SiteFooter config={siteConfigJson as unknown as SiteConfig} />
     </>
   );
 }

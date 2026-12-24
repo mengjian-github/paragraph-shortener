@@ -1,13 +1,15 @@
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { Prose, renderInline } from "@/components/site/Prose";
+import siteConfigJson from "@/lib/site-config.json";
 import type { PageContent } from "@/lib/content";
+import type { SiteConfig } from "@/lib/site-config";
 
 type Props = { content: PageContent };
 
 export default function LegalPage({ content }: Props) {
   return (
     <>
-      <SiteHeader />
+      <SiteHeader config={siteConfigJson as unknown as SiteConfig} />
       <main id="main">
         <article className="ps-legal">
           <header className="ps-legal-head">
@@ -57,7 +59,7 @@ export default function LegalPage({ content }: Props) {
           ) : null}
         </article>
       </main>
-      <SiteFooter />
+      <SiteFooter config={siteConfigJson as unknown as SiteConfig} />
     </>
   );
 }

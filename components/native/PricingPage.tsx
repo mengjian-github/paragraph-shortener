@@ -3,7 +3,9 @@
 import { useState } from "react";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { Prose, renderInline } from "@/components/site/Prose";
+import siteConfigJson from "@/lib/site-config.json";
 import type { PageContent } from "@/lib/content";
+import type { SiteConfig } from "@/lib/site-config";
 
 type Props = { content: PageContent };
 
@@ -40,18 +42,22 @@ function PlanCardView({ card, setPeriod }: { card: PlanCard; setPeriod: "monthly
       <div className="ps-plan-body">
         <Prose text={card.body} />
       </div>
-      <a
-        className="ps-btn ps-btn-primary ps-plan-cta"
-        href={card.href}
-        rel="nofollow"
-        data-shipsite-checkout
-        data-product={card.tier}
-        data-shipsite-cta
-        data-shipsite-moment="page"
-        {...(card.offer ? { "data-shipsite-offer": card.offer } : {})}
-      >
-        {card.cta}
-      </a>
+      {/* Free-first: only the free tier has a working action. Paid plans are
+          announced as coming soon — no checkout link, no disabled button that
+          looks pressable. */}
+      {card.tier === "free" ? (
+        <a
+          className="ps-btn ps-btn-primary ps-plan-cta"
+          href={card.href}
+          rel="nofollow"
+          data-shipsite-cta
+          data-shipsite-moment="page"
+        >
+          {card.cta}
+        </a>
+      ) : (
+        <span className="ps-plan-cta ps-plan-coming">Coming soon</span>
+      )}
     </article>
   );
 }
@@ -123,7 +129,7 @@ export default function PricingPage({ content }: Props) {
 
   return (
     <>
-      <SiteHeader />
+      <SiteHeader config={siteConfigJson as unknown as SiteConfig} />
       <main id="main" className="ps-pricing">
         <header className="ps-page-head">
           <h1>{content.h1}</h1>
@@ -221,7 +227,7 @@ export default function PricingPage({ content }: Props) {
           ))}
         </section>
       </main>
-      <SiteFooter />
+      <SiteFooter config={siteConfigJson as unknown as SiteConfig} />
     </>
   );
 }
