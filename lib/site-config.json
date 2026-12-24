@@ -1079,6 +1079,7 @@
     }
   ],
   "footerNote": "Paragraph Shortener is an independent site run by its owner, and is not affiliated with any writing platform or brand it compares against. Text is shortened locally in your browser; Stripe handles paid-plan checkout.",
+  "contactEmail": "hello@paragraphshortener.com",
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -1086,6 +1087,7 @@
       "google_sign_in"
     ]
   },
+  "attribution": false,
   "analyticsTags": {
     "ga4": "G-WB810TZE56",
     "clarity": "zxkj6xkvjz",
