@@ -5,9 +5,9 @@
 // helper, and only when it happens.
 /** The plan's event names, each reported only when it happens. */
 const EVENTS = new Set([
-  // The selling funnel's visit step: the site reports it from the same page
-  // moment the kit's page_view covers, once per page visit (never a guess).
-  "visit",
+  // The funnel's visit step has no "visit" event: the kit counts that step
+  // from page_view entrances (owner-accounts.md §Events), so accepting a
+  // separate "visit" name here would let a stray caller double-count it.
   "task_start",
   "task_complete",
   "export",

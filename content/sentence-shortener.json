@@ -35,6 +35,111 @@
       "body": "This tool makes sentence-aware, meaning-preserving edits. It works within sentence boundaries rather than splitting a sentence into fragments, and it is built to preserve names, numbers, dates, quotations, negations and conditions. It does not summarize, reword ideas into fresh phrasing, or fix grammar and style. Sometimes a requested count is out of reach once all safe edits are exhausted. In that case it stops with meaning intact and reports the honest gap: the count still remaining and why further cutting would require removing content rather than only trimming it."
     },
     {
+      "id": "worked-example",
+      "title": "From paste to download, step by step",
+      "body": "Here is one complete run on a realistic draft, so you know exactly what to expect before you try your own. Suppose a report contains this 38-word sentence: “Due to the fact that the survey responses were collected over a period of several weeks in order to account for seasonal variation, each and every respondent answered the identical questionnaire at a somewhat different point in the schedule.” You paste it into the editor on sentence scope, pick the Exact words preset, type 25, and press Shorten. Within a moment the result pane opens beside the original. Three suggestions appear, each marked in place: “Due to the fact that” becomes “Because,” “in order to” becomes “to,” and “each and every” becomes “each,” while “somewhat” is dropped as a hedge. The live counter under the panes moves from 38 words to 26 — one above your target. Reading the marks, you decide the “somewhat” cut is fine but you would rather keep the softer “in order to,” so you press Restore on that one suggestion and the count settles at 27. You are satisfied that the reason, the timing, the questionnaire and every respondent are still present, so you press Copy and paste the sentence back into your report. Had you wanted to start over instead, Undo all returns the untouched original in one step, and Download saves whatever is showing as a TXT file. Nothing about that loop changes for a character target or a percentage cut; only the number you type differs.",
+      "items": [
+        {
+          "title": "Step 1 — paste and set the target",
+          "body": "Paste one sentence into the editor. Choose Exact words, Exact characters or a percentage, and type the number. The counter beside the editor confirms what was received before anything runs."
+        },
+        {
+          "title": "Step 2 — run and read the marks",
+          "body": "Press Shorten. Each edit is marked where it happened, so the sentence stays readable while you inspect what changed and what it was changed to."
+        },
+        {
+          "title": "Step 3 — accept, restore or undo",
+          "body": "Restore removes a single suggestion you disagree with; Undo all returns the original text at once. The counts update after every choice, so you always know where you stand."
+        },
+        {
+          "title": "Step 4 — take the result away",
+          "body": "Copy places the current text on your clipboard; Download writes it as a plain TXT file. Both work on whatever is showing, including a partially restored version."
+        }
+      ]
+    },
+    {
+      "id": "decide",
+      "title": "How to judge each suggested cut",
+      "body": "The suggestions are safe by construction, but only you know which words your sentence actually needs, so a quick pass over the marks is worth the minute. The rule of thumb: accept a cut when it removes only slack, and restore it when the removed words carry information. Slack is a filler opener like “There is,” a hedge like “very,” “quite” or “somewhat,” a wordy connector like “due to the fact that” or “in order to,” and a redundant pair like “each and every.” None of those tells the reader anything the surrounding words do not already say, which is why removing them leaves the claim, the actors and the timing intact. Information is different: a named person or organisation, a number or date, a quoted phrase, a negation such as “not,” and any condition such as “unless” or “until” change the meaning of the sentence, and the preservation rules keep them out of the suggestions in the first place. Two borderline cases deserve care. First, a hedge can be load-bearing: in “the estimate is very rough,” the hedge is the point, so restore it. Second, a percentage cut is a request, not a promise — on a sentence that is already lean the honest result may sit above the target, and the tool tells you so rather than deleting content to force the number. Use the side-by-side panes for the final read: if the shortened sentence answers the same question as the original, ship it; if you hesitate, restore the cut and accept the longer count.",
+      "items": [
+        {
+          "title": "Accept when the cut removes only slack",
+          "body": "Filler openers, hedges, wordy connectors and redundant pairs carry no separate fact. Cutting them is the whole job, and the before-and-after counts confirm what it saved."
+        },
+        {
+          "title": "Restore when the words carry meaning",
+          "body": "If a marked phrase holds a qualification, a degree or an emphasis your reader needs, press Restore on that suggestion and keep the count you actually want."
+        },
+        {
+          "title": "Trust the gap report over a forced count",
+          "body": "When the target is out of reach, the result reports the remaining gap honestly. Re-reading the panes tells you whether the remaining words are content — in which case the target was the wrong one."
+        }
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "title": "When the result is not what you expected",
+      "body": "Most surprises have a simple cause and a one-step fix. Work through these before deciding the tool cannot help with your sentence.",
+      "items": [
+        {
+          "title": "The count barely moved",
+          "body": "A lean sentence has little slack to cut, so a 10% request may find nothing safe to remove. That is the intended behaviour: the tool never deletes content to show progress. Raise or lower the target, or switch to a percentage that matches how wordy the sentence is."
+        },
+        {
+          "title": "The result does not reach the target",
+          "body": "Every safe edit has been exhausted and the remaining words are meaning-bearing. Read the gap report: if the leftover text is content, the honest answer is a higher target, not a forced cut. Forcing the number would be summarising, which this tool deliberately does not do."
+        },
+        {
+          "title": "The whole passage was treated as one block",
+          "body": "Sentence scope works inside sentence boundaries, so it needs sentence punctuation to find them. If you pasted several sentences without full stops, the engine treats them as one long sentence and can only cut conservatively. Split the passage at sentence ends, or use the homepage's paragraph scope for multi-sentence text."
+        },
+        {
+          "title": "The counts differ from my word processor",
+          "body": "Counting rules differ between tools: hyphenated compounds, numbers and symbols are counted differently by different software. The panes count the same way before and after the run, so the delta is reliable even when the absolute number differs slightly from another application."
+        },
+        {
+          "title": "A restored suggestion came back in a later run",
+          "body": "Restoring affects the current result. If you edit the input text and press Shorten again, the engine re-analyses from the new original and may propose the same safe cut again — restore it once more, or Undo all first if you want a clean slate."
+        },
+        {
+          "title": "The result pane did not appear",
+          "body": "Shorten runs in your browser and needs the editor to hold text. If the editor is empty or only whitespace, nothing runs. Paste your sentence, confirm the counter beside the editor shows a non-zero count, then press Shorten again."
+        }
+      ]
+    },
+    {
+      "id": "mechanics",
+      "title": "How the engine decides what to cut",
+      "body": "Every suggestion the tool makes belongs to one of a small number of edit types, and knowing them helps you judge a result at a glance. A filler cut removes words that carry no meaning on their own — phrases such as \"in order to\", \"the fact that\", \"at this point in time\" or \"it should be noted that\". A redundancy cut removes a word that repeats one already beside it: \"absolutely essential\", \"end result\", \"past history\", \"advance planning\". A hedge cut removes softening language — \"somewhat\", \"rather\", \"quite\", \"a bit\" — when the sentence still reads correctly and honestly without it. A compression cut replaces a wordy phrase with a shorter one that keeps the meaning: \"due to the fact that\" becomes \"because\", \"in the event that\" becomes \"if\", \"a large proportion of\" becomes \"many\". Each edit type is visible in the result as a struck-through span, so you can tell at a glance which kind of cut is responsible for each change. Nothing is paraphrased behind your back: the words that survive are your own words, in your own order, with only the removed spans lifted out. If a cut would change a name, a number, a quotation or the polarity of a statement, the engine leaves it alone and reports the shortfall honestly rather than forcing the count."
+    },
+    {
+      "id": "choose-mode",
+      "title": "Choosing between percent and exact targets",
+      "body": "The target control offers three ways to say how much to cut, and the right one depends on what happens to the text after you publish it. Percent mode (10, 25 or 50) is for texts with a size you do not control: the draft is as long as it is, and you want it materially leaner. Ten percent is a light pass that removes obvious padding; twenty-five percent is the everyday working choice; fifty percent is aggressive and works best on drafts that grew by accretion. Exact words mode is for texts with a ceiling set by someone else — an abstract capped at two hundred fifty words, a submission form that rejects anything longer, a profile field with a hard limit. Type the ceiling, run the tool, and read the resulting count directly against it. Exact characters mode exists for the strictest counters, the ones that measure every letter and space: tweets, meta descriptions, ad copy, SMS bodies. Two practical notes: an exact target far below what filler removal can reach will come back short of the target with an honest gap, because the tool will not delete meaning to hit a number; and you can always run a second pass — take the first result, paste it back in, choose a lower target and cut again."
+    },
+    {
+      "id": "scope",
+      "title": "Sentence scope versus paragraph scope",
+      "body": "The preset row above the editor sets how far the engine may reach. Sentence scope, the default on this page, treats each sentence as an independent problem: it removes filler, redundancy and hedges inside a sentence but never merges sentences, never moves clauses between them and never drops one entirely. It is the right scope when every sentence has a job you have already decided on — legal language, technical documentation, translations, anything where the sentence boundaries themselves are load-bearing. Paragraph scope, reached with the switch beside the preset label on the home tool, additionally considers the passage as a whole: it may collapse two sentences that say the same thing into one and may drop a sentence that only restates its neighbour. It is the right scope for blog drafts, essays, emails and reports. Switching scope never throws your text away: the editor keeps what you pasted, and the counts recalculate against the new rules. If a paragraph-scope result merges something you wanted kept separate, restore that span and the sentence boundary comes back with it."
+    },
+    {
+      "id": "workflow",
+      "title": "A repeatable editing workflow",
+      "body": "A shortening pass goes faster when you follow the same small sequence every time, because each step protects you from one specific mistake. The sequence below assumes sentence scope, but it works unchanged for paragraph scope.",
+      "items": [
+        { "title": "Paste and read once", "body": "Put the text in the editor and read it in full before touching the target. You are checking for a sentence whose length is load-bearing — a deliberate long sentence in an opening or a conclusion. If you find one, note it; you will restore its cuts after the pass." },
+        { "title": "Set the target, run once", "body": "Pick twenty-five percent unless a ceiling dictates an exact number, then run. Resist the urge to run three different targets and compare: the diff is the evidence, not the count, and one pass keeps your judgement clean." },
+        { "title": "Read the diff, not the number", "body": "Scan the struck-through spans in order. Most will be obvious wins — filler, doubled adjectives, throat-clearing openers. Mark in your head the two or three that change emphasis, not just length." },
+        { "title": "Restore the few, keep the many", "body": "Use each span's restore control for the cuts that changed meaning. If the pass went wrong as a whole, undo all puts the original back exactly, punctuation included, and you can start over with a smaller target." },
+        { "title": "Verify the count against its consumer", "body": "Copy or download the result and check it where it will actually live — the submission form, the character counter, the slide. The count shown beside the result is the words after cuts; the place you publish to is the count that matters." }
+      ]
+    },
+    {
+      "id": "counts",
+      "title": "How the counts work, and what an honest gap means",
+      "body": "Two counts update while you work: the words in the editor and the words in the result. The tool counts a word as any run of letters, digits or an apostrophe bounded by whitespace or punctuation, so \"state-of-the-art\" counts as one word and \"don't\" counts as one — the same rule most word processors use, and close enough for every ceiling that is stated in words. Character counts include spaces, because forms and search snippets count spaces. When your target exceeds what removing filler, redundancy and hedges can reach, the result says so instead of inventing cuts: that reported shortfall is the honest gap, and it is information, not failure. It means the remaining text is already lean, and any further reduction has to come from decisions only you can make — merging two sentences, dropping an aside, cutting a whole paragraph. A gap of a few words on a light pass usually means the text was well written to begin with. If the gap is large, run paragraph scope, which has more room to work, or lower the target and accept the text that remains."
+    },
+    {
       "id": "privacy-and-scope",
       "title": "Your draft stays on your device",
       "body": "The engine runs locally in your browser, so your pasted text is not uploaded for compression. The free core covers one document at a time with the full set of target, review and export controls. Batch compression and saved custom phrase lists belong to the paid plans; see [pricing](/pricing/) for what each plan includes. This page is part of [Paragraph Shortener](/), and the homepage's [sentence shortener](/) uses the same preservation-first approach for broader passages. Last updated: publication date. Ready to work on your own line? [Shorten sentences](#shortener)."
