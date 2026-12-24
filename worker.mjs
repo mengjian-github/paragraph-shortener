@@ -32,7 +32,9 @@ const cspManifestCache = new WeakMap();
 // header leaves out allows everything already; with default-src only, the
 // directive is spelled out from it. Must stay a superset of what
 // shared/measurement-csp.ts reads on the live page.
-import { handleApi } from "./backend/api.mjs";
+import { handleApi, fulfillStripeEvent } from "./backend/api.mjs";
+import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
+import { handleShipsiteRelay } from "./lib/shipsite-relay.mjs";
 const MEASUREMENT_SCRIPT_HOSTS = [
   "https://www.googletagmanager.com", "https://*.googletagmanager.com",
   "https://www.google-analytics.com", "https://*.google-analytics.com",
@@ -205,6 +207,10 @@ export default {
     if (canonical) return Response.redirect(canonical, 308);
     const apiUrl = new URL(request.url);
     if (apiUrl.pathname === "/api" || apiUrl.pathname.startsWith("/api/")) {
+      const authResponse = await handleShipsiteAuth(request, env, { projectId: env.SHIPSITE_PROJECT_ID });
+      if (authResponse) return authResponse;
+      const relayResponse = await handleShipsiteRelay(request, env, { projectId: env.SHIPSITE_PROJECT_ID, fulfill: (event, e) => fulfillStripeEvent(event, e) });
+      if (relayResponse) return relayResponse;
       const apiRes = await handleApi(request, env, apiUrl);
       const h = new Headers(apiRes.headers);
       const preview = env.SHIPSITE_ENVIRONMENT === "preview";

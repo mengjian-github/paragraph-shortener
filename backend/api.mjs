@@ -52,15 +52,73 @@ function sessionCookie(value, maxAge) {
 async function getSession(request, env) {
   const cookie = request.headers.get("cookie") || "";
   const m = cookie.match(new RegExp(`${SESSION_COOKIE}=([A-Za-z0-9_\\-]+)`));
-  if (!m) return null;
   if (env.DB === undefined) return null;
+  if (m) {
+    const row = await env.DB.prepare(
+      "SELECT id, email, tier, period, expires_at FROM sessions WHERE id = ? AND expires_at > ?",
+    )
+      .bind(m[1], new Date().toISOString())
+      .first();
+    if (row) return row;
+  }
+  // Platform sign-in sessions (shipsite_sessions, written by lib/shipsite-auth.mjs)
+  // are valid alongside legacy local sessions.
+  const shipsite = await getShipsiteSession(request, env).catch(() => null);
+  if (shipsite) {
+    const { tier } = await buyerTier(env, shipsite.user_email, shipsite.user_sub);
+    return {
+      id: shipsite.user_sub || shipsite.user_email,
+      email: shipsite.user_email,
+      tier,
+      period: null,
+      stripe_customer_id: null,
+    };
+  }
+  return null;
+}
+
+const SHIPSITE_SESSION_COOKIE = "shipsite_session";
+const SHIPSITE_HINT_COOKIE = "shipsite_session_hint";
+
+function shipsiteSessionCookie(value, maxAge) {
+  const secure = " Secure;";
+  return `${SHIPSITE_SESSION_COOKIE}=${value}; Path=/; HttpOnly;${secure} SameSite=Lax; Max-Age=${maxAge}`;
+}
+
+async function sha256Hex(text) {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+// Reads the standard shipsite_session cookie: SHA-256 hex of the token is the
+// shipsite_sessions.token_hash row written by lib/shipsite-auth.mjs.
+async function getShipsiteSession(request, env) {
+  if (env.DB === undefined) return null;
+  const cookie = request.headers.get("cookie") || "";
+  const m = cookie.match(new RegExp(`${SHIPSITE_SESSION_COOKIE}=([A-Za-z0-9_\\-]+)`));
+  if (!m) return null;
+  const tokenHash = await sha256Hex(m[1]);
   const row = await env.DB.prepare(
-    "SELECT id, email, tier, period, expires_at FROM sessions WHERE id = ? AND expires_at > ?",
+    "SELECT id, user_sub, user_email, expires_at FROM shipsite_sessions WHERE token_hash = ? AND expires_at > ?",
   )
-    .bind(m[1], new Date().toISOString())
+    .bind(tokenHash, new Date().toISOString())
     .first();
   return row || null;
 }
+
+// Entitlement: the buyer's active order decides tier and subscription state.
+async function buyerTier(env, email, userSub) {
+  if (env.DB === undefined || !(email || userSub)) return { tier: "free", subscription: false };
+  const row = await env.DB.prepare(
+    "SELECT tier FROM orders WHERE status = 'active' AND (buyer_email = ? OR user_sub = ?) ORDER BY granted_at DESC LIMIT 1",
+  )
+    .bind(email ?? "", userSub ?? "")
+    .first()
+    .catch(() => null);
+  if (!row) return { tier: "free", subscription: false };
+  return { tier: row.tier, subscription: true };
+}
+
 
 async function requirePaid(request, env) {
   const session = await getSession(request, env).catch(() => null);
@@ -168,34 +226,66 @@ async function googleCallback(request, env, url) {
   }
 }
 
+// /api/auth/me reads the platform shipsite_sessions table (lib/shipsite-auth.mjs);
+// legacy local ps_session rows stay valid as a fallback.
 async function authMe(request, env) {
-  const session = await getSession(request, env).catch(() => null);
-  if (!session) return json({ signed_in: false });
+  const shipsite = await getShipsiteSession(request, env).catch(() => null);
+  if (shipsite) {
+    const { tier, subscription } = await buyerTier(env, shipsite.user_email, shipsite.user_sub);
+    return json({
+      signedIn: true,
+      user: { email: shipsite.user_email, name: null, picture: null },
+      plan: tier || "free",
+      subscription,
+    });
+  }
+  const legacy = await getSession(request, env).catch(() => null);
+  if (!legacy) return json({ signedIn: false }, 401);
   return json({
-    signed_in: true,
-    email: session.email,
-    tier: session.tier,
-    period: session.period || null,
+    signedIn: true,
+    user: { email: legacy.email, name: null, picture: null },
+    plan: legacy.tier || "free",
+    subscription: Boolean(legacy.tier && legacy.tier !== "free"),
   });
 }
 
 async function authLogout(request, env) {
-  const hasDb = env.DB !== undefined;
-  const session = await getSession(request, env).catch(() => null);
-  if (session && hasDb) {
-    await env.DB.prepare("DELETE FROM sessions WHERE id = ?").bind(session.id).run().catch(() => {});
+  const headers = new Headers({ "content-type": "application/json; charset=utf-8" });
+  headers.append("set-cookie", shipsiteSessionCookie("", 0));
+  headers.append("set-cookie", `${SHIPSITE_HINT_COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0`);
+  headers.append("set-cookie", sessionCookie("", 0));
+  if (env.DB !== undefined) {
+    const shipsite = await getShipsiteSession(request, env).catch(() => null);
+    if (shipsite?.id) {
+      await env.DB.prepare("DELETE FROM shipsite_sessions WHERE id = ?").bind(shipsite.id).run().catch(() => {});
+    }
+    const legacy = await getSession(request, env).catch(() => null);
+    if (legacy?.id) {
+      await env.DB.prepare("DELETE FROM sessions WHERE id = ?").bind(legacy.id).run().catch(() => {});
+    }
   }
-  return json(
-    { signed_out: true },
-    200,
-    { "set-cookie": sessionCookie("", 0) },
-  );
+  if ((request.headers.get("accept") || "").includes("text/html")) {
+    const redirectHeaders = new Headers({ location: "/" });
+    for (const c of headers.getSetCookie()) redirectHeaders.append("set-cookie", c);
+    return new Response(null, { status: 303, headers: redirectHeaders });
+  }
+  return new Response(JSON.stringify({ signedOut: true }), { status: 200, headers });
 }
 
 // --- Payments ---------------------------------------------------------------
 
 function tierLimits(tier) {
   return TIERS[tier] || TIERS.free;
+}
+
+// Stripe price/tier id used on checkout sessions, subscriptions and payment
+// intents: "pro" / "pro-annual" / "studio" / "studio-annual".
+function tierId(plan, period) {
+  return period === "yearly" ? `${plan}-annual` : plan;
+}
+
+function orderId() {
+  return "po_" + crypto.randomUUID().replace(/-/g, "");
 }
 
 async function payPlan(request, env) {
@@ -226,6 +316,7 @@ async function payCheckout(request, env, url) {
   }
   const session = await getSession(request, env).catch(() => null);
   const origin = new URL(request.headers.get("origin") || url.origin);
+  const oid = orderId();
   const body = new URLSearchParams({
     mode: "subscription",
     "line_items[0][price]": priceId,
@@ -234,8 +325,39 @@ async function payCheckout(request, env, url) {
     cancel_url: `${origin}/pricing/?checkout=cancelled`,
     "metadata[plan]": plan,
     "metadata[period]": period,
+    "metadata[shipsite_project_id]": env.SHIPSITE_PROJECT_ID || "",
+    "metadata[shipsite_tier_id]": tierId(plan, period),
+    "metadata[order_id]": oid,
     client_reference_id: session ? session.id : "",
+    "subscription_data[metadata][shipsite_project_id]": env.SHIPSITE_PROJECT_ID || "",
+    "subscription_data[metadata][shipsite_tier_id]": tierId(plan, period),
+    "subscription_data[metadata][order_id]": oid,
+    "payment_intent_data[metadata][shipsite_project_id]": env.SHIPSITE_PROJECT_ID || "",
+    "payment_intent_data[metadata][shipsite_tier_id]": tierId(plan, period),
+    "payment_intent_data[metadata][order_id]": oid,
   });
+  // Persist the opaque order before redirect so return/webhook paths can join
+  // this exact checkout to this order, and never infer the buyer from a
+  // pending row alone.
+  if (env.DB !== undefined) {
+    await env.DB.prepare(
+      `INSERT INTO orders (order_id, tier, period, status, buyer_email, user_sub, amount_usd, currency, livemode, granted_at, updated_at)
+       VALUES (?, ?, ?, 'pending', ?, ?, NULL, 'usd', ?, ?, ?)
+       ON CONFLICT (order_id) DO NOTHING`,
+    )
+      .bind(
+        oid,
+        tierId(plan, period),
+        period,
+        session?.email || null,
+        null,
+        planMode(env) === "live" ? 1 : 0,
+        new Date().toISOString(),
+        new Date().toISOString(),
+      )
+      .run()
+      .catch(() => {});
+  }
   const res = await fetch("https://api.stripe.com/v1/checkout/sessions", {
     method: "POST",
     headers: {
@@ -339,6 +461,128 @@ function timingSafeEqual(hex, expected) {
   return diff === 0;
 }
 
+// Grant one settled checkout to the buyer: entitlement on the order row and,
+// for a browser session (client_reference_id), the plan on that session.
+// Deduped by order (already active) and by Stripe session id (grants).
+async function grantOrder(env, data) {
+  const md = data.metadata || {};
+  const rawTier = md.shipsite_tier_id || md.plan || "";
+  const tier = String(rawTier).replace(/-annual$/, "");
+  if (!TIERS[tier]) return false; // Unknown tier: reject, never grant.
+  const oid = md.order_id || data.id;
+  const now = new Date().toISOString();
+  const existing = await env.DB.prepare(
+    "SELECT status FROM orders WHERE order_id = ?",
+  ).bind(oid).first();
+  if (existing?.status === "active") return { granted: true, duplicate: true };
+  if (existing) {
+    await env.DB.prepare(
+      `UPDATE orders SET status = 'active', tier = ?, period = ?, buyer_email = COALESCE(buyer_email, ?),
+        amount_usd = ?, currency = ?, livemode = ?, stripe_customer_id = COALESCE(stripe_customer_id, ?),
+        stripe_subscription_id = COALESCE(stripe_subscription_id, ?), stripe_payment_intent = COALESCE(stripe_payment_intent, ?),
+        granted_at = COALESCE(granted_at, ?), updated_at = ? WHERE order_id = ?`,
+    )
+      .bind(tier, md.period || null, data.customer_details?.email || data.customer_email || null,
+        (data.amount_total ?? 0) / 100, (data.currency || "usd").toLowerCase(),
+        data.livemode ? 1 : 0, data.customer || null, data.subscription || null,
+        data.payment_intent || null, now, now, oid)
+      .run();
+  } else {
+    await env.DB.prepare(
+      `INSERT INTO orders (order_id, tier, period, status, buyer_email, user_sub, amount_usd, currency, livemode,
+        stripe_customer_id, stripe_subscription_id, stripe_payment_intent, granted_at, updated_at)
+       VALUES (?, ?, ?, 'active', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    )
+      .bind(oid, tier, md.period || null, data.customer_details?.email || data.customer_email || null,
+        md.user_sub || null, (data.amount_total ?? 0) / 100, (data.currency || "usd").toLowerCase(),
+        data.livemode ? 1 : 0, data.customer || null, data.subscription || null,
+        data.payment_intent || null, now, now)
+      .run();
+  }
+  // Browser-session entitlement (legacy anonymous checkout flow).
+  if (data.client_reference_id) await grantPlan(env, data.id, data);
+  return { granted: true };
+}
+
+// Shared Stripe fulfillment. `event` must already be signature-verified by the
+// caller (the direct webhook or the shipsite relay). Deduped by Stripe event id
+// (receipt table shared with the relay) and by order/business effect. Returns
+// { received: true } only after the DB writes commit; throws on failure.
+export async function fulfillStripeEvent(event, env) {
+  if (!env.DB) throw new Error("fulfillment_db_missing");
+  const data = event.data?.object || {};
+  const md = data.metadata || {};
+  const projectId = env.SHIPSITE_PROJECT_ID;
+  // Another project's notification: acknowledge without side effects.
+  if (projectId && md.shipsite_project_id && md.shipsite_project_id !== projectId) {
+    return { received: true, ignored: true };
+  }
+  // Event-id dedupe across the direct webhook and the relay.
+  const seen = await env.DB.prepare(
+    "SELECT event_id FROM shipsite_relay_events WHERE event_id = ?",
+  ).bind(event.id).first();
+  if (seen) return { received: true, duplicate: true };
+
+  let outcome;
+  switch (event.type) {
+    case "checkout.session.completed":
+    case "checkout.session.async_payment_succeeded":
+      if (data.payment_status !== "paid" && data.status !== "complete") {
+        outcome = { received: true, ignored: true };
+        break;
+      }
+      outcome = await grantOrder(env, data);
+      break;
+    case "invoice.paid": {
+      // Subscription renewal: keep the entitlement active.
+      const sub = data.subscription;
+      if (sub && !md.shipsite_project_id) {
+        await env.DB.prepare(
+          "UPDATE orders SET status = 'active', updated_at = ? WHERE stripe_subscription_id = ?",
+        ).bind(new Date().toISOString(), sub).run();
+      }
+      outcome = { received: true };
+      break;
+    }
+    case "customer.subscription.deleted":
+    case "customer.subscription.canceled": {
+      const sub = data.id || data.subscription;
+      if (sub) {
+        await env.DB.prepare(
+          "UPDATE orders SET status = 'canceled', updated_at = ? WHERE stripe_subscription_id = ?",
+        ).bind(new Date().toISOString(), sub).run();
+      }
+      outcome = { received: true };
+      break;
+    }
+    case "charge.refunded":
+    case "refund.created": {
+      const refundId = data.id || data.refund || data.refunds?.data?.[0]?.id || null;
+      const pi = data.payment_intent || data.object?.payment_intent || null;
+      if (refundId && pi) {
+        const row = await env.DB.prepare(
+          "SELECT stripe_refund_id FROM orders WHERE stripe_payment_intent = ?",
+        ).bind(pi).first();
+        if (row && !row.stripe_refund_id) {
+          await env.DB.prepare(
+            "UPDATE orders SET status = 'refunded', stripe_refund_id = ?, updated_at = ? WHERE stripe_payment_intent = ?",
+          ).bind(refundId, new Date().toISOString(), pi).run();
+        }
+      }
+      outcome = { received: true };
+      break;
+    }
+    default:
+      outcome = { received: true, ignored: true };
+  }
+  if (outcome === false) return false; // Unknown tier or failed grant: caller answers 500.
+  // Receipt only after the writes above have committed.
+  await env.DB.prepare(
+    "INSERT OR IGNORE INTO shipsite_relay_events (event_id, event_type, processed_at_ms) VALUES (?, ?, ?)",
+  ).bind(event.id, String(event.type || ""), Date.now()).run();
+  return { received: true, ...(outcome && typeof outcome === "object" ? outcome : {}) };
+}
+
 async function payWebhook(request, env) {
   const payload = await request.text();
   const secret = env.PAYMENT_WEBHOOK_SECRET;
@@ -354,11 +598,11 @@ async function payWebhook(request, env) {
   } catch {
     return json({ error: "invalid_payload" }, 400);
   }
-  if (event.type === "checkout.session.completed" && event.data?.object) {
-    const data = event.data.object;
-    if (data.payment_status === "paid" || data.status === "complete") {
-      await grantPlan(env, data.id, data);
-    }
+  try {
+    const r = await fulfillStripeEvent(event, env);
+    if (r === false) return json({ error: "fulfillment_failed" }, 500);
+  } catch {
+    return json({ error: "fulfillment_failed" }, 500);
   }
   return json({ received: true });
 }
