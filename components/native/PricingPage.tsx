@@ -181,7 +181,7 @@ export default function PricingPage({ content }: Props) {
               </div>
               <p className="ps-fig-caption">Target hit, meaning kept — every cut marked and restorable.</p>
             </div>
-          </figure>
+          </div>
           {table ? (
             <h2>{content.sections.find((s) => s.id === "comparison")?.title ?? null}</h2>
           ) : null}
