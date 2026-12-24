@@ -520,25 +520,6 @@ async function grantOrder(env, data) {
   return { granted: true };
 }
 
-function stripeBusinessKey(type, data, md) {
-  const project = md?.shipsite_project_id || "";
-  if (type === "checkout.session.completed" || type === "checkout.session.async_payment_succeeded") {
-    const oid = md?.order_id || data?.id || "";
-    if (!oid) return null;
-    return `order:${project}:${oid}`;
-  }
-  if (type === "customer.subscription.deleted" || type === "customer.subscription.canceled") {
-    const sub = data?.id || data?.subscription || "";
-    if (!sub) return null;
-    return `cancel:${project}:${sub}`;
-  }
-  if (type === "charge.refunded" || type === "refund.created") {
-    const refundId = data?.id || data?.refund || data?.refunds?.data?.[0]?.id || "";
-    if (!refundId) return null;
-    return `refund:${project}:${refundId}`;
-  }
-  return null;
-}
 
 // Shared Stripe fulfillment. `event` must already be signature-verified by the
 // caller (the direct webhook or the shipsite relay). Deduped by Stripe event id
@@ -573,18 +554,6 @@ export async function fulfillStripeEvent(event, env) {
       // Column missing until migrations/0004 runs: event-id dedupe still holds.
     }
   }
-  // Business-effect dedupe: the same effect (order granted, subscription
-  // canceled, refund recorded) may arrive under two different event ids —
-  // direct webhook and relay retries. Unique index on business_key no-ops
-  // the second; event without a business key keeps event-id-only dedupe.
-  const businessKey = stripeBusinessKey(event.type, data, md);
-  if (businessKey) {
-    const dup = await env.DB.prepare(
-      "SELECT event_id FROM shipsite_relay_events WHERE business_key = ?",
-    ).bind(businessKey).first();
-    if (dup) return { received: true, duplicate: true };
-  }
-
   let outcome;
   switch (event.type) {
     case "checkout.session.completed":
