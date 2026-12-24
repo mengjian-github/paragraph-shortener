@@ -110,7 +110,7 @@ async function getShipsiteSession(request, env) {
 async function buyerTier(env, email, userSub) {
   if (env.DB === undefined || !(email || userSub)) return { tier: "free", subscription: false };
   const row = await env.DB.prepare(
-    "SELECT tier FROM orders WHERE status = 'active' AND (buyer_email = ? OR user_sub = ?) ORDER BY granted_at DESC LIMIT 1",
+    "SELECT tier FROM orders WHERE status = 'active' AND (buyer_email = ? OR user_sub = ?) ORDER BY CASE WHEN livemode = 1 THEN 1 ELSE 0 END DESC, granted_at DESC LIMIT 1",
   )
     .bind(email ?? "", userSub ?? "")
     .first()
@@ -152,11 +152,17 @@ function contactIp(request) {
 // --- Auth -----------------------------------------------------------------
 
 function authConfig(env) {
-  const ready = Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET);
-  return json({ sign_in_ready: ready });
+  // Sign-in is available with a direct Google client or with the platform
+  // bridge (broker) pair mounted on this site. Free-first launch keeps the
+  // visible entry points closed; this only reports readiness.
+  const direct = Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET);
+  const broker = Boolean(env.SHIPSITE_BRIDGE_URL && env.SHIPSITE_BRIDGE_KEY);
+  return json({ sign_in_ready: direct || broker });
 }
 
 function googleStart(request, env, url) {
+  // A mounted broker handles sign-in in handleShipsiteAuth above this handler;
+  // we only get here when no broker matched, so a direct client is required.
   if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET) {
     const accepts = (request.headers.get("accept") || "").includes("text/html");
     if (accepts) {
@@ -475,9 +481,19 @@ async function grantOrder(env, data) {
     "SELECT status FROM orders WHERE order_id = ?",
   ).bind(oid).first();
   if (existing?.status === "active") return { granted: true, duplicate: true };
+    // A canceled or refunded order must not be reopened by an event retried
+  // with a different event id: only a pending order may be granted.
+  if (existing && existing.status !== "pending") {
+    return { granted: false, rejected: existing.status };
+  }
+  // The order's approved price must still match the amount we are about to
+  // grant. Unknown amounts do not unlock paid plans: they stay pending.
+  if (existing && amountUsd > 0 && existing.amount_usd > 0 && Number(existing.amount_usd) !== amountUsd) {
+    return { granted: false, rejected: "price_mismatch" };
+  }
   if (existing) {
-    await env.DB.prepare(
-      `UPDATE orders SET status = 'active', tier = ?, period = ?, buyer_email = COALESCE(buyer_email, ?),
+      await env.DB.prepare(
+        `UPDATE orders SET status = 'active', tier = ?, period = ?, buyer_email = COALESCE(buyer_email, ?),
         amount_usd = ?, currency = ?, livemode = ?, stripe_customer_id = COALESCE(stripe_customer_id, ?),
         stripe_subscription_id = COALESCE(stripe_subscription_id, ?), stripe_payment_intent = COALESCE(stripe_payment_intent, ?),
         granted_at = COALESCE(granted_at, ?), updated_at = ? WHERE order_id = ?`,
@@ -504,6 +520,26 @@ async function grantOrder(env, data) {
   return { granted: true };
 }
 
+function stripeBusinessKey(type, data, md) {
+  const project = md?.shipsite_project_id || "";
+  if (type === "checkout.session.completed" || type === "checkout.session.async_payment_succeeded") {
+    const oid = md?.order_id || data?.id || "";
+    if (!oid) return null;
+    return `order:${project}:${oid}`;
+  }
+  if (type === "customer.subscription.deleted" || type === "customer.subscription.canceled") {
+    const sub = data?.id || data?.subscription || "";
+    if (!sub) return null;
+    return `cancel:${project}:${sub}`;
+  }
+  if (type === "charge.refunded" || type === "refund.created") {
+    const refundId = data?.id || data?.refund || data?.refunds?.data?.[0]?.id || "";
+    if (!refundId) return null;
+    return `refund:${project}:${refundId}`;
+  }
+  return null;
+}
+
 // Shared Stripe fulfillment. `event` must already be signature-verified by the
 // caller (the direct webhook or the shipsite relay). Deduped by Stripe event id
 // (receipt table shared with the relay) and by order/business effect. Returns
@@ -522,6 +558,32 @@ export async function fulfillStripeEvent(event, env) {
     "SELECT event_id FROM shipsite_relay_events WHERE event_id = ?",
   ).bind(event.id).first();
   if (seen) return { received: true, duplicate: true };
+  // Business-effect dedupe: the same effect (order granted, subscription
+  // canceled, refund recorded) may arrive under two different event ids —
+  // the direct webhook and the relay. A unique index on business_key no-ops
+  // the second; events without a business key keep event-id-only dedupe.
+  const businessKey = stripeBusinessKey(event.type, data, md);
+  if (businessKey) {
+    try {
+      const dup = await env.DB.prepare(
+        "SELECT event_id FROM shipsite_relay_events WHERE business_key = ?",
+      ).bind(businessKey).first();
+      if (dup) return { received: true, duplicate: true };
+    } catch {
+      // Column missing until migrations/0004 runs: event-id dedupe still holds.
+    }
+  }
+  // Business-effect dedupe: the same effect (order granted, subscription
+  // canceled, refund recorded) may arrive under two different event ids —
+  // direct webhook and relay retries. Unique index on business_key no-ops
+  // the second; event without a business key keeps event-id-only dedupe.
+  const businessKey = stripeBusinessKey(event.type, data, md);
+  if (businessKey) {
+    const dup = await env.DB.prepare(
+      "SELECT event_id FROM shipsite_relay_events WHERE business_key = ?",
+    ).bind(businessKey).first();
+    if (dup) return { received: true, duplicate: true };
+  }
 
   let outcome;
   switch (event.type) {
@@ -576,11 +638,60 @@ export async function fulfillStripeEvent(event, env) {
       outcome = { received: true, ignored: true };
   }
   if (outcome === false) return false; // Unknown tier or failed grant: caller answers 500.
-  // Receipt only after the writes above have committed.
-  await env.DB.prepare(
-    "INSERT OR IGNORE INTO shipsite_relay_events (event_id, event_type, processed_at_ms) VALUES (?, ?, ?)",
-  ).bind(event.id, String(event.type || ""), Date.now()).run();
+  // Receipt only after the writes above have committed. Unique event id AND
+  // unique business key: a second event for the same effect no-ops even under
+  // a new event id (INSERT OR IGNORE keeps the first receipt's business key).
+  try {
+    await env.DB.prepare(
+      "INSERT OR IGNORE INTO shipsite_relay_events (event_id, event_type, business_key, processed_at_ms) VALUES (?, ?, ?, ?)",
+    ).bind(event.id, String(event.type || ""), businessKey || null, Date.now()).run();
+  } catch (err) {
+    // Unique business_key raced with a concurrent grant for the same effect:
+    // the other writer's writes already committed — acknowledge as duplicate.
+    const msg = String((err && err.message) || err);
+    if (/UNIQUE constraint failed/i.test(msg)) return { received: true, duplicate: true };
+    // Column missing on a database that has not run migrations yet: keep
+    // event-id dedupe working (receipt without the business key).
+    if (/no column named|has no column named/i.test(msg)) {
+      await env.DB.prepare(
+        "INSERT OR IGNORE INTO shipsite_relay_events (event_id, event_type, processed_at_ms) VALUES (?, ?, ?)",
+      ).bind(event.id, String(event.type || ""), Date.now()).run();
+      return { received: true, ...(outcome && typeof outcome === "object" ? outcome : {}) };
+    }
+    throw err;
+  }
   return { received: true, ...(outcome && typeof outcome === "object" ? outcome : {}) };
+}
+
+// Identity of the business effect a Stripe event carries, used to dedupe the
+// direct webhook and the relay against each other (same effect, two event ids).
+// Unknown/foreign/unhandled types return null: event-id-only dedupe applies.
+function stripeBusinessKey(type, data, md) {
+  const proj = md && md.shipsite_project_id ? String(md.shipsite_project_id) : "";
+  const order = md && md.order_id ? String(md.order_id) : "";
+  switch (type) {
+    case "checkout.session.completed":
+    case "checkout.session.async_payment_succeeded":
+      return order ? `grant:${proj}:${order}` : null;
+    case "invoice.paid": {
+      const sub = data.subscription || "";
+      return sub ? `renew:${proj}:${sub}` : null;
+    }
+    case "customer.subscription.deleted":
+    case "customer.subscription.canceled": {
+      const sub = data.id || data.subscription || "";
+      return sub ? `cancel:${proj}:${sub}` : null;
+    }
+    case "charge.refunded":
+    case "refund.created": {
+      const refundId = data.id || data.refund || (data.refunds && data.refunds.data && data.refunds.data[0] && data.refunds.data[0].id) || "";
+      const pi = data.payment_intent || (data.object && data.object.payment_intent) || "";
+      if (refundId) return `refund:${proj}:${refundId}`;
+      return pi ? `refund:${proj}:${pi}` : null;
+    }
+    default:
+      return null;
+  }
 }
 
 async function payWebhook(request, env) {
