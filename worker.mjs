@@ -208,10 +208,8 @@ export default {
     const apiUrl = new URL(request.url);
     if (apiUrl.pathname === "/api" || apiUrl.pathname.startsWith("/api/")) {
       const authResponse = await handleShipsiteAuth(request, env, { projectId: env.SHIPSITE_PROJECT_ID });
-      if (authResponse) return authResponse;
-      const relayResponse = await handleShipsiteRelay(request, env, { projectId: env.SHIPSITE_PROJECT_ID, fulfill: (event, e) => fulfillStripeEvent(event, e) });
-      if (relayResponse) return relayResponse;
-      const apiRes = await handleApi(request, env, apiUrl);
+      const relayResponse = authResponse ? null : await handleShipsiteRelay(request, env, { projectId: env.SHIPSITE_PROJECT_ID, fulfill: (event, e) => fulfillStripeEvent(event, e) });
+      const apiRes = authResponse || relayResponse || await handleApi(request, env, apiUrl);
       const h = new Headers(apiRes.headers);
       const preview = env.SHIPSITE_ENVIRONMENT === "preview";
       h.set("Content-Security-Policy", `base-uri 'self'; object-src 'none'; frame-src 'self'; frame-ancestors ${preview ? "https://shipsite.ai https://www.shipsite.ai" : "'none'"}; form-action 'self' https://accounts.google.com https://connect.stripe.com`);

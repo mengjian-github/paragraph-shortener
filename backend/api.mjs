@@ -4,6 +4,7 @@
 // free: 1 document, no phrase list; Pro: 10 docs, 200 phrases; Studio: 30 docs,
 // 1000 phrases, export history kept 90 days.
 import { recordEvent } from "./site-events.mjs";
+import { unifiedBrokerConfig } from "../lib/shipsite-auth.mjs";
 const TIERS = {
   free: { batchLimit: 1, phraseLimit: 0, exportRetentionDays: 0 },
   pro: { batchLimit: 10, phraseLimit: 200, exportRetentionDays: 7 },
@@ -156,7 +157,7 @@ function authConfig(env) {
   // bridge (broker) pair mounted on this site. Free-first launch keeps the
   // visible entry points closed; this only reports readiness.
   const direct = Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET);
-  const broker = Boolean(env.SHIPSITE_BRIDGE_URL && env.SHIPSITE_BRIDGE_KEY);
+  const broker = unifiedBrokerConfig(env) !== null;
   return json({ sign_in_ready: direct || broker });
 }
 
@@ -308,8 +309,26 @@ async function payPlan(request, env) {
 
 async function payCheckout(request, env, url) {
   const key = paymentKey(env);
-  const plan = url.searchParams.get("plan") || "";
-  const period = url.searchParams.get("period") || "monthly";
+  let bodyJson = {};
+  if ((request.method || "GET") !== "GET") {
+    bodyJson = await request.json().catch(() => ({}));
+  }
+  const rawPlan = url.searchParams.get("planId") || url.searchParams.get("plan") || bodyJson.planId || bodyJson.plan || "";
+  const rawPeriod = url.searchParams.get("period") || url.searchParams.get("interval") || bodyJson.period || bodyJson.interval || "";
+  let plan = rawPlan;
+  let impliedPeriod = "";
+  if (rawPlan === "pro-annual" || rawPlan === "studio-annual") {
+    plan = rawPlan.split("-")[0];
+    impliedPeriod = "yearly";
+  }
+  if (plan !== "pro" && plan !== "studio") {
+    return json({ error: "unknown_plan" }, 400);
+  }
+  const periodMap = { month: "monthly", monthly: "monthly", year: "yearly", yearly: "yearly" };
+  const period = periodMap[String(rawPeriod || impliedPeriod || "monthly").toLowerCase()];
+  if (!period || (impliedPeriod && period !== impliedPeriod)) {
+    return json({ error: "wrong_interval" }, 400);
+  }
   const prices = {
     "pro:monthly": env.PAYMENT_PRICE_PRO_MONTHLY,
     "pro:yearly": env.PAYMENT_PRICE_PRO_YEARLY,
@@ -318,7 +337,7 @@ async function payCheckout(request, env, url) {
   };
   const priceId = prices[`${plan}:${period}`];
   if (!key || !priceId) {
-    return json({ error: "checkout_not_available" }, 503);
+    return json({ error: "checkout_not_available", reason: !key ? "missing_key" : "missing_price" }, 503);
   }
   const session = await getSession(request, env).catch(() => null);
   const origin = new URL(request.headers.get("origin") || url.origin);
@@ -476,6 +495,7 @@ async function grantOrder(env, data) {
   const tier = String(rawTier).replace(/-annual$/, "");
   if (!TIERS[tier]) return false; // Unknown tier: reject, never grant.
   const oid = md.order_id || data.id;
+  const amountUsd = (data.amount_total ?? 0) / 100;
   const now = new Date().toISOString();
   const existing = await env.DB.prepare(
     "SELECT status FROM orders WHERE order_id = ?",
@@ -665,7 +685,8 @@ function stripeBusinessKey(type, data, md) {
 
 async function payWebhook(request, env) {
   const payload = await request.text();
-  const secret = env.PAYMENT_WEBHOOK_SECRET;
+  const secret = env.STRIPE_WEBHOOK_SECRET || env.PAYMENT_WEBHOOK_SECRET;
+  if (!secret) return json({ error: "webhook_secret_not_configured" }, 503);
   if (secret) {
     const sig = request.headers.get("stripe-signature");
     if (!sig || !(await stripeSigValid(payload, sig, secret))) {
