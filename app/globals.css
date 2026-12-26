@@ -48,6 +48,17 @@
   --font-text: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
 
   --ease-out: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Rhythm tokens (design-direction: "rhythm tokens — one section step, one
+     block step, a micro-step for the space inside a component"). Sections read
+     as separate steps, heading→description as one block step, component parts
+     on the micro-step. Spacing in rem, so it scales with the type scale. */
+  --space-section: 2.5rem; /* 40px: between same-level sections (within 32-48) */
+  --space-block: 1.5rem;   /* 24px: between heading and description */
+  --space-1: 0.75rem;      /* 12px: heading → description step (within 8-12) */
+  --space-2: 1.125rem;     /* 18px: sibling blocks */
+  --space-3: 1.75rem;      /* 28px: group separation (within 20-28 padding) */
+  --space-4: 3rem;         /* 48px: major separation */
 }
 
 @theme inline {
@@ -325,6 +336,24 @@ p, li { text-wrap: pretty; }
 .ps-table th[data-long] .ps-cell-value {
   display: block;
   margin-top: 0.15rem;
+}
+
+/* Contact page: one centered 700px reading column for the head, the form
+   and the "what to write about" sections, so their left edges align. */
+main.ps-contact .ps-page-head {
+  max-width: 700px;
+  padding-left: 0;
+  padding-right: 0;
+}
+main.ps-contact .ps-contact-section {
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+main.ps-contact .ps-contact-section h2,
+main.ps-contact .ps-contact-section p {
+  padding-left: 0;
+  padding-right: 0;
 }
 
 /* Reading rhythm: one section rhythm token across the site. */
@@ -796,7 +825,7 @@ main > .ps-page-head + section { margin-top: var(--space-section); }
 .ps-section + .ps-section { margin-top: var(--space-section); }
 .ps-section h2 {
   font: 600 clamp(1.35rem, 2.2vw, 1.7rem)/1.25 var(--font-display);
-  margin: 0 0 0.9rem;
+  margin: 0 0 var(--space-1);
 }
 .ps-section h3 { font: 600 1.08rem/1.3 var(--font-display); margin: 0 0 0.5rem; }
 .ps-section p {
@@ -965,9 +994,10 @@ main > .ps-page-head + section { margin-top: var(--space-section); }
 .ps-pricing-section > * { min-width: 0; }
 .ps-pricing-section h2 {
   font: 600 clamp(1.35rem, 2.2vw, 1.7rem)/1.25 var(--font-display);
-  margin: 0 0 0.9rem;
+  /* One block step: heading → its description, 12px (within 8-12). */
+  margin: 0 0 var(--space-1);
 }
-.ps-section-p { margin: 0 0 1rem; max-width: 72ch; color: var(--text-muted); line-height: 1.65; }
+.ps-section-p { margin: 0 0 var(--space-2); max-width: 72ch; color: var(--text-muted); line-height: 1.65; }
 
 .ps-table-wrap { margin: 0; }
 .ps-table {
@@ -1005,27 +1035,36 @@ main > .ps-page-head + section { margin-top: var(--space-section); }
 /* ---------- Contact ---------- */
 .ps-contact { max-width: 1120px; margin: 0 auto; padding-bottom: 4rem; }
 .ps-contact-form {
-  margin: 1.75rem auto 0;
-  padding: 1.5rem;
-  max-width: 760px;
+  /* The page's one reading column: the form fills it, 700px at 1440. */
+  width: 100%;
+  max-width: 700px;
+  margin: var(--space-section) auto 0;
+  box-sizing: border-box;
+  /* Inner padding on the block step, within the 20-28px band. */
+  padding: var(--space-3);
   background: var(--surface);
   border: 2px solid var(--line);
   border-radius: var(--radius);
   display: flex;
   flex-direction: column;
-  gap: 1.1rem;
+  /* Reply email → message → send: one block step between the three. */
+  gap: var(--space-block);
 }
 .ps-contact-form label { font: 600 0.95rem/1.3 var(--font-text); color: var(--text); }
 .ps-contact-message { min-height: 160px; }
 .ps-contact-status { margin: 0; font-size: 0.92rem; color: var(--text-muted); }
+/* Same reading column as the head and the form, left edges aligned. */
 .ps-contact-section {
-  max-width: 760px;
+  width: 100%;
+  max-width: 700px;
   margin: var(--space-section) auto 0;
   padding: 0 1.5rem;
+  box-sizing: border-box;
 }
 .ps-contact-section h2 {
   font: 600 clamp(1.3rem, 2.2vw, 1.6rem)/1.25 var(--font-display);
-  margin: 0 0 0.9rem;
+  /* One block step: heading → its description, 12px (within 8-12). */
+  margin: 0 0 var(--space-1);
 }
 
 /* ---------- Legal pages ---------- */
@@ -1043,9 +1082,10 @@ main > .ps-page-head + section { margin-top: var(--space-section); }
 .ps-legal-section { margin-top: var(--space-section); scroll-margin-top: 5rem; }
 .ps-legal-section h2 {
   font: 600 clamp(1.3rem, 2.2vw, 1.6rem)/1.25 var(--font-display);
-  margin: 0 0 0.9rem;
+  /* One block step: heading → its description, 12px (within 8-12). */
+  margin: 0 0 var(--space-1);
 }
-.ps-legal-items { margin: 1rem 0 0; padding: 0; display: flex; flex-direction: column; gap: 1.1rem; }
+.ps-legal-items { margin: var(--space-2) 0 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-2); }
 .ps-legal-item dt { font: 600 1.05rem/1.3 var(--font-display); margin-bottom: 0.3rem; }
 .ps-legal-item dd { margin: 0; font-size: 0.98rem; line-height: 1.65; color: var(--text-muted); }
 

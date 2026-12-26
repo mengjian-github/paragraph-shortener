@@ -251,7 +251,7 @@ export default function PricingPage({ content }: Props) {
         </section>
 
         {(content.sections ?? [])
-          .filter((s) => s.id !== "comparison")
+          .filter((s) => s.id !== "comparison" && s.id !== "faq")
           .map((section) => (
             <section key={section.id} id={section.id} className="ps-pricing-section">
               <h2>{section.title}</h2>
