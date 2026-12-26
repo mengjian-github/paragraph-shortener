@@ -23,8 +23,16 @@ type PlanCard = {
   featured?: boolean;
 };
 
-function checkoutHref(tier: string, period: "monthly" | "yearly", offer?: string) {
-  return `/api/pay/checkout?plan=${tier}&period=${period}${offer ? `&offer=${offer}` : ""}`;
+// The checkout address is /api/pay/checkout?plan=<tier id>; the tier id
+// carries the period (pro / pro-annual / studio / studio-annual), matching the
+// payment platform's shipsite_tier_id. A live offer adds &offer=<offer id>.
+function tierIdFor(tier: string, period?: "monthly" | "yearly") {
+  return period === "yearly" ? `${tier}-annual` : tier;
+}
+
+function checkoutHref(tier: string, period?: "monthly" | "yearly", offer?: string) {
+  const id = tierIdFor(tier, period);
+  return `/api/pay/checkout?plan=${id}${offer ? `&offer=${offer}` : ""}`;
 }
 
 function PlanCardView({ card, setPeriod }: { card: PlanCard; setPeriod: "monthly" | "yearly" }) {
@@ -42,9 +50,9 @@ function PlanCardView({ card, setPeriod }: { card: PlanCard; setPeriod: "monthly
       <div className="ps-plan-body">
         <Prose text={card.body} />
       </div>
-      {/* Free-first: only the free tier has a working action. Paid plans are
-          announced as coming soon — no checkout link, no disabled button that
-          looks pressable. */}
+      {/* Every paid tier links to its own checkout; the free tier links to the
+          tool. The monthly and annual sets both render in the HTML — the
+          toggle only switches which one is visible. */}
       {card.tier === "free" ? (
         <a
           className="ps-btn ps-btn-primary ps-plan-cta"
@@ -56,7 +64,19 @@ function PlanCardView({ card, setPeriod }: { card: PlanCard; setPeriod: "monthly
           {card.cta}
         </a>
       ) : (
-        <span className="ps-plan-cta ps-plan-coming">Coming soon</span>
+        <a
+          className="ps-btn ps-btn-primary ps-plan-cta"
+          href={card.href}
+          rel="nofollow"
+          data-shipsite-checkout=""
+          data-product={tierIdFor(card.tier, card.period)}
+          data-shipsite-cta=""
+          data-shipsite-moment="page"
+          data-shipsite-offer={card.offer}
+          data-offer={card.offer}
+        >
+          {card.cta}
+        </a>
       )}
     </article>
   );

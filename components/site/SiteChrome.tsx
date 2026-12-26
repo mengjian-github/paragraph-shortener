@@ -4,6 +4,7 @@
 // page ends with, and the words that hold them together.
 // Client because SiteHeader reads usePathname to mark the current nav link.
 import Link from "next/link";
+import { AccountArea } from "@/components/AccountArea";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import configJson from "@/lib/site-config.json";
@@ -86,6 +87,7 @@ function HeaderClient({
           ))}
         </nav>
         <div className="ps-header-end">
+          <AccountArea />
           <button
             type="button"
             className="ps-menu-btn"
@@ -100,6 +102,7 @@ function HeaderClient({
       {open ? (
         <div className="mobile-nav ps-phone-menu" id="ps-phone-menu">
           <nav aria-label="All pages">
+            <AccountArea layout="list" />
             {links.map((link) => (
               <a
                 key={link.href}

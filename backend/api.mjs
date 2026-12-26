@@ -306,10 +306,36 @@ async function payPlan(request, env) {
   });
 }
 
+// Intro offers from the pricing contract: new customers pay half for the
+// first month, then the regular price. Applied as a once coupon on the
+// subscription's first invoice — never a code the buyer types.
+const INTRO_OFFERS = {
+  "pro-intro": { plan: "pro", period: "monthly", percentOff: 50 },
+  "studio-intro": { plan: "studio", period: "monthly", percentOff: 50 },
+};
+
+async function ensureIntroCoupon(key, couponId, percentOff) {
+  // Create once; a repeat answers resource_already_exists, which is fine.
+  await fetch("https://api.stripe.com/v1/coupons", {
+    method: "POST",
+    headers: { authorization: `Bearer ${key}`, "content-type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({ id: couponId, percent_off: String(percentOff), duration: "once" }),
+  }).catch(() => null);
+}
+
 async function payCheckout(request, env, url) {
   const key = paymentKey(env);
-  const plan = url.searchParams.get("plan") || "";
-  const period = url.searchParams.get("period") || "monthly";
+  // The address is /api/pay/checkout?plan=<tier id>; the tier id carries the
+  // period (pro / pro-annual / studio / studio-annual). Accept the older
+  // plan+period form too so existing links keep working.
+  let plan = url.searchParams.get("plan") || "";
+  let period = url.searchParams.get("period") || "";
+  if (plan.endsWith("-annual")) {
+    period = "yearly";
+    plan = plan.slice(0, -"-annual".length);
+  } else if (!period) {
+    period = "monthly";
+  }
   const prices = {
     "pro:monthly": env.PAYMENT_PRICE_PRO_MONTHLY,
     "pro:yearly": env.PAYMENT_PRICE_PRO_YEARLY,
@@ -320,6 +346,9 @@ async function payCheckout(request, env, url) {
   if (!key || !priceId) {
     return json({ error: "checkout_not_available" }, 503);
   }
+  const offer = url.searchParams.get("offer") || "";
+  const intro = INTRO_OFFERS[offer];
+  const applyIntro = Boolean(intro && intro.plan === plan && intro.period === period);
   const session = await getSession(request, env).catch(() => null);
   const origin = new URL(request.headers.get("origin") || url.origin);
   const oid = orderId();
@@ -342,6 +371,11 @@ async function payCheckout(request, env, url) {
     "payment_intent_data[metadata][shipsite_tier_id]": tierId(plan, period),
     "payment_intent_data[metadata][order_id]": oid,
   });
+  if (applyIntro) {
+    const couponId = `shipsite_${offer}`;
+    await ensureIntroCoupon(key, couponId, intro.percentOff);
+    body.set("subscription_data[discounts][0][coupon]", couponId);
+  }
   // Persist the opaque order before redirect so return/webhook paths can join
   // this exact checkout to this order, and never infer the buyer from a
   // pending row alone.
