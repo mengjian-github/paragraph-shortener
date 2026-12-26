@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
+import { useEffect, useState } from "react";
+import { SiteHeader, SiteFooter, usePlan } from "@/components/site/SiteChrome";
 import { Prose, renderInline } from "@/components/site/Prose";
 import siteConfigJson from "@/lib/site-config.json";
 import type { PageContent } from "@/lib/content";
@@ -23,28 +23,37 @@ type PlanCard = {
   featured?: boolean;
 };
 
-function checkoutHref(tier: string, period: "monthly" | "yearly", offer?: string) {
-  return `/api/pay/checkout?plan=${tier}&period=${period}${offer ? `&offer=${offer}` : ""}`;
+// The checkout address is /api/pay/checkout?plan=<tier id>; the tier id
+// carries the period (pro / pro-annual / studio / studio-annual), matching the
+// payment platform's shipsite_tier_id. A live offer adds &offer=<offer id>.
+function tierIdFor(tier: string, period?: "monthly" | "yearly") {
+  return period === "yearly" ? `${tier}-annual` : tier;
 }
 
-function PlanCardView({ card, setPeriod }: { card: PlanCard; setPeriod: "monthly" | "yearly" }) {
+function checkoutHref(tier: string, period?: "monthly" | "yearly", offer?: string) {
+  const id = tierIdFor(tier, period);
+  return `/api/pay/checkout?plan=${id}${offer ? `&offer=${offer}` : ""}`;
+}
+
+function PlanCardView({ card, setPeriod, available, active, waiting }: {
+  card: PlanCard; setPeriod:"monthly"|"yearly"; available:boolean; active:boolean; waiting:boolean
+}) {
   const visible = !card.period || card.period === setPeriod;
   return (
     <article
       className={`ps-plan-card${card.featured ? " ps-plan-card-featured" : ""}`}
       data-period={card.period ?? "both"}
+      data-billing={card.period==="yearly"?"year":card.period==="monthly"?"month":"both"}
       hidden={!visible}
       aria-hidden={!visible}
     >
       <h2 className="ps-plan-name">{card.name}</h2>
+      {card.featured&&<span className="ps-tier-label">Recommended</span>}
       <p className="ps-plan-price">{card.price}</p>
         <p className="ps-plan-note">{card.priceNote}</p>
       <div className="ps-plan-body">
         <Prose text={card.body} />
       </div>
-      {/* Free-first: only the free tier has a working action. Paid plans are
-          announced as coming soon — no checkout link, no disabled button that
-          looks pressable. */}
       {card.tier === "free" ? (
         <a
           className="ps-btn ps-btn-primary ps-plan-cta"
@@ -55,8 +64,24 @@ function PlanCardView({ card, setPeriod }: { card: PlanCard; setPeriod: "monthly
         >
           {card.cta}
         </a>
+      ) : active ? (
+        <a className="ps-btn ps-btn-primary ps-plan-cta" href="/#batch">Open workspace</a>
+      ) : !available ? (
+        <a className="ps-btn ps-btn-primary ps-plan-cta" href="/#tool">{waiting?"Try for free":"Use free tool"}</a>
       ) : (
-        <span className="ps-plan-cta ps-plan-coming">Coming soon</span>
+        <a
+          className="ps-btn ps-btn-primary ps-plan-cta"
+          href={card.href}
+          rel="nofollow"
+          data-shipsite-checkout=""
+          data-product={tierIdFor(card.tier, card.period)}
+          data-shipsite-cta=""
+          data-shipsite-moment="page"
+          data-shipsite-offer={card.offer}
+          data-offer={card.offer}
+        >
+          {card.cta}
+        </a>
       )}
     </article>
   );
@@ -65,6 +90,27 @@ function PlanCardView({ card, setPeriod }: { card: PlanCard; setPeriod: "monthly
 export default function PricingPage({ content }: Props) {
   const [period, setPeriod] = useState<"monthly" | "yearly">("monthly");
 
+  const {terms,failed}=usePlan(true);
+  const [notice,setNotice]=useState("");
+  useEffect(()=>{
+    const query=new URLSearchParams(location.search);
+    const key=query.get("checkout") ?? "";
+    if(["pro-annual","studio-annual"].includes(query.get("plan")??""))setPeriod("yearly");
+    const notes:Record<string,string>={
+      confirm:"Review your price and billing period before continuing.",
+      cancelled:"Checkout was cancelled.",
+      pending:"Still waiting for a verified payment. Check again later before trying another payment.",
+      unconfirmed:"We could not confirm your payment. Please check your subscription before trying again.",
+      confirmed:"Payment confirmed. Your workspace is ready.",
+      offer_used:"Your first-month discount has already been used. Review the regular price below.",
+      offer_unavailable:"The first-month offer cannot be verified. Checkout has been paused.",
+      sign_in:"Sign in to manage an existing subscription.",
+      portal_unavailable:"Subscription management is unavailable right now. Please contact support.",
+      already_subscribed:"You already have a plan. Manage it below.",
+      checkout_pending:"A checkout is still being processed. Check your account before trying again."
+    };
+    setNotice(Object.hasOwn(notes,key)?notes[key]:key?"We could not open checkout. You can still use the free tool.":"");
+  },[]);
   const cards: PlanCard[] = [
     {
       key: "free",
@@ -94,7 +140,7 @@ export default function PricingPage({ content }: Props) {
       name: "Pro",
       price: "$5.83/mo",
       priceNote: "billed $70 yearly · save 17%",
-      body: "Same limits as Pro monthly — 10 documents per run, 200 saved phrase rules, priority queue — paid once for the year.",
+      body: "Same limits as Pro monthly — 10 documents per run, 200 saved phrase rules, local priority where supported — paid once for the year.",
       cta: "Get Pro yearly",
       href: checkoutHref("pro", "yearly"),
       tier: "pro",
@@ -105,7 +151,7 @@ export default function PricingPage({ content }: Props) {
       name: "Studio",
       price: "$12",
       priceNote: "first month $6, then $12/mo",
-      body: "For high-volume writers, editors and small studios: up to 30 documents per run, phrase lists of up to 1,000 replacement rules, higher priority queue, and export history kept for 90 days.",
+      body: "For high-volume writers, editors and small studios: up to 30 documents per run, phrase lists of up to 1,000 replacement rules, higher local priority on supported browsers, and optional export history saved locally for 90 days.",
       cta: "Get Studio",
       href: checkoutHref("studio", "monthly", "studio-intro"),
       tier: "studio",
@@ -117,7 +163,7 @@ export default function PricingPage({ content }: Props) {
       name: "Studio",
       price: "$10/mo",
       priceNote: "billed $120 yearly · save 17%",
-      body: "Same limits as Studio monthly — 30 documents per run, 1,000 saved phrase rules, export history kept 90 days — paid once for the year.",
+      body: "Same limits as Studio monthly — 30 documents per run, 1,000 saved phrase rules, local export history for 90 days — paid once for the year.",
       cta: "Get Studio yearly",
       href: checkoutHref("studio", "yearly"),
       tier: "studio",
@@ -125,6 +171,8 @@ export default function PricingPage({ content }: Props) {
     },
   ];
 
+  const waiting=!failed&&!terms;
+  const available=terms?.checkoutReady===true && !terms.subscription;
   const table = content.sections.find((s) => s.id === "comparison")?.table;
 
   return (
@@ -136,6 +184,10 @@ export default function PricingPage({ content }: Props) {
           {content.description ? <p className="ps-page-lede">{content.description}</p> : null}
         </header>
 
+        {notice&&<p role="status" className="ps-plan-status">{notice}</p>}
+        {!available&&!waiting&&<p className="ps-plan-status" data-sales-state="">
+          {terms?.subscription?"Your "+(terms.tier==="studio"?"Studio":"Pro")+" plan is active.":failed?"We could not confirm plan availability. The free tool is still available.":"New subscriptions are unavailable. You can still shorten and download one document for free."}
+        </p>}
         <div className="ps-period-toggle" role="group" aria-label="Billing period">
           <button
             type="button"
@@ -154,15 +206,20 @@ export default function PricingPage({ content }: Props) {
         </div>
         <p className="ps-period-note">
           {period === "monthly"
-            ? "New customers pay half for the first month on both monthly plans."
+            ? (terms?.returning ? "Monthly subscriptions renew until cancelled." : "New customers save 50% on their first month. Cancel any time.")
             : "Yearly plans bill once and work out about 17% cheaper."}
         </p>
 
         <div className="ps-plan-grid">
           {cards.map((card) => (
-            <PlanCardView key={card.key} card={card} setPeriod={period} />
+            <PlanCardView key={card.key} setPeriod={period} available={available} waiting={waiting} active={!!terms?.subscription}
+              card={terms?.returning && card.period==="monthly" ? {...card,offer:undefined,priceNote:"per month",href:checkoutHref(card.tier,"monthly")} : card} />
           ))}
         </div>
+        <p className="ps-plan-status">
+          Already subscribed? <a data-shipsite-billing-portal="true" rel="nofollow" href="/api/pay/portal">Manage or cancel your subscription</a>.{" "}
+          <a href="/contact/">Get help</a>
+        </p>
 
         {/* One worked sample, placed first after the plans: the original and the
             tool's own shortened version side by side with both word counts, so a

@@ -4,7 +4,7 @@
 // text, sets a target, presses Shorten; the proof lands beside the button
 // with the teal strike on every cut. Nothing leaves the browser — the whole
 // engine runs on this page (lib/shorten.ts).
-import { useMemo, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import {
   applyCuts,
   countWords,
@@ -36,12 +36,18 @@ export default function ShortenerTool({ t }: { t: UiStrings }) {
 
   const ready = source.trim().length > 0;
 
-  const live = useMemo(() => {
-    if (!ready) return null;
-    const value = Number(amount);
-    if (!Number.isFinite(value) || value <= 0) return null;
-    return shorten(source, mode, value);
-  }, [source, mode, amount, ready]);
+  const revision = useRef(0);
+  const maxAmount = mode === "percent" ? 99 : 100000;
+
+  function invalidate() {
+    revision.current++;
+    setResult(null);
+    setRestored(new Set());
+    setUndoStack([]);
+    setView("marked");
+    setExportStatus("");
+    setError("");
+  }
 
   const activeCuts: Cut[] = result
     ? result.cuts.filter((_, i) => !restored.has(i))
@@ -60,8 +66,8 @@ export default function ShortenerTool({ t }: { t: UiStrings }) {
       return;
     }
     const value = Number(amount);
-    if (!Number.isFinite(value) || value <= 0 || value > 100000) {
-      setError(t.errorAmount);
+    if (!Number.isSafeInteger(value) || value <= 0 || value > maxAmount) {
+      setError(mode === "percent" ? t.amountHintPercent : t.errorAmount);
       return;
     }
     setError("");
@@ -69,11 +75,13 @@ export default function ShortenerTool({ t }: { t: UiStrings }) {
     setUndoStack([]);
     setView("marked");
     setExportStatus("");
+    revision.current++;
     setResult(shorten(source, mode, value));
   }
 
   function restoreCut(index: number) {
     if (!result || restored.has(index)) return;
+    revision.current++;
     setUndoStack((stack) => [...stack, [...restored]]);
     setRestored((set) => new Set(set).add(index));
     setExportStatus(t.restored);
@@ -81,6 +89,7 @@ export default function ShortenerTool({ t }: { t: UiStrings }) {
 
   function undoRestore() {
     if (undoStack.length === 0) return;
+    revision.current++;
     const last = undoStack[undoStack.length - 1];
     setUndoStack((stack) => stack.slice(0, -1));
     setRestored(new Set(last));
@@ -88,17 +97,19 @@ export default function ShortenerTool({ t }: { t: UiStrings }) {
   }
 
   function trySample() {
+    invalidate();
     setSource(SAMPLE);
     setError("");
   }
 
   async function copyResult() {
     if (!result) return;
+    const ticket = revision.current;
     try {
       await navigator.clipboard.writeText(cleanNow);
-      setExportStatus(t.copied);
+      if (revision.current === ticket) setExportStatus(t.copied);
     } catch {
-      setExportStatus(t.copiedFail);
+      if (revision.current === ticket) setExportStatus(t.copiedFail);
     }
   }
 
@@ -110,42 +121,36 @@ export default function ShortenerTool({ t }: { t: UiStrings }) {
     a.href = url;
     a.download = "shortened.txt";
     a.click();
-    URL.revokeObjectURL(url);
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
     setExportStatus(t.downloaded);
   }
 
   function clearAll() {
+    invalidate();
     setSource("");
-    setResult(null);
-    setRestored(new Set());
-    setUndoStack([]);
-    setExportStatus("");
-    setError("");
+    sourceRef.current?.focus();
   }
 
   const state = result ? "result" : "idle";
   const savedWords = result ? result.originalWords - countWords(cleanNow) : 0;
   const savedChars = result ? result.originalChars - cleanNow.length : 0;
-  const savedPercent =
-    result && result.originalWords > 0
-      ? Math.round((savedWords / result.originalWords) * 100)
-      : 0;
-  const gapLine = result
-    ? result.gapWords !== null
-      ? formatMessage(t.overTargetWords, { n: result.gapWords })
-      : result.gapChars !== null
-        ? formatMessage(t.overTargetChars, { n: result.gapChars })
-        : t.targetReached
-    : "";
-  const summary = result
-    ? savedChars >= savedWords * 6
-      ? formatMessage(t.savedChars, { chars: savedChars, percent: savedPercent })
-      : formatMessage(t.savedWords, { words: savedWords, percent: savedPercent })
-    : "";
+  const chars = mode === "characters";
+  const originalCount = result ? (chars ? result.originalChars : result.originalWords) : 0;
+  const saved = chars ? savedChars : savedWords;
+  const savedPercent = originalCount > 0 ? Math.round((saved / originalCount) * 100) : 0;
+  const gap = result ? Math.max(0, chars
+    ? cleanNow.length - (result.targetChars ?? 0)
+    : countWords(cleanNow) - (result.targetWords ?? 0)) : 0;
+  const met = gap === 0;
+  const gapLine = met ? t.targetReached : formatMessage(chars ? t.overTargetChars : t.overTargetWords, { n: gap });
+  const summary = chars
+    ? formatMessage(t.savedChars, { chars: savedChars, percent: savedPercent })
+    : formatMessage(t.savedWords, { words: savedWords, percent: savedPercent });
 
   return (
     <div
       className="ps-tool"
+      style={{padding: "clamp(1rem, 3vw, 1.75rem)", marginTop: "clamp(1rem, 2.5vw, 2rem)"}}
       data-capability="shortener"
       data-operation="shorten"
       data-state={state}
@@ -163,7 +168,7 @@ export default function ShortenerTool({ t }: { t: UiStrings }) {
           rows={7}
           value={source}
           placeholder={t.textPlaceholder}
-          onChange={(event) => setSource(event.target.value)}
+          onChange={(event) => { invalidate(); setSource(event.target.value); }}
           aria-describedby={source.includes("\f") ? "ps-second-doc-limit" : undefined}
         />
         {source.includes("\f") ? (
@@ -181,7 +186,7 @@ export default function ShortenerTool({ t }: { t: UiStrings }) {
               className="ps-select"
               data-tool-input="target-mode"
               value={mode}
-              onChange={(event) => setMode(event.target.value as TargetMode)}
+              onChange={(event) => { invalidate(); setMode(event.target.value as TargetMode); }}
             >
               <option value="percent">{t.targetPercent}</option>
               <option value="words">{t.targetWords}</option>
@@ -198,10 +203,12 @@ export default function ShortenerTool({ t }: { t: UiStrings }) {
               type="number"
               inputMode="numeric"
               min={1}
-              max={100000}
+              max={maxAmount}
+              step={1}
+              aria-invalid={error && ready ? true : undefined}
               data-tool-input="target-value"
               value={amount}
-              onChange={(event) => setAmount(event.target.value)}
+              onChange={(event) => { invalidate(); setAmount(event.target.value); }}
             />
           </div>
         </div>
@@ -211,7 +218,6 @@ export default function ShortenerTool({ t }: { t: UiStrings }) {
             className="primary ps-btn ps-btn-primary"
             data-jtbd-action="shorten paragraph"
             aria-disabled={ready ? undefined : "true"}
-            aria-busy={ready ? "true" : undefined}
             onClick={run}
           >
             {ready ? t.shortens : t.notReady}
@@ -239,11 +245,13 @@ export default function ShortenerTool({ t }: { t: UiStrings }) {
               </span>
               <strong>{summary}</strong>
             </div>
-            <div className="ps-view-toggle" role="group" aria-label={t.showEdits}>
+            <div style={{maxWidth:"100%", display:"grid", gridTemplateColumns:"1fr 1fr"}} className="ps-view-toggle" role="group" aria-label={t.showEdits}>
               <button
                 type="button"
                 className={view === "marked" ? "is-active" : ""}
                 onClick={() => setView("marked")}
+                style={{paddingInline:"clamp(.4rem, 2vw, 1.1rem)"}}
+                aria-pressed={view === "marked"}
               >
                 {t.showEdits}
               </button>
@@ -251,6 +259,8 @@ export default function ShortenerTool({ t }: { t: UiStrings }) {
                 type="button"
                 className={view === "clean" ? "is-active" : ""}
                 onClick={() => setView("clean")}
+                style={{paddingInline:"clamp(.4rem, 2vw, 1.1rem)"}}
+                aria-pressed={view === "clean"}
               >
                 {t.cleanText}
               </button>
@@ -261,8 +271,9 @@ export default function ShortenerTool({ t }: { t: UiStrings }) {
             <p className="ps-proof" data-tool-output="marked">
               {marked.map((seg, i) =>
                 seg.cut ? (
-                  <span key={i} className="ps-strike" data-suggestion="cut">
-                    {seg.text}
+                  <span key={i} data-suggestion="cut">
+                    <del className="ps-strike">{seg.text}</del>
+                    {seg.replacement && <ins className="ps-replacement"> {seg.replacement}</ins>}
                   </span>
                 ) : (
                   <span key={i}>{seg.text}</span>
@@ -275,24 +286,25 @@ export default function ShortenerTool({ t }: { t: UiStrings }) {
             </p>
           )}
 
-          <p className="ps-target-gap" data-target-gap={result.targetReached ? "met" : "over"}>
+          <p className="ps-target-gap" data-target-gap={met ? "met" : "over"}>
             {gapLine}
           </p>
-          {!result.targetReached ? (
+          {!met ? (
             <p className="ps-gap-hint">{t.overTargetHint}</p>
           ) : null}
 
           {result.cuts.length > 0 ? (
             <div className="ps-suggestions">
               <h3 className="ps-suggestions-title">{t.suggestionsTitle}</h3>
-              <ul>
+              <ul style={{display:"grid", gridTemplateColumns:"repeat(auto-fit, minmax(min(100%, 27rem), 1fr))"}}>
                 {result.cuts.map((cut, i) => (
                   <li
                     key={i}
                     className="ps-suggestion"
+                    style={{flexWrap:"wrap", alignItems:"center", gap:".3rem .75rem"}}
                     data-suggestion={restored.has(i) ? "restored" : "cut"}
                   >
-                    <span className="ps-suggestion-pair">
+                    <span className="ps-suggestion-pair" style={{flex:"1 1 12rem"}}>
                       <span className="ps-strike">{cut.original}</span>
                       {cut.replacement ? (
                         <>
@@ -304,6 +316,8 @@ export default function ShortenerTool({ t }: { t: UiStrings }) {
                     <button
                       type="button"
                       className="ps-btn-quiet ps-restore-btn"
+                      style={{minHeight:44, paddingInline:".35rem"}}
+                      aria-label={(restored.has(i) ? t.restored : t.restore) + " " + cut.original}
                       data-restore-suggestion={i}
                       disabled={restored.has(i)}
                       onClick={() => restoreCut(i)}

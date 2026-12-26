@@ -950,9 +950,9 @@
       "text-transform"
     ],
     "requiresAuth": true,
-    "requiresBilling": false
+    "requiresBilling": true
   },
-  "publicSalesAllowed": false,
+  "publicSalesAllowed": true,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1054,12 +1054,12 @@
       "links": [
         {
           "label": "Paragraph Shortener",
-      "href": "/"
-    },
-    {
-      "label": "Sentence Shortener",
-      "href": "/sentence-shortener/"
-    }
+          "href": "/"
+        },
+        {
+          "label": "Sentence Shortener",
+          "href": "/sentence-shortener/"
+        }
       ]
     },
     {
@@ -1100,13 +1100,6 @@
   "footerNote": "Paragraph Shortener is an independent site run by its owner, and is not affiliated with any writing platform or brand it compares against. Text is shortened locally in your browser; Stripe handles paid-plan checkout.",
   "contactEmail": "hello@paragraphshortener.com",
   "attribution": false,
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in"
-    ]
-  },
   "analyticsTags": {
     "ga4": "G-WB810TZE56",
     "clarity": "zxkj6xkvjz",
