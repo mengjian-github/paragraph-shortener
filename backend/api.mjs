@@ -208,7 +208,7 @@ async function googleCallback(request, env, url) {
   const code = url.searchParams.get("code");
   if (!code) return Response.redirect(new URL("/?sign_in=google_sign_in_failed", url).toString(), 302);
   try {
-    const tokenRes = await fetch("https://oauth2.googleapis.com/token", {
+    const tokenRes = await noRedirectFetch("https://oauth2.googleapis.com/token", {
       method: "POST",
       headers: { "content-type": "application/x-www-form-urlencoded" },
       body: new URLSearchParams({
@@ -221,7 +221,7 @@ async function googleCallback(request, env, url) {
     });
     if (!tokenRes.ok) throw new Error("token_exchange_failed");
     const tokens = await tokenRes.json();
-    const infoRes = await fetch("https://openidconnect.googleapis.com/v1/userinfo", {
+    const infoRes = await noRedirectFetch("https://openidconnect.googleapis.com/v1/userinfo", {
       headers: { authorization: `Bearer ${tokens.access_token}` },
     });
     if (!infoRes.ok) throw new Error("userinfo_failed");
@@ -371,11 +371,23 @@ async function stripe(env,path,params=null,idem=null) {
   if (idem) headers["Idempotency-Key"]=idem;
   if (params) headers["content-type"]="application/x-www-form-urlencoded";
   const response=await fetch("https://api.stripe.com/v1/"+path,{
-    method:params?"POST":"GET", headers, redirect:"error", signal:AbortSignal.timeout(8500),
+    method:params?"POST":"GET", headers, redirect:"manual", signal:AbortSignal.timeout(8500),
     ...(params?{body:params.toString()}:{}),
   });
+  if (response.status === 0 || (response.status >= 300 && response.status < 400))
+    throw new Error("provider_redirect_rejected");
   if (!response.ok) throw new Error("provider_unavailable");
   return response.json();
+}
+
+// workerd does not support redirect:"error" on fetch. Fail closed instead:
+// never follow a redirect hop, so credentials never reach a 3xx target.
+async function noRedirectFetch(url, options) {
+  const response = await fetch(url, { ...options, redirect: "manual" });
+  // status 0 = opaque redirect response (workerd returns 0 for a 3xx hop under "manual")
+  if (response.status === 0 || (response.status >= 300 && response.status < 400))
+    throw new Error("outbound_redirect_rejected");
+  return response;
 }
 function tagsMatch(tags,order) {
   if (!tags) return true;
