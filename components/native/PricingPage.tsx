@@ -66,8 +66,6 @@ function PlanCardView({ card, setPeriod, available, active, waiting }: {
         </a>
       ) : active ? (
         <a className="ps-btn ps-btn-primary ps-plan-cta" href="/#batch">Open workspace</a>
-      ) : !available ? (
-        <a className="ps-btn ps-btn-primary ps-plan-cta" href="/#tool">{waiting?"Try for free":"Use free tool"}</a>
       ) : (
         <a
           className="ps-btn ps-btn-primary ps-plan-cta"
@@ -79,6 +77,9 @@ function PlanCardView({ card, setPeriod, available, active, waiting }: {
           data-shipsite-moment="page"
           data-shipsite-offer={card.offer}
           data-offer={card.offer}
+          aria-disabled={!available || undefined}
+          data-checkout-disabled={!available ? "true" : undefined}
+          onClick={(e) => { if (!available) e.preventDefault(); }}
         >
           {card.cta}
         </a>

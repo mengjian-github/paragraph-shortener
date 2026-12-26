@@ -151,7 +151,7 @@ export default function ShortenerTool({ t }: { t: UiStrings }) {
     <div
       className="ps-tool"
       style={{padding: "clamp(1rem, 3vw, 1.75rem)", marginTop: "clamp(1rem, 2.5vw, 2rem)"}}
-      data-capability="shortener"
+      data-capability="paragraph-shortener"
       data-operation="shorten"
       data-state={state}
       id="tool"
