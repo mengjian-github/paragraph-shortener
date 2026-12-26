@@ -73,7 +73,7 @@ export default function ShortenerTool({ t }: { t: UiStrings }) {
     setError("");
     setRestored(new Set());
     setUndoStack([]);
-    setView("marked");
+    setView("clean");
     setExportStatus("");
     revision.current++;
     setResult(shorten(source, mode, value));

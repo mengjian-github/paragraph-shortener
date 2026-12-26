@@ -767,11 +767,30 @@ async function contactAdd(request, env) {
     return json({ error: "email_and_message_required" }, 400);
   }
   await env.DB.prepare(
+    "CREATE TABLE IF NOT EXISTS shipsite_contact_messages (id TEXT PRIMARY KEY, path TEXT NOT NULL, payload TEXT NOT NULL, created_at TEXT NOT NULL)",
+  ).run();
+  const id = "msg_" + Array.from(crypto.getRandomValues(new Uint8Array(8))).map((b) => b.toString(16).padStart(2, "0")).join("");
+  const path = String(body.page || "/contact/").slice(0, 200);
+  const payload = JSON.stringify({
+    name: String(body.name || "").slice(0, 200),
+    email,
+    message,
+  });
+  const createdAt = new Date().toISOString();
+  await env.DB.prepare(
+    "INSERT INTO shipsite_contact_messages (id, path, payload, created_at) VALUES (?, ?, ?, ?)",
+  )
+    .bind(id, path, payload, createdAt)
+    .run();
+  await env.DB.prepare(
+    "CREATE TABLE IF NOT EXISTS contacts (email TEXT, message TEXT, created_at TEXT)",
+  ).run();
+  await env.DB.prepare(
     "INSERT INTO contacts (email, message, created_at) VALUES (?, ?, ?)",
   )
-    .bind(email, message, new Date().toISOString())
+    .bind(email, message, createdAt)
     .run();
-  return json({ stored: true });
+  return json({ ok: true, stored: true });
 }
 
 // --- Router -----------------------------------------------------------------
