@@ -36,6 +36,22 @@ export type ShortenResult = {
 // Longest phrases first so a long phrase consumes its own words before a
 // shorter rule could nibble at them. Every replacement keeps grammar intact.
 const RULES: ReadonlyArray<{ from: string; to: string }> = [
+  { from: "it is important to note that ", to: "" },
+  { from: "it is worth noting that ", to: "" },
+  { from: "it should be noted that ", to: "" },
+  { from: "in advance of", to: "before" },
+  { from: "prior to", to: "before" },
+  { from: "subsequent to", to: "after" },
+  { from: "in a timely manner", to: "promptly" },
+  { from: "in the absence of", to: "without" },
+  { from: "in the vicinity of", to: "near" },
+  { from: "on a daily basis", to: "daily" },
+  { from: "made a decision to", to: "decided to" },
+  { from: "decided to arrange", to: "planned" },
+  { from: "sent an email to", to: "emailed" },
+  { from: "sent an email", to: "emailed" },
+  { from: "many people", to: "many" },
+  { from: "work from home", to: "telecommute" },
   { from: "in spite of the fact that", to: "although" },
   { from: "due to the fact that", to: "because" },
   { from: "owing to the fact that", to: "because" },
@@ -67,125 +83,129 @@ const RULES: ReadonlyArray<{ from: string; to: string }> = [
   { from: "completely eliminate", to: "eliminate" },
 ];
 
-type Token = {
-  str: string;
-  start: number;
-  end: number;
-  protected: boolean;
-};
-
-function escapeRegExp(s: string): string {
-  return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-}
-
-function isUrlToken(str: string): boolean {
-  return /^(https?:\/\/|www\.)\S+$/i.test(str) || /[\w-]+\.(com|org|net|io|gov|edu|co|uk|ca|dev|app|ai|us|info)(\/|\b)/i.test(str);
-}
-
-// Mark the words a cut must never touch. Protection is computed once, on the
-// original text, before any cut moves a word's position.
-function tokenize(text: string): Token[] {
-  const tokens: Token[] = [];
-  const re = /\S+/g;
-  let quote: string | null = null;
-  let bracket = 0;
-  let parenStart = -1;
-
-  // Sentence starts: beginning of text and after ., !, ? followed by a space.
-  const sentenceStarts = new Set<number>([0]);
+// Work in original UTF-16 offsets. Protect complete spans, including the
+// first/last token of a citation, and do not mistake don't for a quotation.
+function protectedSpans(text: string): Uint8Array {
+  const mask = new Uint8Array(text.length);
+  let quote = "", depth = 0;
   for (let i = 0; i < text.length; i++) {
-    const ch = text[i];
-    if ((ch === "." || ch === "!" || ch === "?") && /\s/.test(text[i + 1] ?? "")) {
-      let j = i + 1;
-      while (j < text.length && /\s/.test(text[j])) j++;
-      sentenceStarts.add(j);
+    const c = text[i];
+    const wordApostrophe = (c === "'" || c === "’") && /[\p{L}\d]/u.test(text[i - 1] || "") && /\p{L}/u.test(text[i + 1] || "");
+    if (quote) {
+      mask[i] = 1;
+      if (quote === c && !wordApostrophe) quote = "";
+      continue;
+    }
+    if (c === "[" || c === "(") depth++;
+    if (depth) mask[i] = 1;
+    if (c === "]" || c === ")") depth = Math.max(0, depth - 1);
+    if (c === "“" || c === "‘" || c === '"' || (c === "'" && !wordApostrophe && !/[\p{L}\d]/u.test(text[i - 1] || ""))) {
+      quote = c === "“" ? "”" : c === "‘" ? "’" : c;
+      mask[i] = 1;
     }
   }
-
-  let m: RegExpExecArray | null;
-  while ((m = re.exec(text)) !== null) {
-    const str = m[0];
-    const start = m.index;
-    const end = start + str.length;
-    const bare = str.replace(/^[“"‘'(\[({]+|[”"’')\]})]+$/g, "");
-    // Track quote / bracket / paren state from the leading characters.
-    for (const ch of str) {
-      if (quote) {
-        if (ch === quote) quote = null;
-      } else if (ch === '"' || ch === "“" || ch === "”") quote = '"';
-      else if (ch === "'" || ch === "‘" || ch === "’") quote = "'";
-      if (ch === "[") bracket++;
-      if (ch === "]") bracket = Math.max(0, bracket - 1);
-      if (ch === "(") parenStart = start;
-      if (ch === ")") parenStart = -1;
+  const tokens = /\S+/g;
+  let part: RegExpExecArray | null;
+  while ((part = tokens.exec(text))) {
+    if (/\d|(?:https?:\/\/|www\.)|@|[\w-]+\.[a-z]{2,}(?=\/|$)|\b(?:not|never|no|if|unless|whether)\b/i.test(part[0])) {
+      mask.fill(1, part.index, tokens.lastIndex);
     }
-    let prot = false;
-    if (/\d/.test(str) || /\d/.test(bare)) prot = true;
-    if (isUrlToken(str)) prot = true;
-    if (bracket > 0 || quote !== null) prot = true;
-    // A parenthetical holding a year or a capitalised name reads as a
-    // citation: "(Smith, 2024)".
-    if (parenStart >= 0 && parenStart !== start) {
-      const group = text.slice(parenStart, end);
-      if (/\d|(^|\s|()\p{Lu})/u.test(group)) prot = true;
-    }
-    const firstChar = bare[0];
-    if (
-      !prot &&
-      firstChar !== undefined &&
-      /\p{Lu}/u.test(firstChar) &&
-      !sentenceStarts.has(start)
-    ) {
-      prot = true;
-    }
-    // Negations and conditionals are load-bearing.
-    if (/^(not|never|no|if|unless|whether)$/i.test(bare)) prot = true;
-    tokens.push({ str, start, end, protected: prot });
   }
-  return tokens;
+  return mask;
 }
 
 function findCuts(text: string): Cut[] {
-  const tokens = tokenize(text);
+  const protectedText = protectedSpans(text);
   const cuts: Cut[] = [];
-  const taken: Array<[number, number]> = [];
-
-  const overlaps = (s: number, e: number) =>
-    taken.some(([ts, te]) => s < te && e > ts);
-
-  for (const rule of RULES) {
-    const re = new RegExp(`\\b${escapeRegExp(rule.from)}\\b`, "g");
-    let m: RegExpExecArray | null;
-    while ((m = re.exec(text)) !== null) {
-      const s = m.index;
-      const e = s + rule.from.length;
-      if (overlaps(s, e)) continue;
-      const words = tokens.filter((t) => t.start >= s && t.end <= e);
-      if (words.length === 0) continue;
-      // A phrase is only cut when every one of its words is unprotected.
-      if (words.some((t) => t.protected)) continue;
-      taken.push([s, e]);
-      cuts.push({ original: rule.from, replacement: rule.to, start: s, end: e });
+  const rules = [...RULES].sort((a, b) => b.from.length - a.from.length);
+  for (const {from, to} of rules) {
+    const re = new RegExp("\\b" + from + "\\b", "gi");
+    let match: RegExpExecArray | null;
+    while ((match = re.exec(text))) {
+      const start = match.index;
+      let end = start + match[0].length;
+      if (/[\p{L}\p{N}'’_-]/u.test(text[start - 1] || "") ||
+          (!from.endsWith(" ") && /[\p{L}\p{N}'’_-]/u.test(text[end] || ""))) continue;
+      let i = start;
+      while (i > 0 && /\s/.test(text[i - 1])) i--;
+      const begins = i === 0 || /[.?!]/.test(text[i - 1]);
+      if (match[0] !== from && !(begins && match[0] === from[0].toUpperCase() + from.slice(1))) continue;
+      if (from === "many people" && !/^ (?:work|live|choose|need|take|are|have|say|prefer|agree|believe)\b/i.test(text.slice(end, end + 16))) continue;
+      let replacement = to;
+      if (to === "") {
+        // Only trim an introductory clause. Keep any new initial capital
+        // inside the same undo unit and never consume protected text.
+        if (!begins || !/[a-z]/.test(text[end] || "")) continue;
+        const first = end;
+        while (end < text.length && /[a-z]/.test(text[end])) end++;
+        if (/[\p{L}\d'’_-]/u.test(text[end] || "")) continue;
+        replacement = text[first].toUpperCase() + text.slice(first + 1, end);
+      } else if (begins) {
+        replacement = to[0].toUpperCase() + to.slice(1);
+      }
+      if (protectedText.subarray(start, end).some(Boolean)) continue;
+      protectedText.fill(1, start, end);
+      cuts.push({ start, end, original: text.slice(start, end), replacement });
     }
   }
-  cuts.sort((a, b) => a.start - b.start);
-  return cuts;
+  return cuts.sort((a, b) => a.start - b.start);
 }
 
-export function applyCuts(
-  text: string,
-  cuts: Cut[],
-  active: Set<number>,
-): string {
-  let out = text;
-  // Apply from the end so earlier positions stay valid.
-  const idx = Array.from(active)
-    .sort((a, b) => cuts[b].start - cuts[a].start);
-  for (const i of idx) {
-    const c = cuts[i];
-    out = out.slice(0, c.start) + c.replacement + out.slice(c.end);
+// Choose a set that meets the requested reduction exactly when possible.
+// Otherwise report the gap without cutting an extra word. Each distinct
+// reduction size needs one pass even in a document full of repeated phrases.
+function selectCuts(cuts: Cut[], budget: number, characters: boolean): Cut[] {
+  const cost = (cut: Cut) => characters ? cut.original.length - cut.replacement.length
+    : countWords(cut.original) - countWords(cut.replacement);
+  const useful = cuts.filter((cut) => cost(cut) > 0);
+  const total = useful.reduce((n, cut) => n + cost(cut), 0);
+  if (total <= budget) return useful;
+  if (budget <= 0) return [];
+  const groups = new Map<number, Cut[]>();
+  for (const cut of useful) {
+    const weight = cost(cut);
+    if (!groups.has(weight)) groups.set(weight, []);
+    groups.get(weight)!.push(cut);
   }
-  return out;
+  const from = new Int32Array(budget + 1);
+  const used = new Int32Array(budget + 1);
+  for (const [size, options] of groups) {
+    for (let n = size; n <= budget; n++) {
+      if (from[n] || (n > size && !from[n - size])) continue;
+      const count = from[n - size] === size ? used[n - size] + 1 : 1;
+      if (count > options.length) continue;
+      from[n] = size;
+      used[n] = count;
+    }
+    if (from[budget]) break;
+  }
+  let n = budget;
+  while (n && !from[n]) n--;
+  const selected = new Map<number, number>();
+  while (n > 0) {
+    const size = from[n];
+    selected.set(size, (selected.get(size) || 0) + 1);
+    n -= size;
+  }
+  return useful.filter((cut) => {
+    const weight = cost(cut);
+    const left = selected.get(weight) || 0;
+    if (!left) return false;
+    selected.set(weight, left - 1);
+    return true;
+  });
+}
+
+export function applyCuts(text: string, cuts: Cut[], active: Set<number>): string {
+  const chunks: string[] = [];
+  let pos = 0;
+  cuts.forEach((cut, i) => {
+    if (!active.has(i) || cut.start < pos || text.slice(cut.start, cut.end) !== cut.original) return;
+    chunks.push(text.slice(pos, cut.start), cut.replacement);
+    pos = cut.end;
+  });
+  chunks.push(text.slice(pos));
+  return chunks.join("");
 }
 
 export function markedSegments(
@@ -219,7 +239,7 @@ export function shorten(
   let targetChars: number | null = null;
 
   if (mode === "percent") {
-    targetWords = originalWords * (1 - rawValue / 100);
+    targetWords = Math.floor(originalWords * (100 - rawValue) / 100);
   } else if (mode === "words") {
     targetWords = rawValue;
   } else {
@@ -230,7 +250,10 @@ export function shorten(
     targetWords !== null ? originalWords > targetWords : originalChars > (targetChars as number);
 
   let cuts: Cut[] = [];
-  if (overTarget) cuts = findCuts(text);
+  if (overTarget) {
+    const savings = targetWords === null ? originalChars - (targetChars ?? originalChars) : originalWords - targetWords;
+    cuts = selectCuts(findCuts(text), savings, mode === "characters");
+  }
 
   const clean = applyCuts(text, cuts, new Set(cuts.map((_, i) => i)));
   const resultWords = countWords(clean);

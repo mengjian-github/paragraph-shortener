@@ -21,7 +21,7 @@ const primary = {
   targetWords: "Exact word count",
   targetChars: "Exact character count",
   amountLabel: "Target amount",
-  amountHintPercent: "How much of the word count to cut (10–90)",
+  amountHintPercent: "Choose a whole percentage from 1 to 99.",
   amountHintWords: "The word count to land on",
   amountHintChars: "The character count to land on",
   shortens: "Shorten paragraph",
@@ -50,9 +50,9 @@ const primary = {
   targetReached: "Target reached",
   overTargetWords: "Over target by {n} words",
   overTargetChars: "Over target by {n} characters",
-  overTargetHint: "This text holds names, numbers, quotes or citations the engine protects. Restore a suggestion, or set a different target.",
+  overTargetHint: "This draft is above the limit. Review the edits or adjust your target before you export.",
   errorEmpty: "Add your text first, then shorten.",
-  errorAmount: "Enter a target amount between 1 and 100000.",
+  errorAmount: "Enter a whole number from 1 to 100,000.",
   errRetry: "Try again — nothing was changed.",
 
   paywallResultTitle: "One draft is free. Every cut, on Pro",
@@ -68,7 +68,7 @@ const primary = {
   secondDocLimitUnlimited: "10 documents per run",
   secondDocLimitUnit: "documents",
   secondDocAria: "Document two is on the list. Free shortens one document at a time; Pro takes up to ten.",
-  finishNote: "Finished in under a second, on this page — the text never left your browser.",
+  finishNote: "All edits stay in this browser.",
 
 
   footerTagline: "Cut the padding, not the proof.",

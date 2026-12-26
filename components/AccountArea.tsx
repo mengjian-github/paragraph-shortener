@@ -246,7 +246,7 @@ function ContinueHere({ here, options, googleReady, words }: {
           <strong id={title}>{words.signIn}</strong>
           <button type="button" aria-label={words.close} style={{border:0,borderRadius:"50%",width:36,height:36,background:"#f1f4f6",color:"#223344",fontSize:22,cursor:"pointer"}} onClick={() => modal.current?.close()}>&times;</button>
         </div>
-        {googleReady && <a href={`/api/auth/google/start?returnTo=${encodeURIComponent(here)}`} data-shipsite-google-login="true" onClick={loginStarted}
+        {googleReady && <a href={`/api/auth/google/start?returnTo=${encodeURIComponent(here)}`} data-shipsite-google-login="true" data-primary-login="true" onClick={loginStarted}
           style={{...look.signIn,justifyContent:"center"}}>{words.google}</a>}
         {options.email && <form style={{display:"grid",gap:10}} onSubmit={async e=>{
           e.preventDefault();

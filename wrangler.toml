@@ -53,6 +53,10 @@ binding = "CF_VERSION_METADATA"
 NEXT_PUBLIC_SITE_URL = "https://prj-13ee1b7e-607-paragraph-short.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
 SHIPSITE_PROJECT_ID = "prj_13ee1b7e-607"
+PAYMENT_PRICE_PRO_MONTHLY = "price_1UqzO8GILeKe9UoauLzqXiwz"
+PAYMENT_PRICE_PRO_YEARLY = "price_1UqzO8GILeKe9UoaeqG1EMYX"
+PAYMENT_PRICE_STUDIO_MONTHLY = "price_1UqzO9GILeKe9Uoa2JTm1e5F"
+PAYMENT_PRICE_STUDIO_YEARLY = "price_1UqzOAGILeKe9UoapReYprlp"
 
 [env.production]
 name = "paragraphshortener-com"

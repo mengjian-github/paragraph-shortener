@@ -32,7 +32,7 @@ const cspManifestCache = new WeakMap();
 // header leaves out allows everything already; with default-src only, the
 // directive is spelled out from it. Must stay a superset of what
 // shared/measurement-csp.ts reads on the live page.
-import { handleApi, fulfillStripeEvent } from "./backend/api.mjs";
+import { handleApi, fulfillStripeEvent, accountWithPlan, siteContext } from "./backend/api.mjs";
 import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
 import { handleShipsiteRelay } from "./lib/shipsite-relay.mjs";
 const MEASUREMENT_SCRIPT_HOSTS = [
@@ -207,7 +207,12 @@ export default {
     if (canonical) return Response.redirect(canonical, 308);
     const apiUrl = new URL(request.url);
     if (apiUrl.pathname === "/api" || apiUrl.pathname.startsWith("/api/")) {
+      const endpoint=apiUrl.pathname.replace(/\/+$/, "");
+      if (/^\/api\/(?:pay|auth|tools)(?:\/|$)/.test(endpoint) && !siteContext(request,env)) {
+        return Response.json({error:"site_mismatch"},{status:403,headers:{"Cache-Control":"no-store"}});
+      }
       const authResponse = await handleShipsiteAuth(request, env, { projectId: env.SHIPSITE_PROJECT_ID });
+      if (authResponse && endpoint==="/api/auth/me") return accountWithPlan(request,env,authResponse);
       if (authResponse) return authResponse;
       const relayResponse = await handleShipsiteRelay(request, env, { projectId: env.SHIPSITE_PROJECT_ID, fulfill: (event, e) => fulfillStripeEvent(event, e) });
       if (relayResponse) return relayResponse;
