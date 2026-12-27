@@ -182,8 +182,8 @@ function BatchTools(){
          <button type="button" key={id} aria-expanded={id===offer} aria-controls="ps-upgrade" onClick={()=>setOffer(offer===id?null:id)}>{name}</button>)}</div>
        <div id="ps-upgrade" hidden={!offer}>
          <p>{offer==="batch"?"Work with up to 10 TXT files at a time on Pro, or 30 on Studio.":offer==="rules"?"Use your preferred wording with 200 saved phrases on Pro or 1,000 on Studio.":"Paid batches use your browser’s priority scheduler when available. The free tool runs immediately."}</p>
-         {terms?.checkoutReady?<a href={"/api/pay/checkout?plan=pro"+(terms.returning?"":"&offer=pro-intro")} data-product="pro" data-shipsite-checkout="" data-shipsite-offer={terms.returning?undefined:"pro-intro"} rel="nofollow">{terms.returning?"Get Pro for $7 a month":"Get Pro for $3.50 the first month, then $7 a month"}</a>:
-           <span role="status">{failed?"Plan details are unavailable.":terms?"New subscriptions are unavailable.":"Checking availability…"}</span>}{" "}
+         <a href={terms?.checkoutReady?"/api/pay/checkout?plan=pro"+(terms.returning?"":"&offer=pro-intro"):"/pricing/"} data-product="pro" data-shipsite-checkout="" data-shipsite-offer={terms?.checkoutReady&&!terms.returning?"pro-intro":undefined} rel="nofollow">{terms?.returning?"Get Pro for $7 a month":"Get Pro for $3.50 the first month, then $7 a month"}</a>{" "}
+         {!terms?.checkoutReady?<span role="status">{failed?"Plan details are unavailable.":terms?"New subscriptions are unavailable.":"Checking availability…"}</span>:null}{" "}
          <a href="/pricing/">Compare plans</a>
        </div>
     </>}

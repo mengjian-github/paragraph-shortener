@@ -91,7 +91,7 @@
     {
       "id": "trust",
       "title": "Payments",
-      "body": "Checkout is handled by Stripe: card, Apple Pay, Google Pay and Link. Verified payment methods, cancel anytime — refunds and cancellation are set out in the [refund policy](/refund/)."
+      "body": "One step: pick a plan and a billing period, pay in the hosted checkout, and your plan is active the moment you are returned to this page. Cancel any time — refunds and cancellation are set out in the [refund policy](/refund/)."
     },
     {
       "id": "faq",
