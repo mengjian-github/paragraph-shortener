@@ -6,7 +6,7 @@
 import Link from "next/link";
 import { AccountArea, useAccount } from "@/components/AccountArea";
 import { usePathname } from "next/navigation";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import configJson from "@/lib/site-config.json";
 import type { SiteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
@@ -60,6 +60,38 @@ function HeaderClient({
 }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const signedIn = useAccount().status === "signed-in";
+  const head = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const bar = head.current;
+    const trigger = bar?.querySelector<HTMLButtonElement>(".ps-menu-btn");
+    if (!bar || !trigger) return;
+    const narrow = window.matchMedia("(max-width: 1040px)");
+    const reset = () => {
+      setOpen(false);
+    };
+    const outside = (event: Event) => {
+      const node = event.target;
+      if (!(node instanceof Node)) return;
+      if (!trigger.contains(node) && !bar.querySelector("#ps-phone-menu")?.contains(node)) setOpen(false);
+    };
+    const escape = (event: KeyboardEvent) => {
+      if (event.key !== "Escape" || event.defaultPrevented || document.querySelector("dialog[open]")) return;
+      if (trigger.getAttribute("aria-expanded") !== "true") return;
+      setOpen(false);
+      trigger.focus({ preventScroll: true });
+    };
+    narrow.addEventListener("change", reset);
+    document.addEventListener("focusin", outside);
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("keydown", escape);
+    return () => {
+      narrow.removeEventListener("change", reset);
+      document.removeEventListener("focusin", outside);
+      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("keydown", escape);
+    };
+  }, []);
 
   // currentPath stands in for the route this render represents (FrozenCopy and
   // NativeToolHome pass it); the live route otherwise comes from usePathname.
@@ -68,7 +100,7 @@ function HeaderClient({
     path === href || path === href.replace(/\/$/, "");
 
   return (
-    <header className="ss-header ps-header">
+    <header ref={head} className="ss-header ps-header">
       <style>{`.ps-header .ps-access-slot{display:flex;align-items:center;flex:0 1 auto;min-width:0}
 .ps-header .ps-access-slot>*{max-width:100%}
 .ps-header .ps-access-slot [data-shipsite-account] a,.ps-header .ps-access-slot [data-shipsite-account] button{min-height:44px;overflow-wrap:normal;word-break:normal;text-align:center}
@@ -126,7 +158,7 @@ main.ps-pricing .ps-plan-card .ps-tier-label{color:var(--accent-ink);font-size:.
           ))}
         </nav>
         <div className="ps-header-end">
-          <div className="ps-access-slot"><AccountArea /></div>
+          <div className={signedIn ? "ps-access-slot ps-account-wide" : "ps-access-slot"}><AccountArea /></div>
           <button
             type="button"
             className="ps-menu-btn"
@@ -139,7 +171,7 @@ main.ps-pricing .ps-plan-card .ps-tier-label{color:var(--accent-ink);font-size:.
         </div>
       </div>
       {open ? (
-        <div className="mobile-nav ps-phone-menu" id="ps-phone-menu">
+        <div className="ps-phone-menu" id="ps-phone-menu" data-open="true">
           <nav aria-label="All pages">
             {links.map((link) => (
               <a
@@ -153,6 +185,7 @@ main.ps-pricing .ps-plan-card .ps-tier-label{color:var(--accent-ink);font-size:.
             ))}
             <a href="/contact/" onClick={() => setOpen(false)}>Contact</a>
           </nav>
+          {signedIn && <AccountArea layout="list" />}
         </div>
       ) : null}
     </header>

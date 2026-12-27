@@ -1123,3 +1123,31 @@ main.ps-pricing > * { margin-bottom: 0; }
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Layout and interaction for the shared site navigation. */
+.ss-header.ps-header #ps-phone-menu { max-height:calc(100dvh - 5rem); overflow-y:auto; overscroll-behavior:contain; padding:10px clamp(1rem, 4vw, 2rem) 18px; }
+.ps-header #ps-phone-menu nav { display:grid; grid-template-columns:minmax(0,1fr); gap:.25rem; }
+.ps-header #ps-phone-menu nav a { min-height:44px; line-height:1.35; padding-block:.7rem; }
+.ps-header #ps-phone-menu [data-shipsite-account] { margin-block-start:.5rem; border-top:1px solid var(--line); padding-block-start:.75rem; grid-template-columns:minmax(0,1fr); min-width:0; }
+.ps-header #ps-phone-menu [data-shipsite-account] > * { min-width:0; max-width:100%; overflow-wrap:anywhere; box-sizing:border-box; }
+.ps-header #ps-phone-menu [data-shipsite-account] :is(a,button) { min-height:44px; }
+@media (max-width:1040px) {
+  .ss-header.ps-header .ps-header-inner .ps-access-slot.ps-account-wide { display:none; }
+  .ss-header.ps-header .ps-brand .ps-brand-name { display:block; white-space:normal; font-size:1rem; line-height:1.15; text-wrap:balance; }
+  .ss-header.ps-header .ps-header-inner .ps-brand { min-inline-size:0; flex:0 1 auto; gap:.45rem; }
+  .ss-header.ps-header .ps-header-inner .ps-brand img { flex-shrink:0; }
+  .ss-header.ps-header .ps-header-inner .ps-header-end { flex:0 0 auto; }
+  .ss-header.ps-header .ps-header-inner { padding-inline:1rem; gap:.65rem; }
+}
+@media (max-width:374px) {
+  .ss-header.ps-header .ps-header-inner { padding-inline:.75rem; gap:.45rem; }
+  .ss-header.ps-header .ps-brand .ps-brand-name { font-size:.925rem; }
+  .ss-header.ps-header .ps-header-inner .ps-brand { gap:.35rem; }
+}
+@media (max-width:430px) {
+  .ss-header.ps-header .ps-header-inner .ps-access-slot { max-inline-size:clamp(92px,calc(100vw - 222px),154px); }
+  .ps-header .ps-access-slot button:disabled { padding-block:.35rem; }
+}
+.ps-header #ps-phone-menu nav a { color:var(--accent-ink, #0d5b56); }
+.ps-header #ps-phone-menu nav a:is(:hover,:focus-visible,[aria-current="page"]) { background:var(--accent-softer, #e9f3f0); color:var(--accent-deep, #0d4945); text-decoration:underline; text-underline-offset:.22em; }
+
