@@ -20,6 +20,7 @@ type PlanCard = {
   tier: string;
   period?: "monthly" | "yearly";
   offer?: string;
+  comparePrice?: string;
   featured?: boolean;
 };
 
@@ -49,8 +50,11 @@ function PlanCardView({ card, setPeriod, available, active, waiting }: {
     >
       <h2 className="ps-plan-name">{card.name}</h2>
       {card.featured&&<span className="ps-tier-label">Recommended</span>}
-      <p className="ps-plan-price">{card.price}</p>
-        <p className="ps-plan-note">{card.priceNote}</p>
+      <p className="ps-plan-price">
+        {card.price}
+        {card.comparePrice ? <> <s className="ps-plan-price-was">{card.comparePrice}</s></> : null}
+      </p>
+      <p className="ps-plan-note">{card.priceNote}</p>
       <div className="ps-plan-body">
         <Prose text={card.body} />
       </div>
@@ -126,8 +130,9 @@ export default function PricingPage({ content }: Props) {
     {
       key: "pro-monthly",
       name: "Pro",
-      price: "$7",
-      priceNote: "first month $3.50, then $7/mo",
+      price: "$3.50",
+      comparePrice: "$7",
+      priceNote: "then $7/mo",
       body: "For writers compressing several pieces a week: batch compression of up to 10 documents per run, custom phrase lists of up to 200 replacement rules, and priority queue ahead of free users.",
       cta: "Get Pro",
       href: checkoutHref("pro", "monthly", "pro-intro"),
