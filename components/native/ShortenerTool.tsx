@@ -32,6 +32,8 @@ export default function ShortenerTool({ t }: { t: UiStrings }) {
   const [view, setView] = useState<View>("marked");
   const [exportStatus, setExportStatus] = useState("");
   const [error, setError] = useState("");
+  const [phase, setPhase] = useState<"idle" | "working" | "result">("idle");
+  const [sampled, setSampled] = useState(false);
   const sourceRef = useRef<HTMLTextAreaElement>(null);
 
   const ready = source.trim().length > 0;
@@ -47,6 +49,8 @@ export default function ShortenerTool({ t }: { t: UiStrings }) {
     setView("marked");
     setExportStatus("");
     setError("");
+    setPhase("idle");
+    setSampled(false);
   }
 
   const activeCuts: Cut[] = result
@@ -76,7 +80,15 @@ export default function ShortenerTool({ t }: { t: UiStrings }) {
     setView("clean");
     setExportStatus("");
     revision.current++;
-    setResult(shorten(source, mode, value));
+    const ticket = revision.current;
+    setPhase("working");
+    // One tick so the frame walks idle → working → result and the page's
+    // event record sees task_start and task_complete, not a single jump.
+    window.setTimeout(() => {
+      if (revision.current !== ticket) return;
+      setResult(shorten(source, mode, value));
+      setPhase("result");
+    }, 120);
   }
 
   function restoreCut(index: number) {
@@ -99,6 +111,7 @@ export default function ShortenerTool({ t }: { t: UiStrings }) {
   function trySample() {
     invalidate();
     setSource(SAMPLE);
+    setSampled(true);
     setError("");
   }
 
@@ -131,7 +144,6 @@ export default function ShortenerTool({ t }: { t: UiStrings }) {
     sourceRef.current?.focus();
   }
 
-  const state = result ? "result" : "idle";
   const savedWords = result ? result.originalWords - countWords(cleanNow) : 0;
   const savedChars = result ? result.originalChars - cleanNow.length : 0;
   const chars = mode === "characters";
@@ -153,7 +165,8 @@ export default function ShortenerTool({ t }: { t: UiStrings }) {
       style={{padding: "clamp(1rem, 3vw, 1.75rem)", marginTop: "clamp(1rem, 2.5vw, 2rem)"}}
       data-capability="paragraph-shortener"
       data-operation="shorten"
-      data-state={state}
+      data-state={phase}
+      data-shipsite-sample={sampled ? "true" : undefined}
       id="tool"
     >
       <div className="ps-tool-inputs">
@@ -222,7 +235,7 @@ export default function ShortenerTool({ t }: { t: UiStrings }) {
           >
             {ready ? t.shortens : t.notReady}
           </button>
-          <button type="button" className="ps-btn ps-btn-secondary" onClick={trySample}>
+          <button type="button" className="ps-btn ps-btn-secondary" onClick={trySample} data-shipsite-sample="true">
             {t.trySample}
           </button>
         </div>
@@ -338,10 +351,10 @@ export default function ShortenerTool({ t }: { t: UiStrings }) {
           )}
 
           <div className="ps-export-row">
-            <button type="button" className="ps-btn ps-btn-secondary" onClick={copyResult}>
+            <button type="button" className="ps-btn ps-btn-secondary" onClick={copyResult} data-shipsite-export="copy">
               {t.copyResult}
             </button>
-            <button type="button" className="ps-btn ps-btn-secondary" onClick={downloadTxt}>
+            <button type="button" className="ps-btn ps-btn-secondary" onClick={downloadTxt} data-shipsite-export="txt">
               {t.downloadTxt}
             </button>
             <button type="button" className="ps-btn-quiet" onClick={clearAll}>

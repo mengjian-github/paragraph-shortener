@@ -26,7 +26,10 @@ const home = contentJson as unknown as {
   h1: string;
   heroText: string;
   sections: Section[];
+  faq?: Section["faq"];
 };
+const homeRoute = (siteConfigJson as unknown as {routes?: Array<{path: string; lastModified?: string}>}).routes?.find((r) => r.path === "/");
+const lastUpdated = homeRoute?.lastModified;
 
 export default function HomePage() {
   const [lede, ...rest] = home.heroText.split(/(?<=\.)\s+/);
@@ -43,7 +46,7 @@ export default function HomePage() {
         </div>
         <div className="ps-body">
           <BatchTools />
-          <p className="ps-intro">{home.heroText}</p>
+          <p className="ps-intro">{rest.join(" ")}</p>
           {home.sections.map((section) => (
             <section key={section.id} id={section.id} className="ps-section">
               <h2>{section.title}</h2>
@@ -68,6 +71,16 @@ export default function HomePage() {
                   ))}
                 </ul>
               ) : null}
+              {section.id === "faq" && home.faq ? (
+                <div className="ps-faq">
+                  {home.faq.map((item) => (
+                    <details key={item.question}>
+                      <summary>{item.question}</summary>
+                      <Prose text={item.answer} />
+                    </details>
+                  ))}
+                </div>
+              ) : null}
             </section>
           ))}
           <p className="ps-related">
@@ -76,6 +89,14 @@ export default function HomePage() {
             sentence to an exact word or character count with the same
             review-and-restore proof.
           </p>
+          {lastUpdated ? (
+            <p className="ps-updated">
+              Last updated{" "}
+              <time dateTime={lastUpdated}>
+                {new Date(lastUpdated + "T00:00:00Z").toLocaleDateString("en-GB", {day: "numeric", month: "long", year: "numeric", timeZone: "UTC"})}
+              </time>.
+            </p>
+          ) : null}
         </div>
       </main>
       <SiteFooter config={siteConfigJson as unknown as SiteConfig} />

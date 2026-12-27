@@ -338,11 +338,17 @@ async function returningBuyer(env,subject) {
 }
 async function payPlan(request, env) {
   const account = await getSession(request,env);
-  const tier = baseTier(account?.tier);
+  // A cookie-free visitor gets only the free plan and the public limits:
+  // no buyer identity, no private grants, no buyer-derived queries.
+  if (!account) return json({
+    signedIn:false, tier:"free", period:null, limits:tierLimits("free"),
+    subscription:false, returning:false, checkoutReady:payStatus(request,env).ready, account:null
+  },200,{"cache-control":"no-store"});
+  const tier = baseTier(account.tier);
   const canBuy=payStatus(request,env).ready;
   return json({
-    signedIn:!!account, tier, period:account?.period || null, limits:tierLimits(tier),
-    subscription:tier!=="free", returning:await returningBuyer(env,account?.subject),
+    signedIn:true, tier, period:account.period || null, limits:tierLimits(tier),
+    subscription:tier!=="free", returning:await returningBuyer(env,account.subject),
     checkoutReady:canBuy, account:tier!=="free" ? await sha256Hex(PS_SITE+"/"+planMode(env)+"/"+account.id) : null
   },200,{"cache-control":"no-store"});
 }
