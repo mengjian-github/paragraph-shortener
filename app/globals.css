@@ -237,10 +237,12 @@ p, li { text-wrap: pretty; }
   max-width: 80ch;
 }
 
-/* Narrow screens: a long table header breaks its label above its value (also-fix, 390px) */
+/* Narrow screens: widen the label column so long row labels ("Saved phrase
+   rules") stay on one or two lines; the table scrolls in its .ss-scroll wrap. */
 @media (max-width: 480px) {
-  .ps-table th[data-long] {
-    white-space: normal;
+  .ps-table tbody th {
+    min-width: 10.5rem;
+    white-space: nowrap;
   }
 }
 
