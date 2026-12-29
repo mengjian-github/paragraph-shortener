@@ -17,15 +17,15 @@
       "items": [
         {
           "title": "When a cut would leave a fragment",
-          "body": "Paste this 15-word line and set the target to 12. “There is a very clear link between regular exercise and better sleep in older adults.”\n\nThe result is 15 words. “There is a very clear link between regular exercise and better sleep in older adults.”\n\nRemoving the opening words would leave a noun phrase without a main verb. A writer could recast the sentence around a verb such as links, but that change requires checking what the evidence supports."
+          "body": "Set Exact word count to 12 and paste “There is a very clear link between regular exercise and better sleep in older adults.”\n\nThe result stays at 15 words. The only safe edit would delete the opening words and leave a noun phrase without a main verb, so the tool reports a three-word gap instead of cutting meaning. A writer could recast the sentence around a verb such as links, but that change requires checking what the evidence supports."
         },
         {
           "title": "Two phrases that can be shorter",
-          "body": "Paste this 23-word line and set the target to 17. “The team revised the survey in order to reduce bias, and they repeated it due to the fact that two items were unclear.”\n\nThe result is 17 words. “The team revised the survey to reduce bias, and they repeated it because two items were unclear.”\n\nThe two edits replace the purpose phrase with “to” and the reason phrase with “because.” Check that the team still revised the survey for one reason and repeated it for another."
+          "body": "The 23-word survey line shows two phrase swaps at once. Set Exact word count to 17. “The team revised the survey in order to reduce bias, and they repeated it due to the fact that two items were unclear.”\n\nThe result is 17 words. “The team revised the survey to reduce bias, and they repeated it because two items were unclear.”\n\nThe two edits replace the purpose phrase with “to” and the reason phrase with “because.” Check that the team still revised the survey for one reason and repeated it for another."
         },
         {
           "title": "A redundant phrase at the start",
-          "body": "Paste this 13-word line and set the target to 11. “Each and every participant signed the consent form before the first interview began.”\n\nThe result is 11 words. “Every participant signed the consent form before the first interview began.”\n\nEvery participant still signed. Read the last part of the sentence to confirm that the timing of the interview has also survived."
+          "body": "A redundant opener appears in short lines too. Paste the 13-word consent sentence below with the target at 11. “Each and every participant signed the consent form before the first interview began.”\n\nThe result is 11 words. “Every participant signed the consent form before the first interview began.”\n\nEvery participant still signed. Read the last part of the sentence to confirm that the timing of the interview has also survived."
         }
       ]
     },

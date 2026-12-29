@@ -31,7 +31,7 @@
         },
         {
           "title": "Read what changed",
-          "body": "The clean result reads “Our library decided to stay open until 8 pm on Thursdays. To staff the desk, we need two volunteers. Please reply before Friday.” Choose Show edits to pair each suggestion with the text it replaced. The opening decision, the reason for asking and the deadline all made it through."
+          "body": "The clean result swaps four phrases for shorter ones: made a decision to becomes decided to, both instances of in order to become to, and prior to becomes before. Choose Show edits to pair each suggestion with the text it replaced. The opening decision, the reason for asking and the Friday deadline all made it through."
         },
         {
           "title": "Make the last cut where readers can afford it",

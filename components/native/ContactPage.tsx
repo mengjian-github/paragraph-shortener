@@ -7,6 +7,13 @@ import type { SiteConfig } from "@/lib/site-config";
 
 type Props = { content: PageContent };
 
+const contactRoute = (siteConfigJson as unknown as {routes?: Array<{path: string; lastModified?: string}>}).routes?.find((r) => r.path === "/contact/");
+const lastUpdated = contactRoute?.lastModified;
+
+function formatDate(iso: string) {
+  return new Date(iso + "T00:00:00Z").toLocaleDateString("en-GB", {day: "numeric", month: "long", year: "numeric", timeZone: "UTC"});
+}
+
 export default function ContactPage({ content }: Props) {
   return (
     <>
@@ -37,6 +44,13 @@ export default function ContactPage({ content }: Props) {
             ) : null}
           </section>
         ))}
+
+        {lastUpdated ? (
+          <p className="ps-updated">
+            Last updated{" "}
+            <time dateTime={lastUpdated}>{formatDate(lastUpdated)}</time>.
+          </p>
+        ) : null}
       </main>
       <SiteFooter config={siteConfigJson as unknown as SiteConfig} />
     </>
