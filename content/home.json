@@ -2,7 +2,7 @@
   "title": "Paragraph Shortener – Cut Word Count, Keep the Meaning",
   "description": "Shorten a paragraph to an exact word or character count in your browser. Free, no sign-up. Review every edit, restore any line, and keep the original meaning.",
   "h1": "Paragraph Shortener",
-  "heroText": "Paste your text, pick how much to cut — 10, 25 or 50 percent, or an exact target in words or characters — and this paragraph shortener shows every edit it made before you accept anything. It works entirely in your browser: nothing is uploaded, no sign-up is needed, and the free core has no quota wall.",
+  "heroText": "Paste a draft into the paragraph shortener, choose a limit and review each suggested cut before you copy. Working on a form with a strict limit? Select Exact word count or Exact character count and enter the space you have left. If you have room to experiment, start with a percentage. Keep your original nearby so you can compare the two versions in context.",
   "ctas": [
     {
       "label": "Shorten a paragraph now",
@@ -18,90 +18,162 @@
   "sections": [
     {
       "id": "how-it-works",
-      "title": "How it works",
-      "body": "Four steps from over-limit draft to text that fits. Every step stays on your device.",
+      "title": "Try a 22-word library notice",
+      "body": "The reading desk needs volunteers. A notice has to fit on a small sign, and the last line holds the deadline. Try this example in the paragraph shortener to see what happens when the shortest available edit still leaves you one word over.",
       "steps": [
         {
-          "title": "Paste your text",
-          "body": "Plain text from any editor. Your paragraphs and line breaks are kept exactly as you wrote them, so the result drops back into your document without reformatting."
+          "title": "Start with the complete notice",
+          "body": "Our library made a decision to stay open until 8 pm on Thursdays. In order to staff the desk, we need two volunteers. Please reply prior to Friday."
         },
         {
-          "title": "Choose how much to cut",
-          "body": "Set an exact target word count or character count, or pick a preset percentage cut. Live counts for original and result sit beside each other, so you watch the gap close as you reduce word count."
+          "title": "Set the limit to 22 words",
+          "body": "Copy the three sentences above. Choose Exact word count, enter 22 and press Shorten paragraph. The original has 28 words. On this input the paragraph shortener returns 23. It can save five words with the available phrase changes. The remaining word needs a decision about the notice itself."
         },
         {
-          "title": "Review the diff",
-          "body": "Every deletion is marked in the result pane. Restore any single suggestion you want to keep, and undo changes in one step if a run cut deeper than you meant. Nothing is final until you copy it out."
+          "title": "Read what changed",
+          "body": "The clean result reads “Our library decided to stay open until 8 pm on Thursdays. To staff the desk, we need two volunteers. Please reply before Friday.” Choose Show edits to pair each suggestion with the text it replaced. The opening decision, the reason for asking and the deadline all made it through."
         },
         {
-          "title": "Copy or download TXT",
-          "body": "Take the result into your document, or download it as a TXT file. Run it again with a different target any time; repeat runs never change an earlier result."
+          "title": "Make the last cut where readers can afford it",
+          "body": "If this sign will hang inside the library, use “We decided” in place of “Our library decided”. That saves the final word. If the notice will travel by email, the library name may be more important. Try “We need two desk volunteers” for the entire second sentence instead. That leaves room to identify the branch. These last changes are choices for the writer."
         }
       ]
     },
     {
       "id": "what-it-cuts",
-      "title": "What it cuts",
-      "body": "The engine removes length the reader never misses, with sentence-aware boundaries so a cut never breaks a sentence in half. It works by three kinds of edits:",
+      "title": "What a paragraph shortener can change",
+      "body": "The editor looks for familiar English phrases with a shorter equivalent. It can replace several words at once. You can inspect a phrase in the original, decide it matters and restore just that suggestion. Here are four ways to judge the result beyond the number at the top.",
       "items": [
         {
-          "title": "Redundant phrases",
-          "body": "Pairs like \"each and every\" or \"completely eliminate\" say one thing twice. The shortener collapses them to the stronger word."
+          "title": "A reason that should stay clear",
+          "body": "“Due to the fact that Oak Street is closed, please use the west gate in order to reach Room 4.” Try an exact character limit of 68, leaving out the surrounding quotation marks. The paragraph shortener changes the opening to “Because” and the purpose phrase to “to”. The result uses 71 characters, including spaces and punctuation. You could remove “please” from a road sign. In a personal invitation, you may prefer to write a shorter reason."
         },
         {
-          "title": "Wordy constructions",
-          "body": "\"In order to\" becomes \"to\"; \"due to the fact that\" becomes \"because\". The replacement keeps the sentence's grammar intact."
+          "title": "A place where precision matters",
+          "body": "“We meet in the vicinity of the station prior to each walk. Please call if you cannot see our flag.” Set a limit of 16 words. The shorter version says “near the station” and “before each walk”. Near is still vague. If guests usually arrive at the wrong entrance, spend a few of the saved words on a landmark such as “by the east clock”."
         },
         {
-          "title": "Filler words",
-          "body": "Openers like \"there is\", hedges like \"very\" and \"really\" pad sentences without adding meaning. They go first."
+          "title": "A promise that sounds different",
+          "body": "“In a timely manner” can become “promptly”. In a note between colleagues, that may sound more natural. In a message to someone waiting for a reply, both phrases leave the timing open. Use the paragraph shortener to find space for a time you can actually meet. Read the new sentence as if you were the person waiting."
         },
         {
-          "title": "A plain-language check",
-          "body": "This matches public writing guidance: writing experts recommend paragraphs of no more than 150 words, and short sentences carry complex information better. See the [federal plain-language paragraph guideline](https://www.plainlanguage.gov/guidelines/concise/write-short-paragraphs) and its [companion on short sentences](https://www.plainlanguage.gov/guidelines/concise/write-short-sentences)."
+          "title": "A one-word replacement",
+          "body": "Try “We utilize paper maps.” with an exact limit of 18 characters. Changing “utilize” to “use” saves four characters. The sentence still has four words. If you ask for three words instead, that substitution cannot help. This difference explains why two runs on the same text can offer different edits. The [federal plain-language paragraph guideline](https://www.plainlanguage.gov/guidelines/concise/write-short-paragraphs) and its [companion on short sentences](https://www.plainlanguage.gov/guidelines/concise/write-short-sentences) now lead to the same public plain-language guide. Use the reader’s task to decide where to break a thought."
+        }
+      ]
+    },
+    {
+      "id": "choose-a-target",
+      "title": "Should you enter words, characters or a percentage?",
+      "body": "Imagine that your draft is ready and a form refuses to accept it. Before pasting the whole thing into the paragraph shortener, check what the form measures. A word limit, a character box and a request for a shorter introduction call for different amounts.",
+      "items": [
+        {
+          "title": "The application allows 150 words",
+          "body": "If you already have 42 words in a separate opening that must stay, the rest of the answer has 108 words available. Paste that part alone and enter 108 under Exact word count. If you paste the whole answer, enter 150. A target is the amount of text you want left. Entering the number of words to remove asks the editor to solve a very different problem."
+        },
+        {
+          "title": "The listing allows 300 characters",
+          "body": "Use Exact character count. Include the line breaks you expect to paste. A title or link in the same box can use more space than you expect. The paragraph shortener counts spaces and punctuation. A symbol such as an emoji can occupy two units in the browser and count differently in the destination. Check the final paste in that box before you publish."
+        },
+        {
+          "title": "Your editor asks you to cut a quarter",
+          "body": "Choose Percent to cut and enter 25. With a 200-word draft the target is 150 words. For a shorter trial, choose Try a sample on a fresh screen. The built-in paragraph has 58 words. A quarter off sets the target at 43 whole words. The result on that example is 47 words. Four more words would need to come from a different edit."
         }
       ]
     },
     {
       "id": "what-stays",
-      "title": "What stays untouched",
-      "body": "Cutting length must not cut the load-bearing parts of your text. The engine protects them by rule, and it tells you honestly when a target is out of reach.",
+      "title": "How to check that the meaning survived",
+      "body": "An editor can count the words it removes. Only a reader with the original context can tell whether the shorter version still makes the same promise. After a pass through the paragraph shortener, compare the following details before choosing the final version.",
       "items": [
         {
-          "title": "The original meaning",
-          "body": "Edits remove words, not ideas. The argument, its order and its claims keep the original meaning; a generic text shortener that rewrites sentences cannot promise that."
+          "title": "Who does what",
+          "body": "Underline the person responsible and the action they agreed to take. “The team can collect the boxes” and “The team will collect the boxes” differ by one short word. A note that changes an option into a commitment could send a neighbour to the wrong place. Check the verb together with the words immediately before it."
         },
         {
-          "title": "Names, numbers, dates",
-          "body": "Proper nouns, figures, dates and measurements are never altered, because a changed number is a wrong document."
+          "title": "Numbers and their units",
+          "body": "Read prices, dates, counts and units aloud from both versions. A figure can remain unchanged while its context shifts. “Two volunteers per shift” needs a different roster from “two volunteers”. In the library example, check that the notice still says Thursday evenings and still tells people when to reply."
         },
         {
-          "title": "Quotes and citations",
-          "body": "Quoted material is left as written — with APA style, direct quotations of 40 words or fewer must stay verbatim in quotation marks, per this [APA 7 formatting checklist](https://ocls.indwes.edu/homepage/apa-7e-checklist)."
+          "title": "Quoted wording and its source",
+          "body": "Check a quotation against its source, including the marks at either end. The paragraph shortener recognises common quotation marks and bracketed text. For a passage copied from a scan, check whether a missing closing mark has changed where the quotation appears to end. Keep reference entries separate if their exact form is important. For a separate check of paragraph spacing and indentation, see the [APA 7 formatting checklist](https://ocls.indwes.edu/homepage/apa-7e-checklist)."
         },
         {
-          "title": "URLs and conditions",
-          "body": "Links, negations (\"not\", \"never\") and conditional clauses (\"if\", \"unless\") are preserved, since removing one flips what a sentence says."
+          "title": "Conditions and exceptions",
+          "body": "Find each if, unless, only and not. Read to the end of its clause. A shortened phrase next to a negative can make the sentence awkward even when the negative itself is present. Select Restore for that edit, then read the whole passage again. If it still sounds wrong, keep your original for that sentence."
         },
         {
-          "title": "An honest gap",
-          "body": "If the target cannot be reached without losing meaning, the tool says so and shows how far it got. It never chops text to hit a number or invents content to fill one."
+          "title": "The connection to the next paragraph",
+          "body": "Read the last line of this paragraph with the first line of the next. A phrase like “that request” needs a clear reference. If the next paragraph opens by answering a question, leave the question in place. A sentence can look dispensable on its own and still carry the transition that makes the next idea easy to follow."
         },
         {
-          "title": "Who runs it",
-          "body": "Paragraph Shortener is an independent site run by its owner. It is not affiliated with any writing platform or brand it compares against."
+          "title": "The way the writer sounds",
+          "body": "A volunteer newsletter and a project report can share the same facts while calling for different voices. In the newsletter, keeping a thank-you may be worth more than fitting another detail. In a project report, use the space to explain the next action. The paragraph shortener offers individual edits so you can keep wording that sounds like you."
+        }
+      ]
+    },
+    {
+      "id": "review-a-result",
+      "title": "Read the changes before you export",
+      "body": "The first result gives you a clean reading copy. It is easy to miss a changed phrase in a long paragraph. Switch to Show edits and start with the line that carries the most important information, even if it sits near the bottom.",
+      "items": [
+        {
+          "title": "Restore just one change",
+          "body": "Find the original phrase under Every cut, one by one. Use Restore on the corresponding row. The paragraph shortener updates the text and the number of words in the result. If two edits seem similar, compare their surrounding sentences first. Undo reverses your last restoration, letting you compare the shorter and longer versions without pasting the draft again."
+        },
+        {
+          "title": "Keep the version you like",
+          "body": "Choose Clean text for a final read. Copy result places the current wording on your clipboard if your browser permits it. Download TXT saves a plain text copy named shortened.txt. Both use the wording after your restorations. Choose one before changing the source or the target, as a change to either clears the current result."
+        },
+        {
+          "title": "Check formatting in the destination",
+          "body": "A plain text export contains the words and line breaks. If your original included a linked title, italic terms, comments or tracked changes, return to the original document to apply the edits there. For a plain form, paste the clean result and compare its counter with the one in the paragraph shortener."
+        }
+      ]
+    },
+    {
+      "id": "still-over",
+      "title": "Why did the paragraph shortener leave words over the limit?",
+      "body": "A small gap often has a specific cause. Try “Bring your red notebook to Room 9.” with a five-word target. The seven words remain because there is no matching phrase to trim. A person who knows the context might choose “Bring your notebook to class.” That would lose the colour and the room number. Decide whether the reader already has those details.",
+      "items": [
+        {
+          "title": "The same point appears twice",
+          "body": "Try a manual pass through the paragraph first. If both the first and last sentences announce the event, keep the one with the useful date and place. A paragraph shortener can tighten repeated wording within each sentence without recognising that both sentences do the same job. Removing a whole repeated idea can save more than several small changes."
+        },
+        {
+          "title": "The remaining gap is very small",
+          "body": "An available change may save two words when you only need to lose one. Compare the longer original with a slightly lower target on a separate copy. Keep both versions until you have checked the final count. For a tight individual line, use the [sentence shortener](/sentence-shortener/) to review one sentence at a time."
+        },
+        {
+          "title": "The gap runs across several sections",
+          "body": "If a whole report is over by a page, decide which section has the least work to do before changing individual sentences. The guide to [reducing word count](/how-to-reduce-word-count/) walks through a separate example with a fixed budget, a repeated observation and a final check of the evidence."
+        }
+      ]
+    },
+    {
+      "id": "compare-versions",
+      "title": "Compare two drafts without losing a good edit",
+      "body": "Suppose you need one version of a notice for a printed card and another for a phone notification. Keep one copy of the original outside the paragraph shortener. Save the card version first, then return to the original for the phone version. The shortest result from the first pass may have lost the one detail that matters most on the smaller screen.",
+      "items": [
+        {
+          "title": "Printed card",
+          "body": "The card can carry the address on another line. Put the event details and the reply date in the text box, use a word target and save the clean result. Place it under the event name and check whether a reader can still see why they should reply."
+        },
+        {
+          "title": "Phone notification",
+          "body": "Include the location if a reader may only see the message. Switch the paragraph shortener to characters. Keep the first few words distinctive enough to tell this notice apart from the last one. Paste the result in a draft notification and check the preview, especially where the last visible line ends."
         }
       ]
     },
     {
       "id": "faq",
-      "title": "Questions writers ask",
-      "body": "Short answers to the things people check before pasting a draft."
+      "title": "Questions about the paragraph shortener",
+      "body": "You can check the free editor with a made-up example before pasting any of your own writing. Choose Try a sample while the text box is empty. If you already have a draft in the box, save it first because the example replaces the current text."
     },
     {
       "id": "shorten-it-now",
-      "title": "Shorten it now",
-      "body": "Paste your over-limit draft into the editor above, pick a target, and watch the marked edits bring the count down — then keep only the cuts you agree with."
+      "title": "Ready to check your draft?",
+      "body": "Start with the paragraph that is closest to its limit. Give the paragraph shortener a copy, set the amount and keep one sentence in mind that the reader absolutely must understand. When you can still find that sentence, the next action is clear and the text fits where it needs to go, you have a version worth using."
     }
   ],
   "faq": [
