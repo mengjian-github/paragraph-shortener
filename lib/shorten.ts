@@ -152,8 +152,9 @@ function findCuts(text: string): Cut[] {
 }
 
 // Choose a set that meets the requested reduction exactly when possible.
-// Otherwise report the gap without cutting an extra word. Each distinct
-// reduction size needs one pass even in a document full of repeated phrases.
+// Otherwise report the gap without cutting an extra word. A sound 0/1
+// knapsack over the useful cuts: each cut used at most once, the total
+// never above the budget, ties broken toward larger phrase savings.
 function selectCuts(cuts: Cut[], budget: number, characters: boolean): Cut[] {
   const cost = (cut: Cut) => characters ? cut.original.length - cut.replacement.length
     : countWords(cut.original) - countWords(cut.replacement);
@@ -161,39 +162,32 @@ function selectCuts(cuts: Cut[], budget: number, characters: boolean): Cut[] {
   const total = useful.reduce((n, cut) => n + cost(cut), 0);
   if (total <= budget) return useful;
   if (budget <= 0) return [];
-  const groups = new Map<number, Cut[]>();
-  for (const cut of useful) {
-    const weight = cost(cut);
-    if (!groups.has(weight)) groups.set(weight, []);
-    groups.get(weight)!.push(cut);
-  }
-  const from = new Int32Array(budget + 1);
-  const used = new Int32Array(budget + 1);
-  for (const [size, options] of groups) {
-    for (let n = size; n <= budget; n++) {
-      if (from[n] || (n > size && !from[n - size])) continue;
-      const count = from[n - size] === size ? used[n - size] + 1 : 1;
-      if (count > options.length) continue;
-      from[n] = size;
-      used[n] = count;
+  const byCost = [...useful].sort((a, b) => cost(b) - cost(a));
+  type Node = { cut: Cut; prev: Node | null };
+  const bestSavings = new Int32Array(budget + 1);
+  const bestBonus = new Float64Array(budget + 1);
+  const bestNode: (Node | null)[] = new Array(budget + 1).fill(null);
+  for (const cut of byCost) {
+    const c = cost(cut);
+    const bonus = c * c;
+    for (let b = budget; b >= c; b--) {
+      const savings = bestSavings[b - c] + c;
+      if (savings > bestSavings[b]) continue;
+      const bonusSum = bestBonus[b - c] + bonus;
+      if (savings === bestSavings[b] && bonusSum <= bestBonus[b]) continue;
+      bestSavings[b] = savings;
+      bestBonus[b] = bonusSum;
+      bestNode[b] = { cut, prev: bestNode[b - c] };
     }
-    if (from[budget]) break;
   }
-  let n = budget;
-  while (n && !from[n]) n--;
-  const selected = new Map<number, number>();
-  while (n > 0) {
-    const size = from[n];
-    selected.set(size, (selected.get(size) || 0) + 1);
-    n -= size;
+  const chosen = new Set<Node["cut"]>();
+  let node = bestNode[budget];
+  while (node) {
+    chosen.add(node.cut);
+    node = node.prev;
   }
-  return useful.filter((cut) => {
-    const weight = cost(cut);
-    const left = selected.get(weight) || 0;
-    if (!left) return false;
-    selected.set(weight, left - 1);
-    return true;
-  });
+  // Return in original document order: positions ascending, non-overlapping.
+  return useful.filter((cut) => chosen.has(cut));
 }
 
 export function applyCuts(text: string, cuts: Cut[], active: Set<number>): string {
