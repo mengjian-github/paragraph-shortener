@@ -7,6 +7,9 @@ import siteConfigJson from "@/lib/site-config.json";
 import type { PageContent } from "@/lib/content";
 import type { SiteConfig } from "@/lib/site-config";
 
+const pricingRoute = (siteConfigJson as unknown as {routes?: Array<{path: string; lastModified?: string}>}).routes?.find((r) => r.path === "/pricing/");
+const pricingLastUpdated = pricingRoute?.lastModified;
+
 type Props = { content: PageContent };
 
 type PlanCard = {
@@ -145,7 +148,7 @@ export default function PricingPage({ content }: Props) {
       key: "pro-yearly",
       name: "Pro",
       price: "$5.83/mo",
-      priceNote: "billed $70 yearly · 13% under the intro first year of monthly ($80.50)",
+      priceNote: "billed $70 yearly · 17% under the monthly price",
       body: "Same limits as Pro monthly — 10 documents per run, 200 saved phrase rules, local priority where supported — paid once for the year.",
       cta: "Get Pro yearly",
       href: checkoutHref("pro", "yearly"),
@@ -168,7 +171,7 @@ export default function PricingPage({ content }: Props) {
       key: "studio-yearly",
       name: "Studio",
       price: "$10/mo",
-      priceNote: "billed $120 yearly · 13% under the intro first year of monthly ($138)",
+      priceNote: "billed $120 yearly · 17% under the monthly price",
       body: "Same limits as Studio monthly — 30 documents per run, 1,000 saved phrase rules, local export history for 90 days — paid once for the year.",
       cta: "Get Studio yearly",
       href: checkoutHref("studio", "yearly"),
@@ -188,6 +191,14 @@ export default function PricingPage({ content }: Props) {
         <header className="ps-page-head">
           <h1>{content.h1}</h1>
           {content.description ? <p className="ps-page-lede">{content.description}</p> : null}
+          {pricingLastUpdated ? (
+            <p className="ps-updated">
+              Last updated{" "}
+              <time dateTime={pricingLastUpdated}>
+                {new Date(pricingLastUpdated + "T00:00:00Z").toLocaleDateString("en-GB", {day: "numeric", month: "long", year: "numeric", timeZone: "UTC"})}
+              </time>.
+            </p>
+          ) : null}
         </header>
 
         {notice&&<p role="status" className="ps-plan-status">{notice}</p>}
