@@ -1,0 +1,136 @@
+{
+  "title": "How to Reduce Word Count Without Losing Meaning",
+  "description": "How to reduce word count without losing meaning: a checkable process — plan the gap, cut redundancy, verify what stays, finish at an exact word count.",
+  "h1": "How to Reduce Word Count Without Losing Meaning",
+  "heroText": "To reduce word count without losing meaning, work in a fixed order: count the gap, cut redundancy, tighten phrasing, verify what remains, and finish at an exact word count. Do not start by rewriting sentences. Rewrites hide where words went and often change the claim.\n\nFour principles keep the cuts safe. First, never cut numbers, citations, conditions or load-bearing qualifiers. Second, remove words before removing ideas: repeated wording and padded constructions cost length without carrying information. Third, keep every edit reversible so you can inspect meaning, not just length. Fourth, stop when further cutting would damage the text and state the remaining gap honestly instead of forcing it.",
+  "ctas": [
+    {
+      "label": "Open the paragraph shortener",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "count-the-gap",
+      "title": "Before cutting, do the arithmetic",
+      "body": "A limit becomes manageable when you turn it into a set of small, checkable targets. Subtract the maximum allowed from the current word count. The result is the gap: the number of words you must remove before any optional polishing.\n\nFor example, a draft of 640 words with a 600-word limit has a gap of 40 words. You do not need to make every paragraph shorter by an arbitrary amount. Find the current length of each paragraph, then assign each one a quota based on where repetition and padding actually occur. A background paragraph with two redundant phrases can give more than a results paragraph packed with conditions.\n\nWrite the quota beside each paragraph as you work: current length, target length, words removed. After an edit, recount that paragraph rather than trusting your feel for its length. This also shows when a local cut is failing. If a paragraph still exceeds its quota, you can look there again instead of cutting a sentence that is already lean.\n\nDecide what kind of limit you have before choosing a target. A maximum permits landing below it; an exact requirement does not. Keep a copy of the draft outside the editing area so you can compare against the original if several passes blur your sense of the argument.",
+      "items": [
+        {
+          "title": "Calculate the gap once",
+          "body": "Current words minus allowed words gives the amount to remove. If the draft is already within the limit, do not cut merely to make it shorter."
+        },
+        {
+          "title": "Allocate quotas by paragraph",
+          "body": "Divide the required reduction across paragraphs according to their redundancy, not an equal percentage. Recount each paragraph after editing and compare the remainder with its quota."
+        },
+        {
+          "title": "Protect the verification pass",
+          "body": "Reserve the last pass for checking numbers, relationships and conditions. Leaving verification until after a forced final cut makes it harder to spot what changed."
+        }
+      ]
+    },
+    {
+      "id": "cut-redundancy",
+      "title": "Step 1: Delete redundant phrases and repeated qualifiers",
+      "body": "The safest first cuts are phrases in which two words do one job. They reduce length without removing an idea, so you can make them before touching the structure of a sentence. Read each result aloud mentally: if the sentence says the same thing with less padding, keep the cut.\n\nRepeated qualifiers deserve particular care. “Each and every” is redundant because “each” already distributes the action to every member. Stacked hedges such as “may possibly potentially” are different: removing the stack is safe only after you decide which degree of uncertainty the evidence supports. Do not turn a tentative statement into a firm one just to save a word.\n\nWatch for padding around time, importance and emphasis. “Over a period of” usually collapses to “over.” “It is important to note that” often adds no information at all; deleting it makes the following claim direct, but keep any modal word such as “may” inside that claim.",
+      "items": [
+        {
+          "title": "Each and every → Each",
+          "body": "Before: “Each and every participant received a written explanation.”\nAfter: “Each participant received a written explanation.”\nThe group and the distribution of the action are unchanged."
+        },
+        {
+          "title": "Over a period of → Over",
+          "body": "Before: “Interviews were recorded over a period of six months.”\nAfter: “Interviews were recorded over six months.”\nThe duration remains intact."
+        },
+        {
+          "title": "It is important to note that → [delete]",
+          "body": "Before: “It is important to note that the effect may be temporary.”\nAfter: “The effect may be temporary.”\nThe hedge “may” survives; only the announcement disappears."
+        },
+        {
+          "title": "Stacked hedges → One supported hedge",
+          "body": "Before: “The results may possibly indicate a small effect.”\nAfter: “The results may indicate a small effect.”\nDo not go further to “The results indicate a small effect” unless you intend to strengthen the claim."
+        }
+      ]
+    },
+    {
+      "id": "merge-and-tighten",
+      "title": "Step 2: Merge repeated ideas and replace wordy constructions",
+      "body": "After single-phrase deletions, look for two adjacent sentences or clauses carrying the same subject and part of the same predicate. Merge only when the relationship between them stays explicit. Combining two sentences with “and” can accidentally make a cause look like a sequence, so preserve “because,” “although” or another connector when it is doing real work.\n\nNext replace wordy constructions with their direct equivalents. These substitutions are compact because they change the packaging, not the claim. Apply them one type at a time and recount; several small replacements often clear the last part of a quota without deleting content.",
+      "items": [
+        {
+          "title": "Replace wordy phrases",
+          "body": "“In order to” becomes “to.” “Due to the fact that” becomes “because.” “For the purpose of” usually becomes “for” or “to,” depending on what follows. Check that the shorter phrase fits the grammar of the surrounding sentence."
+        },
+        {
+          "title": "Remove doubled subjects",
+          "body": "Before: “The responses were collected in March, and they were analyzed in April.”\nAfter: “The responses were collected in March and analyzed in April.”\nThe dates and the order of operations remain."
+        },
+        {
+          "title": "Merge repeated ideas, not distinct findings",
+          "body": "Before: “The sample included rural participants. Rural participants made up 31% of the sample.”\nAfter: “Rural participants made up 31% of the sample.”\nThe second version contains the category and its quantity. Do not merge two findings that merely share a topic."
+        },
+        {
+          "title": "Prefer verbs over noun padding",
+          "body": "Before: “We conducted an analysis of the responses.”\nAfter: “We analyzed the responses.”\nKeep an article or modifier when it carries information: “conducted an analysis of the 2024 responses” should not lose “2024.”"
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "Worked example: from 112 words to a target range",
+      "body": "Here is an editable academic draft paragraph and a complete pass through the process. The target range is 85–90 words. Counts below use whitespace-separated words, with punctuation attached to its word, so you can reproduce them by pasting a stage into a word counter. You can edit the starting text and run your own version through the [paragraph shortener](/) afterward.\n\n**Original draft — 112 words**\n\n> Each and every participant in the study was asked to complete a short questionnaire in order to measure their attitudes toward remote work. The responses were collected over a period of three weeks, and they were analyzed by using standard statistical methods. Due to the fact that several respondents did not answer every question, their incomplete forms were removed from the final analysis. It is important to note that the results may not be generalizable to all workers, because the sample was drawn from only one organization. Nevertheless, the findings suggest that flexible schedules were associated with higher reported satisfaction, although further research would be needed in order to confirm this relationship.\n\n**Operation 1: remove redundant phrases — 101 words**\n\n“Each and every” becomes “Each” (-2). “Over a period of three weeks” becomes “Over three weeks” (-3). “It is important to note that” is deleted (-6). That is an 11-word reduction: 112 - 11 = 101. The three-week duration, the short questionnaire and the tentative “may not” all remain.\n\n> Each participant in the study was asked to complete a short questionnaire in order to measure their attitudes toward remote work. The responses were collected over three weeks, and they were analyzed by using standard statistical methods. Due to the fact that several respondents did not answer every question, their incomplete forms were removed from the final analysis. The results may not be generalizable to all workers, because the sample was drawn from only one organization. Nevertheless, the findings suggest that flexible schedules were associated with higher reported satisfaction, although further research would be needed in order to confirm this relationship.\n\n**Operation 2: replace wordy constructions — 92 words**\n\nBoth instances of “in order to” become “to” (-4). “Due to the fact that” becomes “Because” (-4). “Analyzed by using” becomes “analyzed using” (-1). The reduction is 9 words: 101 - 9 = 92. “Because” still marks the reason incomplete forms were removed, and “may” still limits the generalization claim.\n\n> Each participant in the study was asked to complete a short questionnaire to measure their attitudes toward remote work. The responses were collected over three weeks, and they were analyzed using standard statistical methods. Because several respondents did not answer every question, their incomplete forms were removed from the final analysis. The results may not be generalizable to all workers, because the sample was drawn from only one organization. Nevertheless, the findings suggest that flexible schedules were associated with higher reported satisfaction, although further research would be needed to confirm this relationship.\n\n**Operation 3: merge and tighten — 86 words, inside the target range**\n\nIn the second sentence, “and they were analyzed” becomes “and analyzed” (-2). In the last sentence, “would be needed” becomes “is needed” (-1). In the limitation sentence, “Results may not generalize” replaces “The results may not be generalizable” (-2), and “the sample came from” replaces “the sample was drawn from” (-1). That is 6 words: 92 - 6 = 86.\n\n> Each participant in the study was asked to complete a short questionnaire to measure their attitudes toward remote work. The responses were collected over three weeks and analyzed using standard statistical methods. Because several respondents did not answer every question, their incomplete forms were removed from the final analysis. Results may not generalize to all workers, because the sample came from only one or"
+    },
+    {
+      "id": "never-cut",
+      "title": "What must never be cut",
+      "body": "Some strings look small in a sentence and carry most of its meaning. Treat the following as protected unless you deliberately revise the underlying claim, with a reason to do so. A tool suggestion to remove one of them is a prompt for review, never an instruction.",
+      "items": [
+        {
+          "title": "Numbers, dates and quantities",
+          "body": "Keep values, units, sample sizes, percentages, time spans and dates. Removing “three” from “three weeks” does not merely shorten the sentence; it removes the duration."
+        },
+        {
+          "title": "Conditions and negations",
+          "body": "Never drop “if,” “unless,” “only,” “except,” “not” or the words that define their scope. These decide when a claim applies and when it does not."
+        },
+        {
+          "title": "Quotations and citations",
+          "body": "A quotation must remain exact, including its internal wording. Keep citation author names, years and reference markers with the claims they support."
+        },
+        {
+          "title": "Qualifiers that carry the claim",
+          "body": "“May,” “suggest,” “associated with,” “in this sample” and “on average” can separate an accurate finding from an overstatement. Cut them only when evidence or instructions genuinely justify changing the claim."
+        }
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Troubleshooting: still over, or meaning damaged?",
+      "body": "**If the text is still over the limit**, start with an audit rather than another blunt pass. Check your word counter's treatment of hyphenated terms, citations and headings if those are included in the requirement. Then return to the paragraph quotas and identify where the remaining words sit. Look for repeated examples, two sentences that say the same finding, and background detail that belongs in another section. If moving detail is allowed, relocation is safer than compressing the point beyond recognition.\n\nIf the text came from a tool run, review protected items that you restored during editing. A restored number or condition may account for several words, and that is a legitimate cost of keeping the meaning. Also check whether you restored a whole line to recover one phrase; restoring just that phrase avoids bringing back all its padding.\n\n**If the meaning is hurt**, compare the draft against the original proposition by proposition, not sentence by sentence. A shorter sentence can contain all its original words and still change emphasis. Restore single edits where a connector, hedge or scope word disappeared. Reject summarizer-style rewrites that replace your sentences with new prose: new wording can introduce a claim you did not make, omit a condition without marking the loss, or give you text you cannot defend as your original paragraph.\n\n**If honest editing cannot close the gap**, state the remaining difference explicitly. “Currently 618 words against a 600-word maximum; 18 words remain” is useful and actionable. You can then decide to move one detail to another section, ask whether the limit includes references, or revise scope deliberately. Do not disguise the shortfall by deleting qualifiers until the counter agrees. A tool that reports a remaining gap is telling you that safe, local edits are exhausted, not that you failed to try hard enough."
+    },
+    {
+      "id": "finish-in-tool",
+      "title": "Finish in the paragraph shortener",
+      "body": "When the manual redundancy pass is done, take the editable text to the [home paragraph shortener](/). Paste your draft, choose **Exact word count**, and enter the required target. For a strict maximum, set the exact target at or below that maximum and confirm that your destination's counter agrees with the result.\n\nRead the marked diff against your original. Check protected items first, then sentence relationships. Use restore on a single suggestion when a cut removes a qualifier, and restore a single line when the line's original wording is better overall. Undo is preferable to retyping because you can compare the restored version directly with the shortened one.\n\nOnce the count and meaning are both right, copy the final text into your document or download it as a TXT file. Recount inside the destination if its rules differ, since headings, citations and hyphenation can change the displayed total.\n\nFor a paragraph that already has a safe total but contains one sentence doing too much work, make a targeted trim with the [sentence shortener](/sentence-shortener/) instead of compressing the whole paragraph again."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Should I shorten a copy of my draft or edit the original?",
+      "answer": "Work on a copy, or keep the original in another document until the final check. A separate original makes it easy to verify that a citation, number or condition existed before editing rather than trusting memory after several passes."
+    },
+    {
+      "question": "Why does shortened text sometimes sound stiffer or less natural?",
+      "answer": "Phrase-level compression removes scaffolding, and a sentence can end up with more adjacent nouns or less varied rhythm. Read the paragraph aloud after the count is right. If a shortened phrase is grammatical but awkward, restore that one suggestion rather than rewriting surrounding sentences to match it."
+    },
+    {
+      "question": "How should I handle references when I am close to a limit?",
+      "answer": "Check the instructions for your submission before cutting body text. Some limits include references, headings or figure captions and others do not. That decision can change the real gap by more than another round of phrase edits."
+    },
+    {
+      "question": "Is a paragraph shorter because it is better written?",
+      "answer": "Not necessarily. Removing padding often improves clarity, but a minimum word count or a target range is only a length constraint. Keep the version that states the argument most accurately once it fits the requirement."
+    }
+  ]
+}
