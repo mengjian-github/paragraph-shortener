@@ -86,6 +86,17 @@ export default function SentenceShortenerPage() {
               </details>
             ))}
           </section>
+          <section id="related" className="ps-section">
+            <h2>Related reading</h2>
+            <p>
+              Working to a strict assignment or report limit? The guide{" "}
+              <a href="/how-to-reduce-word-count/">
+                How to reduce word count without losing meaning
+              </a>{" "}
+              walks through the full process — plan the gap, cut redundancy and
+              verify what stays — with this tool as the verified final step.
+            </p>
+          </section>
         </div>
       </main>
       <SiteFooter config={siteConfigJson as unknown as SiteConfig} />

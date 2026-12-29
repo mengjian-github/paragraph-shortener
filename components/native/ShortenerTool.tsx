@@ -25,7 +25,7 @@ type View = "marked" | "clean";
 export default function ShortenerTool({ t }: { t: UiStrings }) {
   const [source, setSource] = useState("");
   const [mode, setMode] = useState<TargetMode>("percent");
-  const [amount, setAmount] = useState("10");
+  const [amount, setAmount] = useState("25");
   const [result, setResult] = useState<ShortenResult | null>(null);
   const [restored, setRestored] = useState<Set<number>>(new Set());
   const [undoStack, setUndoStack] = useState<number[][]>([]);
@@ -318,13 +318,24 @@ export default function ShortenerTool({ t }: { t: UiStrings }) {
                     data-suggestion={restored.has(i) ? "restored" : "cut"}
                   >
                     <span className="ps-suggestion-pair" style={{flex:"1 1 12rem"}}>
-                      <span className="ps-strike">{cut.original}</span>
-                      {cut.replacement ? (
+                      {view === "clean" ? (
                         <>
-                          {" → "}
-                          <span className="ps-replacement">{cut.replacement}</span>
+                          <span>{i + 1}. </span>
+                          {restored.has(i) ? cut.original.trim() : cut.replacement
+                            ? <span className="ps-replacement">{cut.replacement}</span>
+                            : <span>−{cut.original.length} {t.countsChars}</span>}
                         </>
-                      ) : null}
+                      ) : (
+                        <>
+                          <span className="ps-strike">{cut.original}</span>
+                          {cut.replacement ? (
+                            <>
+                              {" → "}
+                              <span className="ps-replacement">{cut.replacement}</span>
+                            </>
+                          ) : null}
+                        </>
+                      )}
                     </span>
                     <button
                       type="button"

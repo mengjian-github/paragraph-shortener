@@ -221,12 +221,27 @@
       "navLabel": "Sentence Shortener",
       "lastModified": "2026-12-24",
       "canonical": "/sentence-shortener/"
+    },
+    {
+      "path": "/how-to-reduce-word-count/",
+      "contentKey": "how-to-reduce-word-count",
+      "role": "guide",
+      "title": "How to Reduce Word Count Without Losing Meaning",
+      "description": "How to reduce word count without losing meaning: a checkable process — plan the gap, cut redundancy, verify what stays, finish at an exact word count.",
+      "index": true,
+      "navLabel": "Reduce word count",
+      "lastModified": "2026-12-29",
+      "canonical": "/how-to-reduce-word-count/"
     }
   ],
   "nav": [
     {
       "label": "Sentence Shortener",
       "href": "/sentence-shortener/"
+    },
+    {
+      "label": "Reduce word count",
+      "href": "/how-to-reduce-word-count/"
     },
     {
       "label": "Pricing",

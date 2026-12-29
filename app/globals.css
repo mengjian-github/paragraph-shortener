@@ -1024,6 +1024,26 @@ main.ps-pricing > * { margin-bottom: 0; }
 .ps-faq-entry {
   padding: 0.9rem 0;
 }
+.ps-guide-quote {
+  margin: var(--space-3, 16px) 0;
+  padding: var(--space-3, 16px) var(--space-4, 24px);
+  border-left: 3px solid var(--ss-accent, #0d5b56);
+  background: var(--surface, var(--text));
+  color: var(--text);
+  font-size: 0.97rem;
+}
+.ps-guide-quote > p { margin: 0; }
+.ps-guide-revised {
+  font-size: 0.85rem;
+  color: #5c746f; /* the hero band's dark ground needs its own lighter ink */
+  margin-top: 0.4rem;
+}
+/* Body-prose links keep the page ink but carry an underline so they are
+   distinguishable from their surrounding text without colour. */
+.ps-body a { text-decoration: underline; }
+.ps-guide-cta {
+  margin-top: var(--space-4, 24px);
+}
 .ps-faq-entry + .ps-faq-entry {
   border-top: 1px solid var(--line);
 }
