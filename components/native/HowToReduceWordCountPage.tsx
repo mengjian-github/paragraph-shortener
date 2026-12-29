@@ -30,6 +30,24 @@ const siteConfig = siteConfigJson as unknown as SiteConfig;
  *  the build time. */
 const LAST_UPDATED = "2026-12-29";
 
+/** The frozen copy marks emphasis with **bold** runs; renderInline only
+ *  knows links, so the bold runs are lifted out first and the rest of the
+ *  segment handed to it. */
+function renderGuideInline(text: string): ReactNode[] {
+  const out: ReactNode[] = [];
+  let last = 0;
+  let key = 0;
+  const BOLD = /\*\*([^*]+)\*\*/g;
+  let m: RegExpExecArray | null;
+  while ((m = BOLD.exec(text)) !== null) {
+    if (m.index > last) out.push(...renderInline(text.slice(last, m.index)));
+    out.push(<strong key={`b${key++}`}>{renderInline(m[1])}</strong>);
+    last = m.index + m[0].length;
+  }
+  if (last < text.length) out.push(...renderInline(text.slice(last)));
+  return out;
+}
+
 /** Frozen copy says "publication date" where the route's date belongs;
  *  the date is filled in at render, the words stay as written. */
 function withDate(text: string) {
@@ -46,7 +64,7 @@ function renderBody(text: string): ReactNode[] {
     const quote = raw.trimStart().startsWith("> ");
     const clean = quote ? raw.replace(/^[ \t]*>[ \t]?/gm, "") : raw;
     const lines = clean.split("\n").map((line, j) => (
-      <p key={j}>{renderInline(line)}</p>
+      <p key={j}>{renderGuideInline(line)}</p>
     ));
     return quote ? (
       <blockquote key={i} className="ps-guide-quote">{lines}</blockquote>
@@ -65,7 +83,7 @@ export default function HowToReduceWordCountPage() {
         <div className="ps-hero-field">
           <div className="ps-hero-inner">
             <h1 className="ps-hero-title">{page.h1}</h1>
-            <p className="ps-hero-lede">{renderInline(withDate(lede))}</p>
+            <p className="ps-hero-lede"> {renderGuideInline(withDate(lede))}</p>
             <p className="ps-guide-cta">
               {(page.ctas ?? [])
                 .filter((cta) => cta.primary)
@@ -87,14 +105,14 @@ export default function HowToReduceWordCountPage() {
               {section.body ? section.body.includes("\n\n") || section.body.includes("> ") ? (
                 renderBody(section.body)
               ) : (
-                <p>{renderInline(withDate(section.body))}</p>
+                <p> {renderGuideInline(withDate(section.body))}</p>
               ) : null}
               {section.items && section.items.length > 0 ? (
                 <div className="ps-plan-grid">
                   {section.items.map((item) => (
                     <div key={item.title} className="ps-plan-card">
                       <h3>{item.title}</h3>
-                      <p>{renderInline(withDate(item.body))}</p>
+                      <p> {renderGuideInline(withDate(item.body))}</p>
                     </div>
                   ))}
                 </div>
@@ -106,7 +124,7 @@ export default function HowToReduceWordCountPage() {
             {page.faq.map((entry) => (
               <details key={entry.question} className="ps-faq-entry">
                 <summary>{entry.question}</summary>
-                <p>{renderInline(withDate(entry.answer))}</p>
+                <p> {renderGuideInline(withDate(entry.answer))}</p>
               </details>
             ))}
           </section>

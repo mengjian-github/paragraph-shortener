@@ -1035,9 +1035,12 @@ main.ps-pricing > * { margin-bottom: 0; }
 .ps-guide-quote > p { margin: 0; }
 .ps-guide-revised {
   font-size: 0.85rem;
-  color: var(--text-faint);
+  color: #5c746f; /* the hero band's dark ground needs its own lighter ink */
   margin-top: 0.4rem;
 }
+/* Body-prose links keep the page ink but carry an underline so they are
+   distinguishable from their surrounding text without colour. */
+.ps-body a { text-decoration: underline; }
 .ps-guide-cta {
   margin-top: var(--space-4, 24px);
 }
