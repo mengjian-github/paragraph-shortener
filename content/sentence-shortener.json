@@ -8,156 +8,94 @@
     {
       "id": "shortener",
       "title": "Try the sample and check what changed",
-      "body": "Choose Try a sample and keep Percent to cut at 25. The example begins with “In order to understand the competitive landscape” and contains 58 words. Run the sentence shortener. The clean result starts with “To understand the competitive landscape” and ends with “going forward.” It has 47 words. A quarter off would require a result of 43 words under this counter. The gap is four words.\n\nRead those four words as an editing decision. The software shortened “in a timely manner” to “promptly” and cut both instances of “in order to.” It left the claim about changing preferences in place. If you have to fit 43 words, look next at whether “going forward” or “we believe that” matters in this particular report. Taking out an attribution can change who appears responsible for a claim."
+      "body": "Choose Try a sample and keep Percent to cut at 25. The 58-word example opens with “In order to understand the competitive landscape” and ends with “going forward.” The clean result starts with “To understand the competitive landscape” and has 47 words. A quarter off would need 43, so the gap is four words: the tool shortened “in a timely manner” to “promptly” and cut both instances of “in order to”, while the claim about changing preferences stayed. To fit 43, look next at whether “going forward” or “we believe that” matters in this report."
     },
     {
       "id": "examples",
       "title": "Before and after examples",
-      "body": "To test the sentence shortener on a line of your own, select Exact word count. Use the targets below to reproduce these three results. One shows a deliberate limit of the edit rules. You can compare your result with the text here before changing the target again.",
+      "body": "Select Exact word count and use the targets below to reproduce these three results, then compare your own line with the text here before changing the target again.",
       "items": [
         {
           "title": "When a cut would leave a fragment",
-          "body": "Set Exact word count to 12 and paste “There is a very clear link between regular exercise and better sleep in older adults.”\n\nThe result stays at 15 words. The only safe edit would delete the opening words and leave a noun phrase without a main verb, so the tool reports a three-word gap instead of cutting meaning. A writer could recast the sentence around a verb such as links, but that change requires checking what the evidence supports."
+          "body": "Set Exact word count to 12 and paste “There is a very clear link between regular exercise and better sleep in older adults.” The result stays at 15 words: the only safe edit would leave a noun phrase without a main verb, so the tool reports a three-word gap instead of cutting meaning."
         },
         {
           "title": "Two phrases that can be shorter",
-          "body": "The 23-word survey line shows two phrase swaps at once. Set Exact word count to 17. “The team revised the survey in order to reduce bias, and they repeated it due to the fact that two items were unclear.”\n\nThe result is 17 words. “The team revised the survey to reduce bias, and they repeated it because two items were unclear.”\n\nThe two edits replace the purpose phrase with “to” and the reason phrase with “because.” Check that the team still revised the survey for one reason and repeated it for another."
+          "body": "Set Exact word count to 17 and paste “The team revised the survey in order to reduce bias, and they repeated it due to the fact that two items were unclear.” The result is 17 words: “The team revised the survey to reduce bias, and they repeated it because two items were unclear.”"
         },
         {
           "title": "A redundant phrase at the start",
-          "body": "A redundant opener appears in short lines too. Paste the 13-word consent sentence below with the target at 11. “Each and every participant signed the consent form before the first interview began.”\n\nThe result is 11 words. “Every participant signed the consent form before the first interview began.”\n\nEvery participant still signed. Read the last part of the sentence to confirm that the timing of the interview has also survived."
+          "body": "Paste the 13-word consent sentence with the target at 11: “Each and every participant signed the consent form before the first interview began.” The result is 11 words: “Every participant signed the consent form before the first interview began.” Check that the timing in the last part survived."
         }
       ]
     },
     {
       "id": "limits",
       "title": "What it safely cuts — and what it never does",
-      "body": "A sentence shortener works best when the point is already clear. For example, a purpose phrase or a wordy expression of cause may have a shorter equivalent. If a sentence has two possible subjects, choose the right one before asking for fewer words. Otherwise a shorter version may still leave the reader guessing.\n\nCheck the smallest words first. In “Lee must not skip step 4,” losing one word reverses the instruction. In “Only Lee can approve,” moving only can change the scope. For a date, a quotation or a condition, compare the clean version against the exact wording you started with. Leave a passage unchanged if the caveat is more important than the space it occupies."
+      "body": "A sentence shortener works best when the point is already clear: a purpose phrase or a wordy expression of cause may have a shorter equivalent. Check the smallest words first. In “Lee must not skip step 4,” losing one word reverses the instruction, and in “Only Lee can approve,” moving only changes the scope. Compare a date, quotation or condition against the exact wording, and leave a passage unchanged if the caveat matters more than the space."
     },
     {
       "id": "worked-example",
       "title": "From paste to download, step by step",
-      "body": "A project report has a limit of 30 words for a methods note. Here is the original, counted as 39 words by the sentence shortener.\n\n“Due to the fact that the survey responses were collected over a period of several weeks in order to account for seasonal variation, each and every respondent answered the identical questionnaire at a somewhat different point in the schedule.”\n\nWith Exact word count set to 30, the output is 31 words.\n\n“Because the survey responses were collected over a period of several weeks to account for seasonal variation, every respondent answered the identical questionnaire at a somewhat different point in the schedule.”\n\nThe sentence still explains both why the collection period varied and what stayed the same. Is the questionnaire identical for every participant, or did each participant complete an identical copy on several occasions? If the context matters, keep the qualifier and make your last edit elsewhere.",
+      "body": "A methods note has a 30-word limit. Paste the original, 39 words: “Due to the fact that the survey responses were collected over a period of several weeks in order to account for seasonal variation, each and every respondent answered the identical questionnaire at a somewhat different point in the schedule.” With Exact word count set to 30, the output is 31 words: “Because the survey responses were collected over a period of several weeks to account for seasonal variation, every respondent answered the identical questionnaire at a somewhat different point in the schedule.”",
       "items": [
         {
           "title": "Check the missing word",
-          "body": "One option is to change “at a somewhat different point” to “at a different point.” This removes one word. It also removes a judgment about how small the difference was. If the size of the variation matters to your reader, keep somewhat."
+          "body": "Changing “at a somewhat different point” to “at a different point” saves the last word and drops a judgment about how small the variation was."
         },
         {
           "title": "Consider a second version",
-          "body": "A human alternative is “over several weeks” in place of “over a period of several weeks.” That saves three words and keeps the duration. This is an editorial suggestion, separate from the actual tool output above."
+          "body": "A human alternative, “over several weeks” for “over a period of several weeks,” saves three words and keeps the duration; it is not the tool output."
         },
         {
-          "title": "Compare the versions",
-          "body": "Use the edit view to inspect a particular change. Restore a suggestion to put its original wording back. Undo reverses your last restoration. To try a new target on the starting text, check what remains in the input before running again."
-        },
-        {
-          "title": "Keep a copy you can verify",
-          "body": "Use Download TXT to keep the current text. Open the file and check the first and last lines. If you want both versions, give the files different names before you clear the editor or load another example."
+          "title": "Compare the versions and keep a copy",
+          "body": "Use the edit view to inspect a change, Restore to put the original wording back and Undo to reverse your last restoration. Download TXT keeps the current text."
         }
       ]
     },
     {
       "id": "decide",
       "title": "How to judge each suggested cut",
-      "body": "Judge every sentence shortener suggestion against its job in the paragraph. Read the sentence before it, your shorter version and the sentence that follows. Words that look repetitive on their own can be the only link between a quotation and the speaker. Consider what a reader would understand without the original on screen.",
+      "body": "Judge every suggestion against its job in the paragraph: words that look repetitive on their own can be the only link between a quotation and the speaker.",
       "items": [
         {
           "title": "Accept when the cut removes only slack",
-          "body": "Filler openers, hedges, wordy connectors and redundant pairs carry no separate fact. Cutting them is the whole job, and the before-and-after counts confirm what it saved."
+          "body": "Filler openers, hedges and redundant pairs carry no separate fact; the before-and-after counts confirm the saving."
         },
         {
           "title": "Restore when the words carry meaning",
-          "body": "If a marked phrase holds a qualification, a degree or an emphasis your reader needs, press Restore on that suggestion and keep the count you actually want."
+          "body": "If a marked phrase holds a qualification or emphasis your reader needs, press Restore on that suggestion."
         },
         {
           "title": "Trust the gap report over a forced count",
-          "body": "When the target is out of reach, the result reports the remaining gap honestly. Re-reading the panes tells you whether the remaining words are content — in which case the target was the wrong one."
-        }
-      ]
-    },
-    {
-      "id": "troubleshooting",
-      "title": "When the result is not what you expected",
-      "body": "Before changing the limit, identify the mismatch. A sentence shortener can leave a gap because the available edits save too little, or because your destination applies a different counting rule. Try one line at a time to identify which problem you have.",
-      "items": [
-        {
-          "title": "The count barely moved",
-          "body": "A lean sentence has little slack to cut, so a 10% request may find nothing safe to remove. That is the intended behaviour: the tool never deletes content to show progress. Raise or lower the target, or switch to a percentage that matches how wordy the sentence is."
-        },
-        {
-          "title": "The result does not reach the target",
-          "body": "Every safe edit has been exhausted and the remaining words are meaning-bearing. Read the gap report: if the leftover text is content, the honest answer is a higher target, not a forced cut. Forcing the number would be summarising, which this tool deliberately does not do."
-        },
-        {
-          "title": "I need a separate limit on each line",
-          "body": "Use one line per run. The editor applies the requested count to the text in the box. A paragraph with 30 words can contain a 24-word sentence and a six-word one. It could meet a paragraph limit while still breaking a 20-word limit per sentence."
-        },
-        {
-          "title": "The counts differ from my word processor",
-          "body": "Counting rules differ between tools: hyphenated compounds, numbers and symbols are counted differently by different software. The panes count the same way before and after the run, so the delta is reliable even when the absolute number differs slightly from another application."
-        },
-        {
-          "title": "A restored suggestion came back in a later run",
-          "body": "Restoring affects the current result. If you edit the input text and press Shorten again, the engine re-analyses from the new original and may propose the same safe cut again — restore it once more, or Undo all first if you want a clean slate."
-        },
-        {
-          "title": "The result pane did not appear",
-          "body": "Shorten runs in your browser and needs the editor to hold text. If the editor is empty or only whitespace, nothing runs. Paste your sentence, confirm the counter beside the editor shows a non-zero count, then press Shorten again."
+          "body": "When the target is out of reach, the result reports the remaining gap; forcing the number would be summarising."
         }
       ]
     },
     {
       "id": "mechanics",
       "title": "How suggestions affect the result",
-      "body": "The sentence shortener looks for wording it can remove or replace under its editing rules. Compare “in order to finish” with “to finish.” The shorter phrase keeps a purpose relationship. In “the files are in order,” the last two words describe their state. Replacing them would be a different operation. A phrase that changed in your first draft may remain in a second one with different punctuation or context.\n\nSome edits save characters without saving words. Replacing one long word with one short word makes no difference to a word limit. Replacing three words with a single long word can help a word limit and do little for a character limit. Check which figure the receiving form uses before you start.\n\nYou can test a protected instruction with this line. “In order to finish by 3 June, Lee must not skip step 4.” Set the word target to 11. The sentence shortener returns “To finish by 3 June, Lee must not skip step 4.” Read the deadline, the name, the negation and the step number back in that order. That check is especially helpful when someone else will act on the result."
+      "body": "The sentence shortener looks for wording it can remove or replace. Compare “in order to finish” with “to finish”: the shorter phrase keeps the purpose, while in “the files are in order” replacing the last two words would describe a different state.\n\nSome edits save characters without saving words, so check which figure the receiving form uses. To test a protected instruction, paste “In order to finish by 3 June, Lee must not skip step 4.” and set the word target to 11: the result is “To finish by 3 June, Lee must not skip step 4.” Read the deadline, name, negation and step number back in that order."
     },
     {
       "id": "choose-mode",
       "title": "Choosing between percent and exact targets",
-      "body": "Use Percent to cut when you want a first pass on a draft whose final length is flexible. For 80 words and a 25 percent cut, the target is 60. The sentence shortener can stop above that number when it runs out of suitable edits. A larger percentage asks for a bigger saving without identifying any new places to make a safe cut.\n\nUse Exact word count for a maximum such as 50 words in a conference biography. Start with the biography alone. If the name and affiliation go in separate fields, leave them out of the editor. If they share one field, include them or reserve space before setting your limit.\n\nUse Exact character count for a short caption or subject line. Spaces matter. In the sentence shortener, a space between two words takes room even though it adds no word. An emoji can occupy more than one unit in the character counter. Check the final paste in the destination, especially when it counts links or line breaks differently."
+      "body": "Use Percent to cut for a first pass on a draft whose final length is flexible: for 80 words and a 25 percent cut the target is 60, and the sentence shortener can stop above that number when suitable edits run out.\n\nUse Exact word count for a maximum such as 50 words in a conference biography; leave the name and affiliation out if they sit in separate fields.\n\nUse Exact character count for a short caption or subject line: spaces and emoji count, so check the final paste in the destination."
     },
     {
       "id": "scope",
       "title": "Sentence scope versus paragraph scope",
-      "body": "Stay in the sentence shortener when one sentence is too long but its neighbors are already right. Copy just that sentence, trim it and place it back between the surrounding lines. Check whether the subject is still clear when the full paragraph comes back into view.\n\nChoose the paragraph workspace when the limit covers the entire passage. Save your text before following the switch. Both pages use the same shortening rules. The important difference for your draft is the text you choose to include. Take a 100-word passage with an 85-word limit. If the first sentence has 15 words and contains the central claim, leave it intact and set a target of 70 for the remaining 85. Put the two parts back together and count them again.\n\nFor a strict one-sentence limit, a paragraph result can be misleading. Four lines of five, ten, twenty and five words average ten words each. A maximum of twelve still disqualifies the third line. Open that line alone in the sentence shortener and keep the surrounding context nearby."
-    },
-    {
-      "id": "workflow",
-      "title": "A repeatable editing workflow",
-      "body": "A useful sentence shortener routine starts with a copy of your original and ends in the place your reader will see it. Write down the one detail you most need to keep. Check the finished text against that note after each pass.",
-      "items": [
-        {
-          "title": "Paste and read once",
-          "body": "Put the text in the editor and read it in full before touching the target. You are checking for a sentence whose length is load-bearing — a deliberate long sentence in an opening or a conclusion. If you find one, note it; you will restore its cuts after the pass."
-        },
-        {
-          "title": "Set the target, run once",
-          "body": "Pick twenty-five percent unless a ceiling dictates an exact number, then run. Resist the urge to run three different targets and compare: the diff is the evidence, not the count, and one pass keeps your judgement clean."
-        },
-        {
-          "title": "Read the diff, not the number",
-          "body": "Scan the struck-through spans in order. Most will be obvious wins — filler, doubled adjectives, throat-clearing openers. Mark in your head the two or three that change emphasis, not just length."
-        },
-        {
-          "title": "Restore the necessary wording",
-          "body": "Restore each suggestion that changed a qualification or interrupted the rhythm. Read the clean text aloud. If you need to return to a previous version, use the original copy you kept outside the editor."
-        },
-        {
-          "title": "Verify the count against its consumer",
-          "body": "Copy or download the result and check it where it will actually live — the submission form, the character counter, the slide. The count shown beside the result is the words after cuts; the place you publish to is the count that matters."
-        }
-      ]
+      "body": "Stay in the sentence shortener when one sentence is too long but its neighbours are right: copy just that sentence, trim it and place it back, checking the subject is still clear in the paragraph.\n\nChoose the paragraph workspace when the limit covers the whole passage; both pages use the same shortening rules. For a 100-word passage with an 85-word limit, leave an intact 15-word opening sentence and set a target of 70 for the rest.\n\nFor a strict per-sentence limit, a paragraph average misleads: lines of five, ten, twenty and five words average ten each, yet a maximum of twelve still disqualifies the third line."
     },
     {
       "id": "counts",
       "title": "How the counts work, and what an honest gap means",
-      "body": "The sentence shortener counts groups of nonblank characters separated by whitespace. With that rule, “state-of-the-art” counts as one word and “state of the art” counts as four. A contraction such as “don’t” stays together. Multiple spaces separate words without adding an extra word of their own. A dash surrounded by spaces can count as a group on its own.\n\nTo check a discrepancy, paste a short line with one hyphenated expression into both counters. Try a second version with spaces. A change in the difference tells you where to look. Repeat the test with citations or a standalone symbol if the numbers still disagree.\n\nYour destination decides what fits. When a journal counts headings or notes, subtract their contribution from the allowance for the main paragraph. When a social platform shows a limit after adding a link, paste the link before shortening the surrounding sentence. Let the sentence shortener handle the body text against the remaining space."
+      "body": "The sentence shortener counts groups of nonblank characters separated by whitespace: “state-of-the-art” is one word and “state of the art” is four, and “don’t” stays together. The panes count the same way before and after, so the delta is reliable even when your word processor disagrees. Your destination decides what fits: subtract headings or notes from the allowance, and paste a link before shortening when a platform counts it."
     },
     {
       "id": "privacy-and-scope",
       "title": "Your draft stays on your device",
-      "body": "Shortening happens in your browser. Keep a local copy of the original so you can compare it with the exported text. Check [pricing](/pricing/) for the current plans before relying on any additional features. Open [Paragraph Shortener](/) for a passage with a shared limit. The [main editor](/) accepts the same text, so you can check how much room remains when you include the lines around it. Return to the worked example under [Shorten sentences](#shortener) to check the sample numbers."
+      "body": "Shortening happens in your browser. Keep a local copy of the original so you can compare it with the exported text. Check [pricing](/pricing/) for the current plans before relying on any additional features. Open [Paragraph Shortener](/) for a passage with a shared limit. The [main editor](/) accepts the same text, so you can check how much room remains when you include the lines around it. Return to the worked example under [Shorten sentences](#shortener) to check the sample numbers. For a manual step-by-step pass before or after the tool, follow [How to Reduce Word Count](/how-to-reduce-word-count/)."
     }
   ],
   "faq": [
@@ -176,6 +114,10 @@
     {
       "question": "What happens when it cannot reach the target count?",
       "answer": "It returns the result of all safe cuts, tells you how much of the gap remains, and explains that reaching the target would mean deleting content. It does not force the count by cutting protected or meaning-bearing text."
+    },
+    {
+      "question": "Why did a restored cut come back, or why did nothing run?",
+      "answer": "Restoring affects the current result; a new run re-analyses the text and may propose the same cut again, so use Undo all. Shorten needs text in the editor: if the counter is zero, paste your sentence first."
     }
   ]
 }
