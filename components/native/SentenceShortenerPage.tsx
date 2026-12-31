@@ -47,7 +47,6 @@ export default function SentenceShortenerPage() {
         <div className="ps-hero-field">
           <div className="ps-hero-inner">
             <h1 className="ps-hero-title">{page.h1}</h1>
-            <p className="ps-hero-lede">{lede}</p>
             {/* The same engine as the home tool, opened on the sentence
                 preset; the quiet switch beside it returns to the paragraph
                 scope without touching the editor's own controls. */}
@@ -61,6 +60,7 @@ export default function SentenceShortenerPage() {
           </div>
         </div>
         <div className="ps-body">
+          {lede ? <p className="ps-intro">{lede}</p> : null}
           {page.sections.map((section) => (
             <section key={section.id} id={section.id} className="ps-section">
               <h2>{section.title}</h2>

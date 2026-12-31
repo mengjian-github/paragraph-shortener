@@ -32,7 +32,6 @@ const homeRoute = (siteConfigJson as unknown as {routes?: Array<{path: string; l
 const lastUpdated = homeRoute?.lastModified;
 
 export default function HomePage() {
-  const [lede, ...rest] = home.heroText.split(/(?<=\.)\s+/);
   return (
     <>
       <SiteHeader config={siteConfigJson as unknown as SiteConfig} />
@@ -40,13 +39,12 @@ export default function HomePage() {
         <div className="ps-hero-field">
           <div className="ps-hero-inner">
             <h1 className="ps-hero-title">{home.h1}</h1>
-            <p className="ps-hero-lede">{lede}</p>
             <ShortenerTool t={t} />
           </div>
         </div>
         <div className="ps-body">
           <BatchTools />
-          <p className="ps-intro">{rest.join(" ")}</p>
+          <p className="ps-intro">{home.heroText}</p>
           {home.sections.map((section) => (
             <section key={section.id} id={section.id} className="ps-section">
               <h2>{section.title}</h2>
