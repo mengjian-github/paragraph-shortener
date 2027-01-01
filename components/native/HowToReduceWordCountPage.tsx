@@ -1,7 +1,9 @@
 import contentJson from "@/content/how-to-reduce-word-count.json";
 import siteConfigJson from "@/lib/site-config.json";
+import { uiStringsFor } from "@/lib/ui-strings";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { renderInline } from "@/components/site/Prose";
+import ShortenerTool from "./ShortenerTool";
 import { Fragment, type ReactNode } from "react";
 import type { SiteConfig } from "@/lib/site-config";
 
@@ -24,6 +26,7 @@ const page = contentJson as unknown as {
 };
 
 const siteConfig = siteConfigJson as unknown as SiteConfig;
+const t = uiStringsFor((siteConfigJson as { language?: string }).language ?? "en");
 
 /** The route's own lastModified from lib/site-config.json — the content's
  *  date, shown where the copy asks for it and used by the sitemap; never
@@ -83,22 +86,29 @@ export default function HowToReduceWordCountPage() {
         <div className="ps-hero-field">
           <div className="ps-hero-inner">
             <h1 className="ps-hero-title">{page.h1}</h1>
-            <p className="ps-hero-lede"> {renderGuideInline(withDate(lede))}</p>
-            <p className="ps-guide-cta">
-              {(page.ctas ?? [])
-                .filter((cta) => cta.primary)
-                .map((cta) => (
-                  <a key={cta.href} className="ps-btn ps-btn-primary" href={cta.href}>
-                    {cta.label}
-                  </a>
-                ))}
+            <p className="ps-scope-row">
+              <span className="ps-scope-current">Preset: paragraph scope</span>
+              <a className="ps-scope-switch" href="/sentence-shortener/">
+                Switch to sentence scope
+              </a>
             </p>
-            <p className="ps-guide-revised">
-              Last updated: <time dateTime={LAST_UPDATED}>{LAST_UPDATED}</time>
-            </p>
+            <ShortenerTool t={t} />
           </div>
         </div>
         <div className="ps-body">
+          <p className="ps-intro"> {renderGuideInline(withDate(lede))}</p>
+          <p className="ps-guide-cta">
+            {(page.ctas ?? [])
+              .filter((cta) => cta.primary)
+              .map((cta) => (
+                <a key={cta.href} className="ps-btn ps-btn-primary" href={cta.href}>
+                  {cta.label}
+                </a>
+              ))}
+          </p>
+          <p className="ps-guide-revised">
+            Last updated: <time dateTime={LAST_UPDATED}>{LAST_UPDATED}</time>
+          </p>
           {page.sections.map((section) => (
             <section key={section.id} id={section.id} className="ps-section">
               <h2>{section.title}</h2>
