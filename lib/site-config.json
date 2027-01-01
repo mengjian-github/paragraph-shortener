@@ -42,7 +42,7 @@
       ],
       "copyContractRef": "copy:2383453249c0d2690a51e5e80a9b2db502c8daa1ccffb2dc7ceb961f63e95d96",
       "verdict": "not_applicable",
-      "lastModified": "2026-12-23"
+      "lastModified": "2026-12-31"
     },
     {
       "path": "/pricing/",
@@ -219,7 +219,7 @@
       "description": "Free sentence shortener that trims long sentences to a target word or character count in your browser. Review every cut and keep names, numbers and meaning.",
       "index": true,
       "navLabel": "Sentence Shortener",
-      "lastModified": "2026-12-24",
+      "lastModified": "2026-12-31",
       "canonical": "/sentence-shortener/"
     },
     {

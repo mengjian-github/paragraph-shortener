@@ -1173,3 +1173,36 @@ main.ps-pricing > * { margin-bottom: 0; }
 .ps-header #ps-phone-menu nav a { color:var(--accent-ink, #0d5b56); }
 .ps-header #ps-phone-menu nav a:is(:hover,:focus-visible,[aria-current="page"]) { background:var(--accent-softer, #e9f3f0); color:var(--accent-deep, #0d4945); text-decoration:underline; text-underline-offset:.22em; }
 
+/* Four prose cards should stay balanced in a pair of rows. */
+@media (min-width: 52rem) {
+  .ps-section > .ps-plan-grid:has(> .ps-plan-card:nth-child(4):last-child) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+/* The full-width note makes auto-fit count otherwise unused columns. */
+.ps-footer > .ps-footer-inner {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(1rem, 4vw, 3rem);
+  overflow-wrap: anywhere;
+}
+@media (min-width: 56rem) {
+  .ps-footer > .ps-footer-inner {
+    grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr));
+  }
+}
+/* Tailwind's ps-section utility collides with the author's section class. */
+main > .ps-body > .ps-section { padding-inline-start: 0; }
+main > .ps-body > .ps-section > .ps-plan-grid {
+  padding-inline: 0;
+}
+main .ps-hero-field .ps-guide-cta .ps-btn-primary {
+  background: var(--on-accent);
+  color: var(--accent-deep);
+}
+main .ps-hero-field .ps-guide-cta .ps-btn-primary:hover { background: var(--surface-alt); }
+main .ps-hero-field .ps-guide-revised { color: var(--secondary); }
+@media (max-width: 40rem) {
+  main > .ps-body { padding-inline: 1.1rem; }
+  main .ps-section .ps-plan-card { padding: 1rem; overflow-wrap: anywhere; }
+  main .ps-hero-field .ps-guide-cta .ps-btn-primary { max-inline-size: 100%; text-align: center; white-space: normal; }
+}
