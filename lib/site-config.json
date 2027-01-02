@@ -223,6 +223,17 @@
       "canonical": "/sentence-shortener/"
     },
     {
+      "path": "/paragraph-shortener/",
+      "contentKey": "paragraph-shortener",
+      "role": "guide",
+      "title": "Paragraph Shortener – What It Is and How to Use It",
+      "description": "What a paragraph shortener does, when to shorten a paragraph, and how to do it step by step with before and after examples. Finish in the free browser tool.",
+      "index": true,
+      "navLabel": "Paragraph Shortener",
+      "lastModified": "2026-12-30",
+      "canonical": "/paragraph-shortener/"
+    },
+    {
       "path": "/how-to-reduce-word-count/",
       "contentKey": "how-to-reduce-word-count",
       "role": "guide",
@@ -235,6 +246,10 @@
     }
   ],
   "nav": [
+    {
+      "label": "Paragraph Shortener",
+      "href": "/paragraph-shortener/"
+    },
     {
       "label": "Sentence Shortener",
       "href": "/sentence-shortener/"
@@ -1074,6 +1089,10 @@
         {
           "label": "Sentence Shortener",
           "href": "/sentence-shortener/"
+        },
+        {
+          "label": "Paragraph Shortener guide",
+          "href": "/paragraph-shortener/"
         }
       ]
     },
