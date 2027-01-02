@@ -96,6 +96,12 @@ export default function SentenceShortenerPage() {
               walks through the full process — plan the gap, cut redundancy and
               verify what stays — with this tool as the verified final step.
             </p>
+            <p>
+              New to shortening whole passages? The guide{" "}
+              <a href="/paragraph-shortener/">Paragraph Shortener</a> explains
+              what a paragraph shortener changes, when to shorten a paragraph
+              and how to review each cut before you finish in the tool.
+            </p>
           </section>
         </div>
       </main>
