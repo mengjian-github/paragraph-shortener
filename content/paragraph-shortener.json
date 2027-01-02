@@ -1,0 +1,103 @@
+{
+  "title": "Paragraph Shortener – What It Is and How to Use It",
+  "description": "What a paragraph shortener does, when to shorten a paragraph, and how to do it step by step with before and after examples. Finish in the free browser tool.",
+  "h1": "Paragraph Shortener",
+  "heroText": "A paragraph shortener cuts a passage down to a word or character limit without dropping its meaning. This guide explains what it changes, when a paragraph should be shortened, and how to run one pass safely — then hands you to the free tool on the homepage to do it.",
+  "ctas": [
+    {
+      "label": "Open the paragraph shortener",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-it-is",
+      "title": "What a paragraph shortener is",
+      "body": "A paragraph shortener takes a passage that is over a limit and removes or replaces words until it fits. Unlike a summarizer, it does not write a new text in its own words: it applies editing rules to your wording — swapping wordy phrases such as “due to the fact that” for “because”, removing redundant openers like “it is important to note that”, and tightening doubled qualifiers such as “each and every” — and shows you every cut so you can restore any of them. The free [paragraph shortener](/) runs entirely in your browser: your draft is never uploaded, and the same input always produces the same output."
+    },
+    {
+      "id": "when-to-shorten",
+      "title": "When to shorten a paragraph",
+      "body": "Shorten a paragraph when a hard limit is the constraint: an application form with a 150-word answer box, an abstract capped at 300 words, a bio limited to 50. A limit is a ceiling, not a target — if the draft already fits, cutting further usually costs clarity for no benefit. Shortening also helps when a passage rambles and the reader has to hunt for the point: removing repetition first, then padding, often makes the argument easier to follow even when no form is watching. Do not shorten quoted material, citation lists, or sentences whose hedges and qualifiers carry the claim itself."
+    },
+    {
+      "id": "how-to",
+      "title": "How to shorten a paragraph step by step",
+      "body": "Work on a copy of the draft and keep the original where you can compare against it. Count the gap once: current words minus allowed words is the amount to remove. Then cut in this order, checking meaning after each pass.",
+      "items": [
+        {
+          "title": "1. Remove redundancy",
+          "body": "Delete repeated ideas and throat-clearing openers first. If two sentences announce the same thing, keep the one with the date, number or place. This pass usually saves the most words with the least risk."
+        },
+        {
+          "title": "2. Replace wordy phrases",
+          "body": "Swap “in order to” for “to”, “prior to” for “before”, “a majority of” for “most”. Check each shorter phrase still fits the grammar of its own sentence before moving on."
+        },
+        {
+          "title": "3. Set an exact target in the tool",
+          "body": "Paste the paragraph into the [paragraph shortener](/), choose Exact word count or Exact character count, and enter the space you have left. If you have room to experiment, start with a percentage instead."
+        },
+        {
+          "title": "4. Review every suggested cut",
+          "body": "Read the edits in the diff view, not just the number at the top. Restore any suggestion that touched a name, number, condition, negative or quotation. Read the clean result aloud once for flow."
+        },
+        {
+          "title": "5. Verify in the destination",
+          "body": "Paste the result where it will actually live and compare its count with the limit. Counting rules differ between tools, so the destination's counter is the one that matters."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "title": "Before and after examples",
+      "body": "Three short edits show the kind of change a paragraph shortener makes. Each one removes only slack — the claim, the actor and the numbers stay where they were.",
+      "items": [
+        {
+          "title": "A wordy reason phrase",
+          "body": "Before: “Due to the fact that the bridge is closed, detour via Elm Street.”\nAfter: “Because the bridge is closed, detour via Elm Street.”\nThe cause, the closure and the detour all survive; five words are gone."
+        },
+        {
+          "title": "A redundant opener",
+          "body": "Before: “It is important to note that the deadline is 30 June.”\nAfter: “The deadline is 30 June.”\nNothing about the deadline changed — only the announcement of its importance went."
+        },
+        {
+          "title": "A doubled qualifier",
+          "body": "Before: “Each and every applicant must sign the form.”\nAfter: “Each applicant must sign the form.”\nThe requirement still applies to all applicants. Check that the shorter phrase reads naturally in the surrounding sentences."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "What should never be cut",
+      "body": "Some words look removable and are not. Negatives, conditions and qualifiers define when a claim applies: losing “not” from “the fee does not apply to students” reverses the sentence, and moving “only” changes its scope. Numbers, units, dates and sample sizes are content, not padding. Quotations must stay exact, down to their internal wording. When a suggested cut touches any of these, restore that one suggestion rather than editing the surrounding text to match it."
+    },
+    {
+      "id": "finish-in-tool",
+      "title": "Try it on your own paragraph",
+      "body": "The fastest way to see this work on your own draft is the [free paragraph shortener on the homepage](/). Paste a copy of the paragraph that is closest to its limit, enter the count you need, and review each suggestion before you copy or download the result. For a single sentence that is too long while the rest of the passage already fits, the [sentence shortener](/sentence-shortener/) works one line at a time, and the guide to [reducing word count without losing meaning](/how-to-reduce-word-count/) walks through a full worked example with a fixed budget."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What does a paragraph shortener actually do?",
+      "answer": "It applies rule-based edits — phrase swaps, redundant-opener removal, qualifier tightening — until your paragraph fits a word, character or percentage target. It shows each cut individually so you can restore any of them; it does not rewrite your ideas the way an AI summarizer would."
+    },
+    {
+      "question": "Is my text uploaded anywhere?",
+      "answer": "No. Shortening runs in your browser on your device, so nothing is sent to a server or stored."
+    },
+    {
+      "question": "Will it hit my exact word count?",
+      "answer": "Often. When reaching the target would force meaning to be lost, the tool stops at the largest safe cut and reports the remaining gap honestly instead of deleting content."
+    },
+    {
+      "question": "Is this the same as an AI summarizer?",
+      "answer": "No. The free core is deterministic, not generative: the same input always gives the same output, and your wording is kept wherever it can be."
+    },
+    {
+      "question": "Do I need an account?",
+      "answer": "No. Paste, shorten, review and copy — the core task works anonymously in your browser."
+    }
+  ]
+}
